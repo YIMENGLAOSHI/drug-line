@@ -1,0 +1,670 @@
+{
+  "anchors": [
+    {
+      "checked_at": null,
+      "http_status": null,
+      "kind": "url",
+      "note": "离线构建未重新探活；快照期记录了上游 md5",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/4259610",
+      "value": "TDC 数据文件（抓取来源）",
+      "verified": null
+    },
+    {
+      "doi": "10.7910/DVN/21LKWG",
+      "kind": "doi",
+      "note": "未在 RIA L0 图谱中命中，未联网核验",
+      "value": "TDC Dataverse 仓库",
+      "verified": null
+    }
+  ],
+  "baselines": {
+    "improvement": {
+      "h1_pass": true,
+      "h1_threshold": 0.1,
+      "relative_mae_improvement": 0.263825
+    },
+    "naive_model": {
+      "name": "Morgan FP + RandomForestRegressor",
+      "test": {
+        "mae": 1.390557,
+        "n": 1997,
+        "r2": 0.405308,
+        "rmse": 1.769546,
+        "spearman": 0.625766
+      }
+    },
+    "zero_model": {
+      "name": "训练集均值",
+      "test": {
+        "mae": 1.888894,
+        "n": 1997,
+        "r2": -0.128975,
+        "rmse": 2.438136,
+        "spearman": null
+      }
+    }
+  },
+  "calibration": {
+    "binned": {
+      "bins": [
+        {
+          "bin": 1,
+          "gap": -0.471917,
+          "mae": 1.945938,
+          "mean_pred": -5.638953,
+          "mean_true": -6.11087,
+          "n": 200
+        },
+        {
+          "bin": 2,
+          "gap": -0.793036,
+          "mae": 1.597836,
+          "mean_pred": -4.632927,
+          "mean_true": -5.425963,
+          "n": 200
+        },
+        {
+          "bin": 3,
+          "gap": -0.071702,
+          "mae": 1.463337,
+          "mean_pred": -4.120845,
+          "mean_true": -4.192547,
+          "n": 200
+        },
+        {
+          "bin": 4,
+          "gap": -0.102262,
+          "mae": 1.197054,
+          "mean_pred": -3.704238,
+          "mean_true": -3.8065,
+          "n": 200
+        },
+        {
+          "bin": 5,
+          "gap": -0.098778,
+          "mae": 1.501081,
+          "mean_pred": -3.288216,
+          "mean_true": -3.386994,
+          "n": 200
+        },
+        {
+          "bin": 6,
+          "gap": -0.138184,
+          "mae": 1.280518,
+          "mean_pred": -2.881264,
+          "mean_true": -3.019449,
+          "n": 200
+        },
+        {
+          "bin": 7,
+          "gap": -0.176021,
+          "mae": 1.249099,
+          "mean_pred": -2.523016,
+          "mean_true": -2.699037,
+          "n": 200
+        },
+        {
+          "bin": 8,
+          "gap": -0.196986,
+          "mae": 1.178728,
+          "mean_pred": -2.159164,
+          "mean_true": -2.356149,
+          "n": 199
+        },
+        {
+          "bin": 9,
+          "gap": -0.076956,
+          "mae": 1.104348,
+          "mean_pred": -1.69008,
+          "mean_true": -1.767036,
+          "n": 199
+        },
+        {
+          "bin": 10,
+          "gap": -0.593454,
+          "mae": 1.385112,
+          "mean_pred": -0.643669,
+          "mean_true": -1.237123,
+          "n": 199
+        }
+      ],
+      "max_abs_gap": 0.793036,
+      "mean_abs_gap": 0.27193,
+      "n_bins": 10,
+      "spearman_mean_pred_vs_mean_true": 1.0
+    },
+    "method": "预测值排序后等分 10 箱比较箱内均值预测与均值实测；残差分布统计；随机森林树间离散度与绝对误差的相关性（不是校准区间）",
+    "probability_calibration": "not_applicable（回归任务）",
+    "residual": {
+      "frac_abs_resid_gt_2rmse": 0.044567,
+      "iqr": 2.296808,
+      "mae": 1.390557,
+      "mean": -0.271904,
+      "median": -0.168085,
+      "n": 1997,
+      "rmse": 1.769546,
+      "spearman_pred_vs_abs_resid": -0.149632,
+      "std": 1.748531
+    },
+    "uncertainty": {
+      "empirical_coverage_at_1p96_spread": 0.89334,
+      "n_trees": 100,
+      "note": "树间离散度不是校准区间；覆盖率与 0.95 的偏离说明该区间未经校准（可能过宽或过窄）",
+      "spearman_spread_vs_abs_error": 0.165847,
+      "spread_mean": 1.507424,
+      "spread_median": 1.492346
+    }
+  },
+  "card_format_version": "1.0",
+  "card_id": "drug-line-admet-solubility_aqsoldb",
+  "claims": [
+    {
+      "control_design_declared": false,
+      "endpoint": {
+        "measure": "水溶解度 logS",
+        "note": "体外 ADMET 测量是临床结局的替代终点；本卡不作任何临床或药效结论",
+        "surrogate_declared": true,
+        "type": "surrogate"
+      },
+      "headline": true,
+      "margin_ablation": null,
+      "public_benchmark_avg": null,
+      "superior_to_humans": false,
+      "synthetic_or_twin_control": false,
+      "text": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Solubility_AqSolDB 测试集上的 MAE=1.390557，低于训练集均值零模型的 MAE=1.888894（相对改善 26.38%）"
+    }
+  ],
+  "conclusion": {
+    "level": "L2",
+    "level_name": "零模型对照通过（可复算）",
+    "max_claimable": "仅可声称：在这份公开基准快照、这个划分与这个朴素模型下的计算结果。",
+    "not_claimable": [
+      "不得声称药效、临床价值或监管结论",
+      "不得把体外 ADMET 测量等同于临床结局",
+      "不得把本地复现写成第三方验证",
+      "不得升级为 machine_checked：锚点存在性未核验"
+    ],
+    "statement": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Solubility_AqSolDB 测试集上的 MAE 低于训练集均值零模型，相对改善 26.38%，达到预注册判据。",
+    "upgrade_blockers": [
+      "锚点存在性未在本次构建中联网核验",
+      "前瞻性 OOD 未做",
+      "第三方核查未做"
+    ]
+  },
+  "dataset": {
+    "license": {
+      "dataverse_deposit": "CC0 1.0",
+      "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+      "tdc_declared": "CC BY 4.0"
+    },
+    "name": "Solubility_AqSolDB",
+    "provider": "PyTDC 0.4.17",
+    "references": [
+      "Sorkun M.C., Khetan A. & Er S. AqSolDB, a curated reference set of aqueous solubility and 2D descriptors for a diverse set of compounds. Sci. Data 6, 143 (2019)."
+    ],
+    "size_matches_tdc_page": true,
+    "snapshot": {
+      "columns": [
+        "Drug_ID",
+        "Drug",
+        "Y"
+      ],
+      "path": "data/snapshots/solubility_aqsoldb.csv",
+      "rows": 9982,
+      "sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b"
+    },
+    "upstream": {
+      "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259610",
+      "dataverse_declared_md5": "f37a03ee4e76af21f54cfaacb679bcb2",
+      "dataverse_file_id": 4259610,
+      "doi": "doi:10.7910/DVN/21LKWG",
+      "repository": "Harvard Dataverse",
+      "served_md5": "f7a675706bfe7e75c278f16dd2477b03"
+    },
+    "version": {
+      "dataverse_dataset_version_id": 501722,
+      "pytdc": "0.4.17",
+      "tdc_page_declared_size": 9982
+    }
+  },
+  "evaluation": {
+    "leakage_screening": {
+      "declared": true,
+      "scope": "见 leakage_screening：骨架 / 精确 SMILES / canonical SMILES 重叠 + 随机 split 对照"
+    }
+  },
+  "generated_by": {
+    "tool": "eval.card",
+    "tool_version": "1.0.0",
+    "tool_versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pytdc": "0.4.17",
+      "python": "3.11.16",
+      "rdkit": "2023.09.6",
+      "scikit-learn": "1.5.2"
+    }
+  },
+  "id": "CLAIM-DRUGLINE-BENCH-SOLUBILITY_AQSOLDB",
+  "leakage_screening": {
+    "declared": true,
+    "method": "train↔test 与 train↔valid 的骨架重叠、精确 SMILES 重叠、canonical SMILES 重叠",
+    "random_split_comparison": {
+      "delta_test_mae_rf_random_minus_scaffold": -0.450195,
+      "split": {
+        "frac": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "method": "tdc.utils.create_fold",
+        "seed": 42
+      },
+      "test_metrics": {
+        "mean": {
+          "mae": 1.875037,
+          "n": 1996,
+          "r2": -0.000475,
+          "rmse": 2.330079,
+          "spearman": null
+        },
+        "median": {
+          "mae": 1.861072,
+          "n": 1996,
+          "r2": -0.019091,
+          "rmse": 2.351656,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.940362,
+          "n": 1996,
+          "r2": 0.685487,
+          "rmse": 1.306433,
+          "spearman": 0.822164
+        }
+      },
+      "train_test": {
+        "canonical_smiles": {
+          "n_other": 1996,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "exact_smiles": {
+          "n_other": 1996,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold": {
+          "molecule_level": {
+            "n_other": 1996,
+            "n_overlap": 1686,
+            "rate": 0.844689
+          },
+          "scaffold_level": {
+            "n_other_scaffolds": 601,
+            "n_overlap": 305,
+            "rate": 0.507488
+          }
+        }
+      }
+    },
+    "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+    "train_test": {
+      "canonical_smiles": {
+        "n_other": 1997,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 1997,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 1997,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 622,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "train_valid": {
+      "canonical_smiles": {
+        "n_other": 998,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 998,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 998,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 287,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "metric_flip": {
+    "actual_metric": "mae",
+    "claimed_metric": "mae",
+    "declared": true,
+    "note": "主指标 MAE 与实算口径一致；rmse / r2 / spearman 为次要指标"
+  },
+  "metrics": {
+    "primary": "mae",
+    "reported": [
+      "mae",
+      "rmse",
+      "r2",
+      "spearman"
+    ],
+    "source": "reports/admet_baseline_metrics.csv（已提交指标表）",
+    "test": {
+      "mean": {
+        "mae": 1.888894,
+        "n": 1997,
+        "r2": -0.128975,
+        "rmse": 2.438136,
+        "spearman": null
+      },
+      "median": {
+        "mae": 1.949797,
+        "n": 1997,
+        "r2": -0.21082,
+        "rmse": 2.524966,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 1.390557,
+        "n": 1997,
+        "r2": 0.405308,
+        "rmse": 1.769546,
+        "spearman": 0.625766
+      }
+    },
+    "valid": {
+      "mean": {
+        "mae": 2.44226,
+        "n": 998,
+        "r2": -0.285187,
+        "rmse": 3.111279,
+        "spearman": null
+      },
+      "median": {
+        "mae": 2.519101,
+        "n": 998,
+        "r2": -0.381499,
+        "rmse": 3.225753,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 1.587596,
+        "n": 998,
+        "r2": 0.449681,
+        "rmse": 2.035931,
+        "spearman": 0.764601
+      }
+    }
+  },
+  "model": {
+    "features": {
+      "n_bits": 2048,
+      "radius": 2,
+      "rdkit": "2023.09.6",
+      "type": "morgan_fingerprint"
+    },
+    "is_foundation_model": false,
+    "library": "scikit-learn",
+    "name": "RandomForestRegressor",
+    "note": "本轮不训练基础模型，只评测该朴素基线",
+    "params": {
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "training_data": "仅 split.primary 的 train 子集",
+    "version": "1.5.2"
+  },
+  "model_transparency": {
+    "model_drives_claim": true,
+    "note": "代码、参数、种子、快照哈希齐备，可独立复算；未做第三方核查",
+    "spec_reproducible": true,
+    "third_party_check": false
+  },
+  "ood": {
+    "computed": {
+      "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+      "max_tanimoto_mean": 0.457497,
+      "max_tanimoto_median": 0.448276,
+      "metrics_novel": {
+        "mean": {
+          "mae": 1.578223,
+          "n": 247,
+          "r2": -0.025744,
+          "rmse": 1.998267,
+          "spearman": null
+        },
+        "median": {
+          "mae": 1.609942,
+          "n": 247,
+          "r2": -0.076603,
+          "rmse": 2.047208,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 1.385165,
+          "n": 247,
+          "r2": 0.178832,
+          "rmse": 1.787929,
+          "spearman": 0.502945
+        }
+      },
+      "metrics_rest": {
+        "mean": {
+          "mae": 1.932743,
+          "n": 1750,
+          "r2": -0.14809,
+          "rmse": 2.49398,
+          "spearman": null
+        },
+        "median": {
+          "mae": 1.997765,
+          "n": 1750,
+          "r2": -0.233704,
+          "rmse": 2.585298,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 1.391318,
+          "n": 1750,
+          "r2": 0.423723,
+          "rmse": 1.766936,
+          "spearman": 0.639135
+        }
+      },
+      "n_novel": 247,
+      "n_test": 1997,
+      "n_unparsed": 0,
+      "novel_rate": 0.123686,
+      "small_sample_warning": false,
+      "threshold": 0.3
+    },
+    "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+    "prospective_ood": {
+      "note": "未做时间外推 / 新化学系列 / 新靶点的前瞻性 OOD 评估；本卡只提供相似度新颖子集代理",
+      "status": "NOT_VERIFIED"
+    },
+    "setting": "tanimoto_novelty_subset",
+    "threshold": 0.3
+  },
+  "product": "drug-line ADMET 基线（Morgan FP + RandomForest）· Solubility_AqSolDB",
+  "recorded_on": "2026-12-15",
+  "regulatory": {
+    "actual_status": "不适用：本卡不主张任何监管状态",
+    "claims_qualified": false,
+    "status_declared": false
+  },
+  "release": {
+    "claims_open": true,
+    "code_url": "https://github.com/yimeng2026/drug-line",
+    "license": "MIT"
+  },
+  "result_source": {
+    "evidence": "reports/admet_baseline_metrics.csv 与本卡数字一致（eval.card verify 断言）",
+    "note": "本卡不含任何厂商自报数字；若未来引入自报结果，必须把 type 改为 self_reported",
+    "reproduced_by": "drug-line 钉版环境内本地复算（src/tdc_snapshot.py + eval/card.py）",
+    "self_reported": false,
+    "type": "reproduced"
+  },
+  "ria": {
+    "expected_flags": [],
+    "judgment_mapping": {
+      "RIA-J-ANCHOR": {
+        "field": "anchors[]",
+        "status": "not_verified"
+      },
+      "RIA-J-BENCHLEAK": {
+        "field": "evaluation.leakage_screening",
+        "status": "declared"
+      },
+      "RIA-J-COUNTERFACTUAL": {
+        "field": "claims[0].synthetic_or_twin_control",
+        "status": "not_applicable"
+      },
+      "RIA-J-ENDPOINT": {
+        "field": "claims[0].endpoint",
+        "status": "declared"
+      },
+      "RIA-J-HEADLINE": {
+        "field": "claims[0].margin_ablation",
+        "status": "not_applicable"
+      },
+      "RIA-J-LICENSE": {
+        "field": "release",
+        "status": "declared"
+      },
+      "RIA-J-METRICFLIP": {
+        "field": "metric_flip",
+        "status": "declared"
+      },
+      "RIA-J-MODELTRANSPARENCY": {
+        "field": "model_transparency",
+        "status": "declared"
+      },
+      "RIA-J-REGSTATUS": {
+        "field": "regulatory",
+        "status": "not_applicable"
+      },
+      "RIA-J-SHADOWDEF": {
+        "field": "shadow_definition",
+        "status": "declared"
+      },
+      "RIA-J-WITHDRAWN": {
+        "field": "withdrawal",
+        "status": "not_verified"
+      }
+    }
+  },
+  "shadow_definition": {
+    "declared": true,
+    "note": "测量对象是 TDC 公开基准快照里的体外 ADMET 测量，是临床结局的替身；已在 task.endpoint 与 conclusion 中声明",
+    "present": true
+  },
+  "source": "data/snapshots/solubility_aqsoldb.csv + reports/admet_baseline_metrics.csv（本仓本地复算）",
+  "split": {
+    "comparison": {
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_fold",
+      "seed": 42,
+      "sizes": {
+        "test": 1996,
+        "train": 6988,
+        "valid": 998
+      }
+    },
+    "primary": {
+      "assigned_rows": 9982,
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_scaffold_split",
+      "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+      "seed": 42,
+      "sizes": {
+        "test": 1997,
+        "train": 6987,
+        "valid": 998
+      },
+      "unparsed": {
+        "test": 0,
+        "train": 0,
+        "valid": 0
+      }
+    },
+    "rule": "所有模型只在 train 上拟合；valid 不用于任何选择或调参；未使用外部数据"
+  },
+  "task": {
+    "endpoint": {
+      "measure": "水溶解度 logS",
+      "note": "体外 ADMET 测量 ≠ 临床结局",
+      "surrogate_declared": true,
+      "type": "surrogate"
+    },
+    "entity_col": "Drug",
+    "label_col": "Y",
+    "name": "水溶解度 logS 回归",
+    "type": "regression"
+  },
+  "unverified": [
+    {
+      "item": "锚点存在性",
+      "reason": "离线构建未重新探活 URL/DOI；RIA L0 图谱中无对应节点；快照期仅记录了上游 md5",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "前瞻性 OOD",
+      "reason": "未做时间外推 / 新化学系列 / 新靶点评估",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "上游数据集原始文献的撤稿状态",
+      "reason": "未联网核查",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "第三方核查",
+      "reason": "仅有本仓本地复现，无独立第三方复算",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "不确定度区间校准",
+      "reason": "只给出树间离散度与误差的相关性，未做共形预测等区间校准",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "withdrawal": {
+    "disclosed": true,
+    "reason": "本卡不依赖单一文献结论；上游数据集原始文献的撤稿状态未联网核查（见 unverified）",
+    "retracted": false
+  }
+}

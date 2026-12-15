@@ -18,8 +18,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-if str(SRC) not in sys.path:
-    sys.path.insert(0, str(SRC))
+for extra in (ROOT, SRC):
+    if str(extra) not in sys.path:
+        sys.path.insert(0, str(extra))
 
 DATAVERSE_HOST = "dataverse.harvard.edu"
 # 轻量元数据端点；用 HTTP 探活而不是裸 socket，这样在需要代理的网络里也能正确判定。

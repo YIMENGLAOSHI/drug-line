@@ -51,6 +51,9 @@ jobs:
       - name: RIA 主张审计（ria-lint==0.6.0，离线）
         run: python tools/ria_check.py --claims claims --reports reports
 
+      - name: 评测卡：schema 校验与关键数字重算（离线）
+        run: python -m eval.card verify
+
       - name: 重算基线并与已提交指标表比对（仅提示，不阻断）
         id: recompute
         continue-on-error: true

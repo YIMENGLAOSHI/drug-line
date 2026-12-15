@@ -1,0 +1,671 @@
+{
+  "anchors": [
+    {
+      "checked_at": null,
+      "http_status": null,
+      "kind": "url",
+      "note": "离线构建未重新探活；快照期记录了上游 md5",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/4259595",
+      "value": "TDC 数据文件（抓取来源）",
+      "verified": null
+    },
+    {
+      "doi": "10.7910/DVN/21LKWG",
+      "kind": "doi",
+      "note": "未在 RIA L0 图谱中命中，未联网核验",
+      "value": "TDC Dataverse 仓库",
+      "verified": null
+    }
+  ],
+  "baselines": {
+    "improvement": {
+      "h1_pass": true,
+      "h1_threshold": 0.1,
+      "relative_mae_improvement": 0.264308
+    },
+    "naive_model": {
+      "name": "Morgan FP + RandomForestRegressor",
+      "test": {
+        "mae": 0.729798,
+        "n": 840,
+        "r2": 0.382445,
+        "rmse": 0.93271,
+        "spearman": 0.609444
+      }
+    },
+    "zero_model": {
+      "name": "训练集均值",
+      "test": {
+        "mae": 0.991988,
+        "n": 840,
+        "r2": -0.028219,
+        "rmse": 1.203515,
+        "spearman": null
+      }
+    }
+  },
+  "calibration": {
+    "binned": {
+      "bins": [
+        {
+          "bin": 1,
+          "gap": 0.047058,
+          "mae": 0.782608,
+          "mean_pred": 0.76187,
+          "mean_true": 0.808929,
+          "n": 84
+        },
+        {
+          "bin": 2,
+          "gap": 0.124779,
+          "mae": 0.834647,
+          "mean_pred": 1.423197,
+          "mean_true": 1.547976,
+          "n": 84
+        },
+        {
+          "bin": 3,
+          "gap": 0.079251,
+          "mae": 0.987957,
+          "mean_pred": 1.753368,
+          "mean_true": 1.832619,
+          "n": 84
+        },
+        {
+          "bin": 4,
+          "gap": 0.132494,
+          "mae": 0.748728,
+          "mean_pred": 2.011911,
+          "mean_true": 2.144405,
+          "n": 84
+        },
+        {
+          "bin": 5,
+          "gap": 0.130304,
+          "mae": 0.76576,
+          "mean_pred": 2.218387,
+          "mean_true": 2.34869,
+          "n": 84
+        },
+        {
+          "bin": 6,
+          "gap": 0.22217,
+          "mae": 0.678672,
+          "mean_pred": 2.39414,
+          "mean_true": 2.61631,
+          "n": 84
+        },
+        {
+          "bin": 7,
+          "gap": 0.242755,
+          "mae": 0.640535,
+          "mean_pred": 2.547959,
+          "mean_true": 2.790714,
+          "n": 84
+        },
+        {
+          "bin": 8,
+          "gap": 0.30528,
+          "mae": 0.749999,
+          "mean_pred": 2.664006,
+          "mean_true": 2.969286,
+          "n": 84
+        },
+        {
+          "bin": 9,
+          "gap": 0.189229,
+          "mae": 0.597536,
+          "mean_pred": 2.815771,
+          "mean_true": 3.005,
+          "n": 84
+        },
+        {
+          "bin": 10,
+          "gap": 0.282268,
+          "mae": 0.511541,
+          "mean_pred": 3.122851,
+          "mean_true": 3.405119,
+          "n": 84
+        }
+      ],
+      "max_abs_gap": 0.30528,
+      "mean_abs_gap": 0.175559,
+      "n_bins": 10,
+      "spearman_mean_pred_vs_mean_true": 1.0
+    },
+    "method": "预测值排序后等分 10 箱比较箱内均值预测与均值实测；残差分布统计；随机森林树间离散度与绝对误差的相关性（不是校准区间）",
+    "probability_calibration": "not_applicable（回归任务）",
+    "residual": {
+      "frac_abs_resid_gt_2rmse": 0.052381,
+      "iqr": 1.161105,
+      "mae": 0.729798,
+      "mean": 0.175559,
+      "median": 0.196279,
+      "n": 840,
+      "rmse": 0.93271,
+      "spearman_pred_vs_abs_resid": -0.115463,
+      "std": 0.916039
+    },
+    "uncertainty": {
+      "empirical_coverage_at_1p96_spread": 0.946429,
+      "n_trees": 100,
+      "note": "树间离散度不是校准区间；覆盖率与 0.95 的偏离说明该区间未经校准（可能过宽或过窄）",
+      "spearman_spread_vs_abs_error": 0.273703,
+      "spread_mean": 0.890963,
+      "spread_median": 0.889928
+    }
+  },
+  "card_format_version": "1.0",
+  "card_id": "drug-line-admet-lipophilicity_astrazeneca",
+  "claims": [
+    {
+      "control_design_declared": false,
+      "endpoint": {
+        "measure": "logD（pH 7.4）",
+        "note": "体外 ADMET 测量是临床结局的替代终点；本卡不作任何临床或药效结论",
+        "surrogate_declared": true,
+        "type": "surrogate"
+      },
+      "headline": true,
+      "margin_ablation": null,
+      "public_benchmark_avg": null,
+      "superior_to_humans": false,
+      "synthetic_or_twin_control": false,
+      "text": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Lipophilicity_AstraZeneca 测试集上的 MAE=0.729798，低于训练集均值零模型的 MAE=0.991988（相对改善 26.43%）"
+    }
+  ],
+  "conclusion": {
+    "level": "L2",
+    "level_name": "零模型对照通过（可复算）",
+    "max_claimable": "仅可声称：在这份公开基准快照、这个划分与这个朴素模型下的计算结果。",
+    "not_claimable": [
+      "不得声称药效、临床价值或监管结论",
+      "不得把体外 ADMET 测量等同于临床结局",
+      "不得把本地复现写成第三方验证",
+      "不得升级为 machine_checked：锚点存在性未核验"
+    ],
+    "statement": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Lipophilicity_AstraZeneca 测试集上的 MAE 低于训练集均值零模型，相对改善 26.43%，达到预注册判据。",
+    "upgrade_blockers": [
+      "锚点存在性未在本次构建中联网核验",
+      "前瞻性 OOD 未做",
+      "第三方核查未做"
+    ]
+  },
+  "dataset": {
+    "license": {
+      "dataverse_deposit": "CC0 1.0",
+      "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+      "tdc_declared": "Not Specified. CC BY 4.0"
+    },
+    "name": "Lipophilicity_AstraZeneca",
+    "provider": "PyTDC 0.4.17",
+    "references": [
+      "AstraZeneca. Experimental in vitro DMPK and physicochemical data on a set of publicly disclosed compounds (2016). doi:10.6019/chembl3301361",
+      "Wu Z. et al. MoleculeNet: a benchmark for molecular machine learning. Chem. Sci. 2018, 9, 513-530."
+    ],
+    "size_matches_tdc_page": true,
+    "snapshot": {
+      "columns": [
+        "Drug_ID",
+        "Drug",
+        "Y"
+      ],
+      "path": "data/snapshots/lipophilicity_astrazeneca.csv",
+      "rows": 4200,
+      "sha256": "a36f6ec8884e083f8dce06ec17e1885ce900ba75fef975f9c451b2a49bd5e170"
+    },
+    "upstream": {
+      "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259595",
+      "dataverse_declared_md5": "86b11a01b981e0096ee9c063c2959bd8",
+      "dataverse_file_id": 4259595,
+      "doi": "doi:10.7910/DVN/21LKWG",
+      "repository": "Harvard Dataverse",
+      "served_md5": "77e72d4ec76530271bf4e296b62368ff"
+    },
+    "version": {
+      "dataverse_dataset_version_id": 501722,
+      "pytdc": "0.4.17",
+      "tdc_page_declared_size": 4200
+    }
+  },
+  "evaluation": {
+    "leakage_screening": {
+      "declared": true,
+      "scope": "见 leakage_screening：骨架 / 精确 SMILES / canonical SMILES 重叠 + 随机 split 对照"
+    }
+  },
+  "generated_by": {
+    "tool": "eval.card",
+    "tool_version": "1.0.0",
+    "tool_versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pytdc": "0.4.17",
+      "python": "3.11.16",
+      "rdkit": "2023.09.6",
+      "scikit-learn": "1.5.2"
+    }
+  },
+  "id": "CLAIM-DRUGLINE-BENCH-LIPOPHILICITY_ASTRAZENECA",
+  "leakage_screening": {
+    "declared": true,
+    "method": "train↔test 与 train↔valid 的骨架重叠、精确 SMILES 重叠、canonical SMILES 重叠",
+    "random_split_comparison": {
+      "delta_test_mae_rf_random_minus_scaffold": -0.099069,
+      "split": {
+        "frac": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "method": "tdc.utils.create_fold",
+        "seed": 42
+      },
+      "test_metrics": {
+        "mean": {
+          "mae": 0.975363,
+          "n": 840,
+          "r2": -0.001586,
+          "rmse": 1.216478,
+          "spearman": null
+        },
+        "median": {
+          "mae": 0.971167,
+          "n": 840,
+          "r2": -0.031718,
+          "rmse": 1.23464,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.630729,
+          "n": 840,
+          "r2": 0.521465,
+          "rmse": 0.840847,
+          "spearman": 0.713589
+        }
+      },
+      "train_test": {
+        "canonical_smiles": {
+          "n_other": 840,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "exact_smiles": {
+          "n_other": 840,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold": {
+          "molecule_level": {
+            "n_other": 840,
+            "n_overlap": 409,
+            "rate": 0.486905
+          },
+          "scaffold_level": {
+            "n_other_scaffolds": 662,
+            "n_overlap": 247,
+            "rate": 0.373112
+          }
+        }
+      }
+    },
+    "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+    "train_test": {
+      "canonical_smiles": {
+        "n_other": 840,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 840,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 840,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 480,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "train_valid": {
+      "canonical_smiles": {
+        "n_other": 420,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 420,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 420,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 253,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "metric_flip": {
+    "actual_metric": "mae",
+    "claimed_metric": "mae",
+    "declared": true,
+    "note": "主指标 MAE 与实算口径一致；rmse / r2 / spearman 为次要指标"
+  },
+  "metrics": {
+    "primary": "mae",
+    "reported": [
+      "mae",
+      "rmse",
+      "r2",
+      "spearman"
+    ],
+    "source": "reports/admet_baseline_metrics.csv（已提交指标表）",
+    "test": {
+      "mean": {
+        "mae": 0.991988,
+        "n": 840,
+        "r2": -0.028219,
+        "rmse": 1.203515,
+        "spearman": null
+      },
+      "median": {
+        "mae": 0.965429,
+        "n": 840,
+        "r2": -0.000967,
+        "rmse": 1.187459,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 0.729798,
+        "n": 840,
+        "r2": 0.382445,
+        "rmse": 0.93271,
+        "spearman": 0.609444
+      }
+    },
+    "valid": {
+      "mean": {
+        "mae": 0.936818,
+        "n": 420,
+        "r2": -8.2e-05,
+        "rmse": 1.174812,
+        "spearman": null
+      },
+      "median": {
+        "mae": 0.920857,
+        "n": 420,
+        "r2": -0.021722,
+        "rmse": 1.187454,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 0.679992,
+        "n": 420,
+        "r2": 0.402075,
+        "rmse": 0.908393,
+        "spearman": 0.640891
+      }
+    }
+  },
+  "model": {
+    "features": {
+      "n_bits": 2048,
+      "radius": 2,
+      "rdkit": "2023.09.6",
+      "type": "morgan_fingerprint"
+    },
+    "is_foundation_model": false,
+    "library": "scikit-learn",
+    "name": "RandomForestRegressor",
+    "note": "本轮不训练基础模型，只评测该朴素基线",
+    "params": {
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "training_data": "仅 split.primary 的 train 子集",
+    "version": "1.5.2"
+  },
+  "model_transparency": {
+    "model_drives_claim": true,
+    "note": "代码、参数、种子、快照哈希齐备，可独立复算；未做第三方核查",
+    "spec_reproducible": true,
+    "third_party_check": false
+  },
+  "ood": {
+    "computed": {
+      "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+      "max_tanimoto_mean": 0.566231,
+      "max_tanimoto_median": 0.589515,
+      "metrics_novel": {
+        "mean": {
+          "mae": 1.153457,
+          "n": 52,
+          "r2": -3.6e-05,
+          "rmse": 1.437017,
+          "spearman": null
+        },
+        "median": {
+          "mae": 1.142308,
+          "n": 52,
+          "r2": -0.011462,
+          "rmse": 1.445203,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 1.024949,
+          "n": 52,
+          "r2": 0.193961,
+          "rmse": 1.290126,
+          "spearman": 0.405329
+        }
+      },
+      "metrics_rest": {
+        "mean": {
+          "mae": 0.981333,
+          "n": 788,
+          "r2": -0.032968,
+          "rmse": 1.186491,
+          "spearman": null
+        },
+        "median": {
+          "mae": 0.953756,
+          "n": 788,
+          "r2": -0.001797,
+          "rmse": 1.168452,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.710321,
+          "n": 788,
+          "r2": 0.400131,
+          "rmse": 0.904168,
+          "spearman": 0.622061
+        }
+      },
+      "n_novel": 52,
+      "n_test": 840,
+      "n_unparsed": 0,
+      "novel_rate": 0.061905,
+      "small_sample_warning": false,
+      "threshold": 0.3
+    },
+    "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+    "prospective_ood": {
+      "note": "未做时间外推 / 新化学系列 / 新靶点的前瞻性 OOD 评估；本卡只提供相似度新颖子集代理",
+      "status": "NOT_VERIFIED"
+    },
+    "setting": "tanimoto_novelty_subset",
+    "threshold": 0.3
+  },
+  "product": "drug-line ADMET 基线（Morgan FP + RandomForest）· Lipophilicity_AstraZeneca",
+  "recorded_on": "2026-12-15",
+  "regulatory": {
+    "actual_status": "不适用：本卡不主张任何监管状态",
+    "claims_qualified": false,
+    "status_declared": false
+  },
+  "release": {
+    "claims_open": true,
+    "code_url": "https://github.com/yimeng2026/drug-line",
+    "license": "MIT"
+  },
+  "result_source": {
+    "evidence": "reports/admet_baseline_metrics.csv 与本卡数字一致（eval.card verify 断言）",
+    "note": "本卡不含任何厂商自报数字；若未来引入自报结果，必须把 type 改为 self_reported",
+    "reproduced_by": "drug-line 钉版环境内本地复算（src/tdc_snapshot.py + eval/card.py）",
+    "self_reported": false,
+    "type": "reproduced"
+  },
+  "ria": {
+    "expected_flags": [],
+    "judgment_mapping": {
+      "RIA-J-ANCHOR": {
+        "field": "anchors[]",
+        "status": "not_verified"
+      },
+      "RIA-J-BENCHLEAK": {
+        "field": "evaluation.leakage_screening",
+        "status": "declared"
+      },
+      "RIA-J-COUNTERFACTUAL": {
+        "field": "claims[0].synthetic_or_twin_control",
+        "status": "not_applicable"
+      },
+      "RIA-J-ENDPOINT": {
+        "field": "claims[0].endpoint",
+        "status": "declared"
+      },
+      "RIA-J-HEADLINE": {
+        "field": "claims[0].margin_ablation",
+        "status": "not_applicable"
+      },
+      "RIA-J-LICENSE": {
+        "field": "release",
+        "status": "declared"
+      },
+      "RIA-J-METRICFLIP": {
+        "field": "metric_flip",
+        "status": "declared"
+      },
+      "RIA-J-MODELTRANSPARENCY": {
+        "field": "model_transparency",
+        "status": "declared"
+      },
+      "RIA-J-REGSTATUS": {
+        "field": "regulatory",
+        "status": "not_applicable"
+      },
+      "RIA-J-SHADOWDEF": {
+        "field": "shadow_definition",
+        "status": "declared"
+      },
+      "RIA-J-WITHDRAWN": {
+        "field": "withdrawal",
+        "status": "not_verified"
+      }
+    }
+  },
+  "shadow_definition": {
+    "declared": true,
+    "note": "测量对象是 TDC 公开基准快照里的体外 ADMET 测量，是临床结局的替身；已在 task.endpoint 与 conclusion 中声明",
+    "present": true
+  },
+  "source": "data/snapshots/lipophilicity_astrazeneca.csv + reports/admet_baseline_metrics.csv（本仓本地复算）",
+  "split": {
+    "comparison": {
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_fold",
+      "seed": 42,
+      "sizes": {
+        "test": 840,
+        "train": 2940,
+        "valid": 420
+      }
+    },
+    "primary": {
+      "assigned_rows": 4200,
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_scaffold_split",
+      "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+      "seed": 42,
+      "sizes": {
+        "test": 840,
+        "train": 2940,
+        "valid": 420
+      },
+      "unparsed": {
+        "test": 0,
+        "train": 0,
+        "valid": 0
+      }
+    },
+    "rule": "所有模型只在 train 上拟合；valid 不用于任何选择或调参；未使用外部数据"
+  },
+  "task": {
+    "endpoint": {
+      "measure": "logD（pH 7.4）",
+      "note": "体外 ADMET 测量 ≠ 临床结局",
+      "surrogate_declared": true,
+      "type": "surrogate"
+    },
+    "entity_col": "Drug",
+    "label_col": "Y",
+    "name": "logD（pH 7.4） 回归",
+    "type": "regression"
+  },
+  "unverified": [
+    {
+      "item": "锚点存在性",
+      "reason": "离线构建未重新探活 URL/DOI；RIA L0 图谱中无对应节点；快照期仅记录了上游 md5",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "前瞻性 OOD",
+      "reason": "未做时间外推 / 新化学系列 / 新靶点评估",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "上游数据集原始文献的撤稿状态",
+      "reason": "未联网核查",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "第三方核查",
+      "reason": "仅有本仓本地复现，无独立第三方复算",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "不确定度区间校准",
+      "reason": "只给出树间离散度与误差的相关性，未做共形预测等区间校准",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "withdrawal": {
+    "disclosed": true,
+    "reason": "本卡不依赖单一文献结论；上游数据集原始文献的撤稿状态未联网核查（见 unverified）",
+    "retracted": false
+  }
+}

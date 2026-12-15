@@ -1,0 +1,670 @@
+{
+  "anchors": [
+    {
+      "checked_at": null,
+      "http_status": null,
+      "kind": "url",
+      "note": "离线构建未重新探活；快照期记录了上游 md5",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/4259569",
+      "value": "TDC 数据文件（抓取来源）",
+      "verified": null
+    },
+    {
+      "doi": "10.7910/DVN/21LKWG",
+      "kind": "doi",
+      "note": "未在 RIA L0 图谱中命中，未联网核验",
+      "value": "TDC Dataverse 仓库",
+      "verified": null
+    }
+  ],
+  "baselines": {
+    "improvement": {
+      "h1_pass": true,
+      "h1_threshold": 0.1,
+      "relative_mae_improvement": 0.237302
+    },
+    "naive_model": {
+      "name": "Morgan FP + RandomForestRegressor",
+      "test": {
+        "mae": 0.432079,
+        "n": 182,
+        "r2": 0.415197,
+        "rmse": 0.524886,
+        "spearman": 0.668316
+      }
+    },
+    "zero_model": {
+      "name": "训练集均值",
+      "test": {
+        "mae": 0.566514,
+        "n": 182,
+        "r2": -0.03063,
+        "rmse": 0.696806,
+        "spearman": null
+      }
+    }
+  },
+  "calibration": {
+    "binned": {
+      "bins": [
+        {
+          "bin": 1,
+          "gap": -0.210296,
+          "mae": 0.564445,
+          "mean_pred": -6.28526,
+          "mean_true": -6.495556,
+          "n": 19
+        },
+        {
+          "bin": 2,
+          "gap": -0.0419,
+          "mae": 0.453101,
+          "mean_pred": -5.650132,
+          "mean_true": -5.692032,
+          "n": 19
+        },
+        {
+          "bin": 3,
+          "gap": -0.152565,
+          "mae": 0.408504,
+          "mean_pred": -5.296441,
+          "mean_true": -5.449006,
+          "n": 18
+        },
+        {
+          "bin": 4,
+          "gap": -0.067151,
+          "mae": 0.405143,
+          "mean_pred": -5.119513,
+          "mean_true": -5.186664,
+          "n": 18
+        },
+        {
+          "bin": 5,
+          "gap": -0.381536,
+          "mae": 0.622199,
+          "mean_pred": -4.98846,
+          "mean_true": -5.369996,
+          "n": 18
+        },
+        {
+          "bin": 6,
+          "gap": -0.655212,
+          "mae": 0.655212,
+          "mean_pred": -4.972566,
+          "mean_true": -5.627778,
+          "n": 18
+        },
+        {
+          "bin": 7,
+          "gap": -0.317442,
+          "mae": 0.396479,
+          "mean_pred": -4.97144,
+          "mean_true": -5.288882,
+          "n": 18
+        },
+        {
+          "bin": 8,
+          "gap": 0.151602,
+          "mae": 0.281305,
+          "mean_pred": -4.908647,
+          "mean_true": -4.757045,
+          "n": 18
+        },
+        {
+          "bin": 9,
+          "gap": -0.063909,
+          "mae": 0.328548,
+          "mean_pred": -4.775876,
+          "mean_true": -4.839784,
+          "n": 18
+        },
+        {
+          "bin": 10,
+          "gap": 0.111692,
+          "mae": 0.197336,
+          "mean_pred": -4.604133,
+          "mean_true": -4.492441,
+          "n": 18
+        }
+      ],
+      "max_abs_gap": 0.655212,
+      "mean_abs_gap": 0.215331,
+      "n_bins": 10,
+      "spearman_mean_pred_vs_mean_true": 0.866667
+    },
+    "method": "预测值排序后等分 10 箱比较箱内均值预测与均值实测；残差分布统计；随机森林树间离散度与绝对误差的相关性（不是校准区间）",
+    "probability_calibration": "not_applicable（回归任务）",
+    "residual": {
+      "frac_abs_resid_gt_2rmse": 0.021978,
+      "iqr": 0.745878,
+      "mae": 0.432079,
+      "mean": -0.16227,
+      "median": -0.165362,
+      "n": 182,
+      "rmse": 0.524886,
+      "spearman_pred_vs_abs_resid": -0.271514,
+      "std": 0.499174
+    },
+    "uncertainty": {
+      "empirical_coverage_at_1p96_spread": 0.983516,
+      "n_trees": 100,
+      "note": "树间离散度不是校准区间；覆盖率与 0.95 的偏离说明该区间未经校准（可能过宽或过窄）",
+      "spearman_spread_vs_abs_error": 0.467653,
+      "spread_mean": 0.559409,
+      "spread_median": 0.604103
+    }
+  },
+  "card_format_version": "1.0",
+  "card_id": "drug-line-admet-caco2_wang",
+  "claims": [
+    {
+      "control_design_declared": false,
+      "endpoint": {
+        "measure": "Caco-2 细胞有效渗透系数（log）",
+        "note": "体外 ADMET 测量是临床结局的替代终点；本卡不作任何临床或药效结论",
+        "surrogate_declared": true,
+        "type": "surrogate"
+      },
+      "headline": true,
+      "margin_ablation": null,
+      "public_benchmark_avg": null,
+      "superior_to_humans": false,
+      "synthetic_or_twin_control": false,
+      "text": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Caco2_Wang 测试集上的 MAE=0.432079，低于训练集均值零模型的 MAE=0.566514（相对改善 23.73%）"
+    }
+  ],
+  "conclusion": {
+    "level": "L2",
+    "level_name": "零模型对照通过（可复算）",
+    "max_claimable": "仅可声称：在这份公开基准快照、这个划分与这个朴素模型下的计算结果。",
+    "not_claimable": [
+      "不得声称药效、临床价值或监管结论",
+      "不得把体外 ADMET 测量等同于临床结局",
+      "不得把本地复现写成第三方验证",
+      "不得升级为 machine_checked：锚点存在性未核验"
+    ],
+    "statement": "在 TDC scaffold split（seed=42）下，Morgan FP + 随机森林在 Caco2_Wang 测试集上的 MAE 低于训练集均值零模型，相对改善 23.73%，达到预注册判据。",
+    "upgrade_blockers": [
+      "锚点存在性未在本次构建中联网核验",
+      "前瞻性 OOD 未做",
+      "第三方核查未做"
+    ]
+  },
+  "dataset": {
+    "license": {
+      "dataverse_deposit": "CC0 1.0",
+      "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+      "tdc_declared": "Not Specified. CC BY 4.0"
+    },
+    "name": "Caco2_Wang",
+    "provider": "PyTDC 0.4.17",
+    "references": [
+      "Wang NN et al. ADME Properties Evaluation in Drug Discovery: Prediction of Caco-2 Cell Permeability Using a Combination of NSGA-II and Boosting. J. Chem. Inf. Model. 2016, 56(4), 763-773."
+    ],
+    "size_matches_tdc_page": false,
+    "snapshot": {
+      "columns": [
+        "Drug_ID",
+        "Drug",
+        "Y"
+      ],
+      "path": "data/snapshots/caco2_wang.csv",
+      "rows": 910,
+      "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305"
+    },
+    "upstream": {
+      "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259569",
+      "dataverse_declared_md5": "5917ffda146f4ccfc24791951c16bae1",
+      "dataverse_file_id": 4259569,
+      "doi": "doi:10.7910/DVN/21LKWG",
+      "repository": "Harvard Dataverse",
+      "served_md5": "11681ff33d65be3a751a3fb0e45fa1a6"
+    },
+    "version": {
+      "dataverse_dataset_version_id": 501722,
+      "pytdc": "0.4.17",
+      "tdc_page_declared_size": 906
+    }
+  },
+  "evaluation": {
+    "leakage_screening": {
+      "declared": true,
+      "scope": "见 leakage_screening：骨架 / 精确 SMILES / canonical SMILES 重叠 + 随机 split 对照"
+    }
+  },
+  "generated_by": {
+    "tool": "eval.card",
+    "tool_version": "1.0.0",
+    "tool_versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pytdc": "0.4.17",
+      "python": "3.11.16",
+      "rdkit": "2023.09.6",
+      "scikit-learn": "1.5.2"
+    }
+  },
+  "id": "CLAIM-DRUGLINE-BENCH-CACO2_WANG",
+  "leakage_screening": {
+    "declared": true,
+    "method": "train↔test 与 train↔valid 的骨架重叠、精确 SMILES 重叠、canonical SMILES 重叠",
+    "random_split_comparison": {
+      "delta_test_mae_rf_random_minus_scaffold": -0.070091,
+      "split": {
+        "frac": [
+          0.7,
+          0.1,
+          0.2
+        ],
+        "method": "tdc.utils.create_fold",
+        "seed": 42
+      },
+      "test_metrics": {
+        "mean": {
+          "mae": 0.629674,
+          "n": 182,
+          "r2": -9e-05,
+          "rmse": 0.797053,
+          "spearman": null
+        },
+        "median": {
+          "mae": 0.62453,
+          "n": 182,
+          "r2": -0.019432,
+          "rmse": 0.804723,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.361988,
+          "n": 182,
+          "r2": 0.602501,
+          "rmse": 0.502499,
+          "spearman": 0.784675
+        }
+      },
+      "train_test": {
+        "canonical_smiles": {
+          "n_other": 182,
+          "n_overlap": 2,
+          "rate": 0.010989
+        },
+        "exact_smiles": {
+          "n_other": 182,
+          "n_overlap": 2,
+          "rate": 0.010989
+        },
+        "scaffold": {
+          "molecule_level": {
+            "n_other": 182,
+            "n_overlap": 104,
+            "rate": 0.571429
+          },
+          "scaffold_level": {
+            "n_other_scaffolds": 143,
+            "n_overlap": 66,
+            "rate": 0.461538
+          }
+        }
+      }
+    },
+    "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+    "train_test": {
+      "canonical_smiles": {
+        "n_other": 182,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 182,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 182,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 72,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "train_valid": {
+      "canonical_smiles": {
+        "n_other": 91,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "exact_smiles": {
+        "n_other": 91,
+        "n_overlap": 0,
+        "rate": 0.0
+      },
+      "scaffold": {
+        "molecule_level": {
+          "n_other": 91,
+          "n_overlap": 0,
+          "rate": 0.0
+        },
+        "scaffold_level": {
+          "n_other_scaffolds": 59,
+          "n_overlap": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "metric_flip": {
+    "actual_metric": "mae",
+    "claimed_metric": "mae",
+    "declared": true,
+    "note": "主指标 MAE 与实算口径一致；rmse / r2 / spearman 为次要指标"
+  },
+  "metrics": {
+    "primary": "mae",
+    "reported": [
+      "mae",
+      "rmse",
+      "r2",
+      "spearman"
+    ],
+    "source": "reports/admet_baseline_metrics.csv（已提交指标表）",
+    "test": {
+      "mean": {
+        "mae": 0.566514,
+        "n": 182,
+        "r2": -0.03063,
+        "rmse": 0.696806,
+        "spearman": null
+      },
+      "median": {
+        "mae": 0.586528,
+        "n": 182,
+        "r2": -0.130997,
+        "rmse": 0.729947,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 0.432079,
+        "n": 182,
+        "r2": 0.415197,
+        "rmse": 0.524886,
+        "spearman": 0.668316
+      }
+    },
+    "valid": {
+      "mean": {
+        "mae": 0.654359,
+        "n": 91,
+        "r2": -0.008727,
+        "rmse": 0.771542,
+        "spearman": null
+      },
+      "median": {
+        "mae": 0.654448,
+        "n": 91,
+        "r2": -0.067824,
+        "rmse": 0.793821,
+        "spearman": null
+      },
+      "rf": {
+        "mae": 0.426482,
+        "n": 91,
+        "r2": 0.51508,
+        "rmse": 0.534943,
+        "spearman": 0.755961
+      }
+    }
+  },
+  "model": {
+    "features": {
+      "n_bits": 2048,
+      "radius": 2,
+      "rdkit": "2023.09.6",
+      "type": "morgan_fingerprint"
+    },
+    "is_foundation_model": false,
+    "library": "scikit-learn",
+    "name": "RandomForestRegressor",
+    "note": "本轮不训练基础模型，只评测该朴素基线",
+    "params": {
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "training_data": "仅 split.primary 的 train 子集",
+    "version": "1.5.2"
+  },
+  "model_transparency": {
+    "model_drives_claim": true,
+    "note": "代码、参数、种子、快照哈希齐备，可独立复算；未做第三方核查",
+    "spec_reproducible": true,
+    "third_party_check": false
+  },
+  "ood": {
+    "computed": {
+      "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+      "max_tanimoto_mean": 0.429437,
+      "max_tanimoto_median": 0.392373,
+      "metrics_novel": {
+        "mean": {
+          "mae": 0.468705,
+          "n": 71,
+          "r2": -0.03159,
+          "rmse": 0.552109,
+          "spearman": null
+        },
+        "median": {
+          "mae": 0.514773,
+          "n": 71,
+          "r2": -0.171192,
+          "rmse": 0.588282,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.53173,
+          "n": 71,
+          "r2": -0.265885,
+          "rmse": 0.611602,
+          "spearman": 0.466498
+        }
+      },
+      "metrics_rest": {
+        "mean": {
+          "mae": 0.629077,
+          "n": 111,
+          "r2": -0.031344,
+          "rmse": 0.775326,
+          "spearman": null
+        },
+        "median": {
+          "mae": 0.632426,
+          "n": 111,
+          "r2": -0.119088,
+          "rmse": 0.807634,
+          "spearman": null
+        },
+        "rf": {
+          "mae": 0.368339,
+          "n": 111,
+          "r2": 0.635473,
+          "rmse": 0.460943,
+          "spearman": 0.819693
+        }
+      },
+      "n_novel": 71,
+      "n_test": 182,
+      "n_unparsed": 0,
+      "novel_rate": 0.39011,
+      "small_sample_warning": false,
+      "threshold": 0.3
+    },
+    "definition": "测试集中与任一训练分子的最大 Morgan Tanimoto（radius=2, fpSize=2048）< 0.3 的分子",
+    "prospective_ood": {
+      "note": "未做时间外推 / 新化学系列 / 新靶点的前瞻性 OOD 评估；本卡只提供相似度新颖子集代理",
+      "status": "NOT_VERIFIED"
+    },
+    "setting": "tanimoto_novelty_subset",
+    "threshold": 0.3
+  },
+  "product": "drug-line ADMET 基线（Morgan FP + RandomForest）· Caco2_Wang",
+  "recorded_on": "2026-12-15",
+  "regulatory": {
+    "actual_status": "不适用：本卡不主张任何监管状态",
+    "claims_qualified": false,
+    "status_declared": false
+  },
+  "release": {
+    "claims_open": true,
+    "code_url": "https://github.com/yimeng2026/drug-line",
+    "license": "MIT"
+  },
+  "result_source": {
+    "evidence": "reports/admet_baseline_metrics.csv 与本卡数字一致（eval.card verify 断言）",
+    "note": "本卡不含任何厂商自报数字；若未来引入自报结果，必须把 type 改为 self_reported",
+    "reproduced_by": "drug-line 钉版环境内本地复算（src/tdc_snapshot.py + eval/card.py）",
+    "self_reported": false,
+    "type": "reproduced"
+  },
+  "ria": {
+    "expected_flags": [],
+    "judgment_mapping": {
+      "RIA-J-ANCHOR": {
+        "field": "anchors[]",
+        "status": "not_verified"
+      },
+      "RIA-J-BENCHLEAK": {
+        "field": "evaluation.leakage_screening",
+        "status": "declared"
+      },
+      "RIA-J-COUNTERFACTUAL": {
+        "field": "claims[0].synthetic_or_twin_control",
+        "status": "not_applicable"
+      },
+      "RIA-J-ENDPOINT": {
+        "field": "claims[0].endpoint",
+        "status": "declared"
+      },
+      "RIA-J-HEADLINE": {
+        "field": "claims[0].margin_ablation",
+        "status": "not_applicable"
+      },
+      "RIA-J-LICENSE": {
+        "field": "release",
+        "status": "declared"
+      },
+      "RIA-J-METRICFLIP": {
+        "field": "metric_flip",
+        "status": "declared"
+      },
+      "RIA-J-MODELTRANSPARENCY": {
+        "field": "model_transparency",
+        "status": "declared"
+      },
+      "RIA-J-REGSTATUS": {
+        "field": "regulatory",
+        "status": "not_applicable"
+      },
+      "RIA-J-SHADOWDEF": {
+        "field": "shadow_definition",
+        "status": "declared"
+      },
+      "RIA-J-WITHDRAWN": {
+        "field": "withdrawal",
+        "status": "not_verified"
+      }
+    }
+  },
+  "shadow_definition": {
+    "declared": true,
+    "note": "测量对象是 TDC 公开基准快照里的体外 ADMET 测量，是临床结局的替身；已在 task.endpoint 与 conclusion 中声明",
+    "present": true
+  },
+  "source": "data/snapshots/caco2_wang.csv + reports/admet_baseline_metrics.csv（本仓本地复算）",
+  "split": {
+    "comparison": {
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_fold",
+      "seed": 42,
+      "sizes": {
+        "test": 182,
+        "train": 637,
+        "valid": 91
+      }
+    },
+    "primary": {
+      "assigned_rows": 910,
+      "frac": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "method": "tdc.utils.create_scaffold_split",
+      "scaffold_definition": "RDKit MurckoScaffold.MurckoScaffoldSmiles(mol, includeChirality=False)",
+      "seed": 42,
+      "sizes": {
+        "test": 182,
+        "train": 637,
+        "valid": 91
+      },
+      "unparsed": {
+        "test": 0,
+        "train": 0,
+        "valid": 0
+      }
+    },
+    "rule": "所有模型只在 train 上拟合；valid 不用于任何选择或调参；未使用外部数据"
+  },
+  "task": {
+    "endpoint": {
+      "measure": "Caco-2 细胞有效渗透系数（log）",
+      "note": "体外 ADMET 测量 ≠ 临床结局",
+      "surrogate_declared": true,
+      "type": "surrogate"
+    },
+    "entity_col": "Drug",
+    "label_col": "Y",
+    "name": "Caco-2 细胞有效渗透系数（log） 回归",
+    "type": "regression"
+  },
+  "unverified": [
+    {
+      "item": "锚点存在性",
+      "reason": "离线构建未重新探活 URL/DOI；RIA L0 图谱中无对应节点；快照期仅记录了上游 md5",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "前瞻性 OOD",
+      "reason": "未做时间外推 / 新化学系列 / 新靶点评估",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "上游数据集原始文献的撤稿状态",
+      "reason": "未联网核查",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "第三方核查",
+      "reason": "仅有本仓本地复现，无独立第三方复算",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "不确定度区间校准",
+      "reason": "只给出树间离散度与误差的相关性，未做共形预测等区间校准",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "withdrawal": {
+    "disclosed": true,
+    "reason": "本卡不依赖单一文献结论；上游数据集原始文献的撤稿状态未联网核查（见 unverified）",
+    "retracted": false
+  }
+}

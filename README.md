@@ -29,14 +29,17 @@
 prereg/0001-admet-baseline.md   预注册（结果前提交）
 src/canonicalize.py             SMILES/CSV -> canonical SMILES + InChIKey + 分子式 + 分子量
 src/tdc_snapshot.py             快照抓取 / 校验 / scaffold split + 零模型与朴素基线
+eval/                           评测层：benchmark card 构建 / 校验 / 泄漏与校准审计
+eval/schemas/                   卡片 schema（零依赖 JSON Schema 子集）
 claims/                         主张记录示例（*.claim.json）与预期 flags
 tools/ria_check.py              RIA 主张审计：lint --receipt → verify-receipt → 断言
 docs/RIA-CLAIM-AUDIT.md         11 条判据到 AI 药物主张的映射与边界
+docs/BENCHMARK-CARDS.md         三张评测卡的汇总与逐卡明细（脚本生成）
 env/requirements.txt            钉版依赖与逐条选版依据
 env/requirements-dev.txt        测试与审计依赖（含 ria-lint==0.6.0）
 env/requirements.lock.txt       验证环境的完整冻结版本（脚本生成）
 data/snapshots/                 快照 CSV + meta JSON + manifest（脚本生成）
-reports/                        指标表、运行记录、RIA 回执、验证状态（脚本生成）
+reports/                        指标表、运行记录、RIA 回执、评测卡、验证状态（脚本生成）
 tests/                          pytest
 .github/                        CI 与 Dependabot
 ```
@@ -48,11 +51,13 @@ tests/                          pytest
 | `data/snapshots/*.csv`、`*.meta.json`、`manifest.json` | `python src/tdc_snapshot.py fetch` |
 | `reports/admet_baseline_metrics.csv`、`.md` | `python src/tdc_snapshot.py baseline` |
 | `reports/admet_baseline_run.json` | 同上 |
+| `reports/benchmark_cards/*.card.json`、`manifest.json` | `python -m eval.card build` |
+| `docs/BENCHMARK-CARDS.md` | 同上 |
 | `reports/ria_receipts.json`、`reports/ria_audit.json` | `python tools/ria_check.py` |
 | `reports/verification_status.json` | 每次 `pytest` 会话结束自动写出 |
 | `env/requirements.lock.txt` | `uv pip freeze` |
 
-手写文件：`claims/*.claim.json`（示例主张记录）、`claims/expected_flags.json`（期望判据）、`prereg/`、`docs/`。
+手写文件：`claims/*.claim.json`（示例主张记录）、`claims/expected_flags.json`（期望判据）、`prereg/`、`docs/RIA-CLAIM-AUDIT.md`、`eval/` 下的代码与 schema。
 
 ## 快速开始
 
@@ -67,6 +72,10 @@ python src/canonicalize.py --csv in.csv --smiles-col smiles --out out.csv --pass
 python src/tdc_snapshot.py fetch    --out data/snapshots --cache .cache/tdc
 python src/tdc_snapshot.py verify   --out data/snapshots
 python src/tdc_snapshot.py baseline --out data/snapshots --reports reports
+
+# 评测卡（离线）：build 生成卡片与文档，verify 校验 schema 并重算关键数字
+python -m eval.card build
+python -m eval.card verify
 
 # RIA 主张审计（离线；ria-lint==0.6.0）
 python tools/ria_check.py --claims claims --reports reports
@@ -102,6 +111,26 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 - 产物：`reports/ria_receipts.json`、`reports/ria_audit.json`（脚本生成）。
 - CI 在测试之后跑同一条命令。
 
+## 评测层（benchmark card）
+
+`eval/` 把「数据集 → 划分 → 基线 → 泄漏 → 校准 → OOD → 结论等级」固化成机器可读的卡片，字段尽量对齐 RIA 的 11 条判据。
+
+- **卡片格式**：`eval/schemas/benchmark_card.schema.json`（零依赖 JSON Schema 子集，校验器在 `eval/card_schema.py`）。
+  必含：任务、数据集与版本/哈希/许可、split 规则与种子、指标、零模型/朴素基线、被评模型与版本、
+  结果来源（`reproduced` / `self_reported`）、泄漏筛查、校准、OOD 设置、结论等级、未验证项。
+- **卡片同时是一份合法的 RIA 主张记录**：顶层 `id/product/source/recorded_on/release/evaluation/claims/
+  model_transparency/regulatory/shadow_definition/metric_flip/withdrawal/anchors` 直接供 `ria-lint` 读取，
+  `ria.expected_flags` 由 `python -m eval.card verify` 复核（当前为 `[]`）。
+- **CLI**：`python -m eval.card build`（生成 3 张卡 + `docs/BENCHMARK-CARDS.md`）、`python -m eval.card verify`
+  （schema 校验 + 重算关键数字 + 与已提交指标表交叉核对 + RIA 判据复核 + 不变量检查）。
+- **本轮做了什么**：scaffold 重叠/泄漏审计（train↔test 骨架、精确 SMILES、canonical SMILES 重叠率）、
+  随机 split 与 scaffold split 对照（同一模型、同一 seed）、残差与分箱校准、树间离散度与误差的相关性、
+  Tanimoto 新颖子集（OOD 代理）。
+- **算不出来的写 NOT_VERIFIED**：前瞻性 OOD、锚点联网核验、上游文献撤稿状态、第三方核查、不确定度区间校准。
+- 边界：**不训练基础模型**（被评模型只是朴素基线）、**不把自报指标写成复现值**、不给临床建议。
+
+三张卡的核心数字见 [docs/BENCHMARK-CARDS.md](docs/BENCHMARK-CARDS.md)。
+
 ## 验证状态
 
 | 项目 | 状态 | 证据 |
@@ -118,6 +147,11 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 | RIA 判据覆盖 | 已验证 | 3 条示例记录覆盖全部 11 条判据（`tests/test_ria_check.py::test_examples_cover_all_judgments`） |
 | RIA 回执可复算与确定性 | 已验证 | `verify-receipt` 通过；两次 lint 的 `core_sha256` 一致；进程内独立重算一致；篡改回执会被判失败（负控） |
 | 已声明记录不误报 | 已验证 | `tests/test_ria_check.py::test_fully_declared_record_has_no_flags`（正控） |
+| 评测卡 schema | 已验证 | 3 张卡通过 schema；缺字段 / 类型错 / 额外字段 / 非法枚举 / 非法状态均被拒（`tests/test_eval_card.py`） |
+| 泄漏审计 | 已验证 | scaffold split 下 train↔test 骨架与 SMILES 重叠均为 0；随机 split 下存在重叠且测试集更乐观 |
+| 评测卡可重算 | 已验证 | 重建卡片与已提交卡片逐字节一致；与 `reports/admet_baseline_metrics.csv` 交叉核对一致 |
+| 评测卡 RIA 复核 | 已验证 | 3 张卡 `ria-lint` flags 均为 `[]`（已声明项齐全） |
+| 前瞻性 OOD / 第三方核查 / 区间校准 | **NOT_VERIFIED** | 卡片 `unverified` 中逐项标注 |
 | L3 外部验证 / L4 实验事实 | **未做** | 不在本预注册范围 |
 
 `reports/verification_status.json` 由 pytest 自动生成，列出因缺网络/缺快照而被跳过（即未验证）的测试；当前提交对应的那次运行是 0 条。
