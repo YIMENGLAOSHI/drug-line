@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/bin/
+env/lib/
+
+# 测试与缓存
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# 本地抓取缓存（TDC 原始 .tab 文件不提交，只提交 data/snapshots/ 下的规范化快照）
+.cache/
+tdc_cache/
+data/cache/
+
+# 本地实验草稿（不属于预注册产物）
+scratch/
+*.local.json
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,31 @@
+{
+  "note": "由 pytest 自动生成；列出因缺少网络/快照而被跳过、因此未验证的测试。",
+  "exitstatus": 0,
+  "not_verified_count": 6,
+  "not_verified": [
+    {
+      "nodeid": "tests/test_no_secrets.py::test_no_token_like_strings_in_commit_messages",
+      "reason": "Skipped: NOT_VERIFIED: 当前目录不是 git 仓库或没有提交历史"
+    },
+    {
+      "nodeid": "tests/test_tdc_snapshot.py::test_baseline_is_deterministic_and_complete",
+      "reason": "Skipped: NOT_VERIFIED: 未找到已提交快照 data/snapshots/manifest.json"
+    },
+    {
+      "nodeid": "tests/test_tdc_snapshot.py::test_scaffold_split_has_no_scaffold_leakage",
+      "reason": "Skipped: NOT_VERIFIED: 未找到已提交快照 data/snapshots/manifest.json"
+    },
+    {
+      "nodeid": "tests/test_tdc_snapshot.py::test_scaffold_split_is_deterministic",
+      "reason": "Skipped: NOT_VERIFIED: 未找到已提交快照 data/snapshots/manifest.json"
+    },
+    {
+      "nodeid": "tests/test_tdc_snapshot.py::test_snapshot_metadata_complete",
+      "reason": "Skipped: NOT_VERIFIED: 未找到已提交快照 data/snapshots/manifest.json"
+    },
+    {
+      "nodeid": "tests/test_tdc_snapshot.py::test_verify_snapshots_clean",
+      "reason": "Skipped: NOT_VERIFIED: 未找到已提交快照 data/snapshots/manifest.json"
+    }
+  ]
+}

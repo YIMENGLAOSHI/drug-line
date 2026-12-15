@@ -1,0 +1,45 @@
+# 运行环境：Python 3.11（本次验证环境为 CPython 3.11.16，Linux x86_64）
+#
+# 选版原则
+# 1. 先满足 PyTDC 0.4.17 声明的依赖区间（见 https://pypi.org/pypi/PyTDC/0.4.17/json）；
+# 2. 区间内取「可安装且已在本仓验证过」的版本；
+# 3. 任何偏离都必须记录在 README 的「已验证/未验证」表里，不得静默升级。
+#
+# 传输依赖的完整冻结版本见 env/requirements.lock.txt（由 `uv pip freeze` 生成，禁止手改）。
+
+# --- 化学信息学 -------------------------------------------------------------
+# rdkit 2023.9.6：PyTDC 0.4.17 声明 rdkit>=2023.9.5,<2024.3.1，2023.9.6 是区间内最新版本。
+# canonical SMILES / InChIKey / Morgan 指纹都随 RDKit 版本变化，所以这一行是结果契约的一部分。
+rdkit==2023.9.6
+
+# --- 数值与数据 -------------------------------------------------------------
+# numpy 1.26.4：PyTDC 0.4.17 声明 numpy>=1.26.4,<2.0.0，1.26.4 是 1.x 末版，Python 3.11 有官方 wheel。
+numpy==1.26.4
+
+# pandas 2.2.3：PyTDC 0.4.17 声明 pandas>=2.1.4,<3.0.0，2.2.3 是 2.2.x 末版，Python 3.11 有官方 wheel。
+pandas==2.2.3
+
+# scipy 1.17.1：本仓直接用 scipy.stats.spearmanr；该版本在验证环境中与 numpy 1.26.4 正常协作。
+scipy==1.17.1
+
+# scikit-learn 1.5.2：PyTDC 0.4.17 声明 scikit-learn>=1.2.2,<2.0.0；
+# 1.5.2 同时支持 numpy 1.26 与 Python 3.11，RandomForestRegressor 行为稳定。
+scikit-learn==1.5.2
+
+# --- 数据来源 ---------------------------------------------------------------
+# PyTDC 0.4.17：最新的 0.4.x；1.x 依赖 transformers/accelerate（会拖入 torch），
+# 对「只抓三个 ADMET 数据集 + scaffold split」这个用途过重，故钉 0.4.17。
+pytdc==0.4.17
+
+# requests 2.34.2：PyTDC 与本仓读取 Dataverse 文件元数据都直接依赖；2.34.2 为验证环境解析结果。
+requests==2.34.2
+
+# --- PyTDC 的两个隐式依赖（必须显式钉住，否则 CI 与本地会解析出不同环境）---
+# setuptools 80.9.0：PyTDC 0.4.17 在 import 时执行 `import pkg_resources`，本环境默认没有 setuptools，
+# 必须显式安装；80.9.0 是本次验证确认仍提供 pkg_resources 的版本。
+setuptools==80.9.0
+
+# dataclasses 0.6：PyTDC 0.4.17 声明 dataclasses>=0.6,<1.0；0.7/0.8 的 Requires-Python 为 >=3.6,<3.7，
+# pip 在 Python 3.11 上只会选到 0.6，这里显式钉住以保证 pip/uv 环境一致。
+# 验证过：在 Python 3.11 上标准库 dataclasses 仍然优先，site-packages 里的这个包不会被用到。
+dataclasses==0.6

@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "network: 需要联网的测试；无网络或上游不可达时 skip，并在报告里记 NOT_VERIFIED",
+    "snapshot: 依赖已提交的 data/snapshots 快照；快照缺失时 skip 并记 NOT_VERIFIED",
+]
