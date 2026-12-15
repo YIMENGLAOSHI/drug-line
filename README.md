@@ -1,5 +1,7 @@
 # drug-line
 
+[![CI](https://github.com/yimeng2026/drug-line/actions/workflows/ci.yml/badge.svg)](https://github.com/yimeng2026/drug-line/actions/workflows/ci.yml)
+
 药品线的第一块可执行骨架：**预注册 → 数据快照 → 零模型/朴素基线 → 证据分级**。
 
 本仓库只做「可复算的基线」，不产出药物发现结论，不提供临床用药建议。
@@ -82,7 +84,26 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 
 ## 验证状态
 
-见本节末尾与 `reports/verification_status.json`（pytest 自动生成，列出被跳过即未验证的测试）。
+| 项目 | 状态 | 证据 |
+| --- | --- | --- |
+| 依赖钉版安装（uv，Python 3.11.16） | 已验证 | `env/requirements.txt` 全部安装并跑通全部测试 |
+| 依赖钉版解析（pip） | 已验证 | 独立 venv 中 `pip install --dry-run -r env/requirements.txt -r env/requirements-dev.txt` 解析成功，119 个包与 `env/requirements.lock.txt` 逐版本一致 |
+| canonicalize 已知值 / 确定性 | 已验证 | `tests/test_canonicalize.py`（阿司匹林、咖啡因、乙醇、对乙酰氨基酚、布洛芬；重复运行逐字节一致） |
+| 三个数据集快照 | 已验证 | `data/snapshots/*.meta.json`：sha256、上游 md5、许可、引用、抓取时间 |
+| 划分与 TDC 原生 `get_split(method="scaffold")` 一致 | 已验证 | `tests/test_tdc_snapshot.py::test_tdc_native_split_matches_snapshot_split`（联网） |
+| 骨架无跨划分泄漏 | 已验证 | `test_scaffold_split_has_no_scaffold_leakage` |
+| 基线指标表 | 已验证 | `reports/admet_baseline_metrics.md`（脚本生成） |
+| 基线可重算 | 已验证 | 同种子两次运行指标表逐字节一致；CI 另做一次重算比对（仅提示，不阻断） |
+| 令牌扫描 | 已验证 | `tests/test_no_secrets.py`（文件 + 提交信息） |
+| L3 外部验证 / L4 实验事实 | **未做** | 不在本预注册范围 |
+
+`reports/verification_status.json` 由 pytest 自动生成，列出因缺网络/缺快照而被跳过（即未验证）的测试；当前提交对应的那次运行是 0 条。
+
+### 已知偏差与注意事项
+
+- `Caco2_Wang` 快照为 **910 行**，TDC 页面写的是 906 行；差异原样记录在 meta 的 `size_matches_tdc_page: false`，未做任何裁剪。
+- Dataverse 元数据里声明的 md5 对应 **original 格式**文件，与 TDC 实际下载到的 ingested `.tab` 的 md5 不同；两个值都记录在 `*.meta.json` 里。
+- 基线只跑**单一种子**（`seed=42`），不做多种子平均，也不做显著性检验；结论上限为 L2。
 
 ## 边界
 
