@@ -6,21 +6,21 @@
       "dataset": "Caco2_Wang",
       "filename": "caco2_wang.card.json",
       "rows": 910,
-      "sha256": "cee5f2cb67499795918aa558ea74d66fb3ca0cf1dc4ff89c9d75b9af09c54031"
+      "sha256": "629c7500de04baace2b0bf524ff5cd673dd052b38b5df839ce0b401597a13ab4"
     },
     {
       "card_id": "drug-line-admet-lipophilicity_astrazeneca",
       "dataset": "Lipophilicity_AstraZeneca",
       "filename": "lipophilicity_astrazeneca.card.json",
       "rows": 4200,
-      "sha256": "c74996dd9d5b9d8f55557542ac8b4e8f815fc92003209415f565bbc3bd6454ea"
+      "sha256": "a47c43531d4f718fecb0d25514121dafa5db890fc51b873fbbd284f35893679e"
     },
     {
       "card_id": "drug-line-admet-solubility_aqsoldb",
       "dataset": "Solubility_AqSolDB",
       "filename": "solubility_aqsoldb.card.json",
       "rows": 9982,
-      "sha256": "f76367553fedd5a1e4245f01fdb07d0525a0b372769a340afe661eb67ae39535"
+      "sha256": "66bacac0d6b94a55c4be0fef8dbcea903e396d55584ecb8bc41f26cb56181e3c"
     }
   ],
   "schema": "eval/schemas/benchmark_card.schema.json",

@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import math
+import platform
 import sys
 from pathlib import Path
 from typing import Any, Sequence
@@ -58,6 +59,17 @@ def _round(value: float) -> float:
     return round(float(value), 6)
 
 
+def _card_tool_versions() -> dict[str, str]:
+    """卡片里的工具版本。
+
+    解释器只记到 major.minor：本仓钉的是 Python 3.11，不钉补丁版本；
+    记录补丁版本会让卡片在不同环境（本地 3.11.16 / CI 3.11.18）之间无法逐字节复算。
+    """
+    versions = dict(ts.tool_versions())
+    versions["python"] = ".".join(platform.python_version_tuple()[:2])
+    return versions
+
+
 # --------------------------------------------------------------------------- 构建
 
 
@@ -98,7 +110,7 @@ def build_card(name: str, snapshots_dir: Path = DEFAULT_SNAPSHOTS) -> dict[str, 
         "generated_by": {
             "tool": "eval.card",
             "tool_version": __version__,
-            "tool_versions": ts.tool_versions(),
+            "tool_versions": _card_tool_versions(),
         },
         # ---- RIA 主张记录字段（ria-lint 直接读取）----
         "id": f"CLAIM-DRUGLINE-BENCH-{slug.upper()}",
@@ -442,6 +454,7 @@ def write_docs(cards: dict[str, dict[str, Any]], docs_path: Path) -> None:
         "",
         f"- 生成命令：`python -m eval.card build`（工具版本 {__version__}）",
         f"- 卡片 schema：`{SCHEMA_PATH.relative_to(ROOT)}`",
+        "- 工具版本记录到解释器 major.minor（本仓钉 Python 3.11，不钉补丁版本），以保证跨环境逐字节可复算",
         "- 卡片同时是一份合法的 RIA 主张记录，顶层字段直接供 `ria-lint` 判据读取",
         "- 数字全部来自已提交快照 + 钉版环境的本地复算；算不出来的写 `NOT_VERIFIED`",
         "",

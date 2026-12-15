@@ -2,6 +2,7 @@
 
 - 生成命令：`python -m eval.card build`（工具版本 1.0.0）
 - 卡片 schema：`eval/schemas/benchmark_card.schema.json`
+- 工具版本记录到解释器 major.minor（本仓钉 Python 3.11，不钉补丁版本），以保证跨环境逐字节可复算
 - 卡片同时是一份合法的 RIA 主张记录，顶层字段直接供 `ria-lint` 判据读取
 - 数字全部来自已提交快照 + 钉版环境的本地复算；算不出来的写 `NOT_VERIFIED`
 
