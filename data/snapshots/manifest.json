@@ -1,0 +1,38 @@
+{
+  "snapshots": [
+    {
+      "dataset": "Caco2_Wang",
+      "filename": "caco2_wang.csv",
+      "meta": "caco2_wang.meta.json",
+      "rows": 910,
+      "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+      "slug": "caco2_wang"
+    },
+    {
+      "dataset": "Lipophilicity_AstraZeneca",
+      "filename": "lipophilicity_astrazeneca.csv",
+      "meta": "lipophilicity_astrazeneca.meta.json",
+      "rows": 4200,
+      "sha256": "a36f6ec8884e083f8dce06ec17e1885ce900ba75fef975f9c451b2a49bd5e170",
+      "slug": "lipophilicity_astrazeneca"
+    },
+    {
+      "dataset": "Solubility_AqSolDB",
+      "filename": "solubility_aqsoldb.csv",
+      "meta": "solubility_aqsoldb.meta.json",
+      "rows": 9982,
+      "sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+      "slug": "solubility_aqsoldb"
+    }
+  ],
+  "tool": "tdc_snapshot",
+  "tool_version": "1.0.0",
+  "tool_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
+    "python": "3.11.16",
+    "rdkit": "2023.09.6",
+    "scikit-learn": "1.5.2"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "columns": [
+    "Drug_ID",
+    "Drug",
+    "Y"
+  ],
+  "dataset": "Solubility_AqSolDB",
+  "license": {
+    "dataverse_deposit": "CC0 1.0",
+    "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+    "tdc_declared": "CC BY 4.0",
+    "tdc_page": "https://tdcommons.ai/single_pred_tasks/adme/"
+  },
+  "references": [
+    "Sorkun M.C., Khetan A. & Er S. AqSolDB, a curated reference set of aqueous solubility and 2D descriptors for a diverse set of compounds. Sci. Data 6, 143 (2019)."
+  ],
+  "retrieved_utc": "2026-12-15T10:55:12Z",
+  "rows": 9982,
+  "size_matches_tdc_page": true,
+  "slug": "solubility_aqsoldb",
+  "snapshot": {
+    "bytes": 817337,
+    "filename": "solubility_aqsoldb.csv",
+    "sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b"
+  },
+  "target": "水溶解度 logS",
+  "task": "regression",
+  "tdc_page_declared_size": 9982,
+  "tdc_version_mismatch": false,
+  "tdc_version_pinned": "0.4.17",
+  "tool_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
+    "python": "3.11.16",
+    "rdkit": "2023.09.6",
+    "scikit-learn": "1.5.2"
+  },
+  "upstream": {
+    "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259610",
+    "dataverse_declared_md5": "f37a03ee4e76af21f54cfaacb679bcb2",
+    "dataverse_file_id": 4259610,
+    "dataverse_metadata": {
+      "dataset_version_id": 501722,
+      "declared_md5": "f37a03ee4e76af21f54cfaacb679bcb2",
+      "ingested_content_type": "text/tab-separated-values",
+      "ingested_filesize": 852658,
+      "original_file_format": "text/csv",
+      "original_file_name": "solubility_aqsoldb.csv",
+      "original_file_size": 820752
+    },
+    "doi": "doi:10.7910/DVN/21LKWG",
+    "filename": "solubility_aqsoldb.tab",
+    "md5_note": "served_md5 是 TDC 实际下载到的字节（Dataverse 默认访问端点返回的 ingested .tab）；dataverse_declared_md5 是 Dataverse 文件元数据里声明的校验和，对应 original 格式文件（api/access/datafile/<id>?format=original），两者通常不同。",
+    "repository": "Harvard Dataverse",
+    "served_md5": "f7a675706bfe7e75c278f16dd2477b03"
+  }
+}

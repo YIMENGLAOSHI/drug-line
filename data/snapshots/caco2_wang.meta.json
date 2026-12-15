@@ -1,0 +1,58 @@
+{
+  "columns": [
+    "Drug_ID",
+    "Drug",
+    "Y"
+  ],
+  "dataset": "Caco2_Wang",
+  "license": {
+    "dataverse_deposit": "CC0 1.0",
+    "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+    "tdc_declared": "Not Specified. CC BY 4.0",
+    "tdc_page": "https://tdcommons.ai/single_pred_tasks/adme/"
+  },
+  "references": [
+    "Wang NN et al. ADME Properties Evaluation in Drug Discovery: Prediction of Caco-2 Cell Permeability Using a Combination of NSGA-II and Boosting. J. Chem. Inf. Model. 2016, 56(4), 763-773."
+  ],
+  "retrieved_utc": "2026-12-15T10:54:26Z",
+  "rows": 910,
+  "size_matches_tdc_page": false,
+  "slug": "caco2_wang",
+  "snapshot": {
+    "bytes": 78916,
+    "filename": "caco2_wang.csv",
+    "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305"
+  },
+  "target": "Caco-2 细胞有效渗透系数（log）",
+  "task": "regression",
+  "tdc_page_declared_size": 906,
+  "tdc_version_mismatch": false,
+  "tdc_version_pinned": "0.4.17",
+  "tool_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
+    "python": "3.11.16",
+    "rdkit": "2023.09.6",
+    "scikit-learn": "1.5.2"
+  },
+  "upstream": {
+    "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259569",
+    "dataverse_declared_md5": "5917ffda146f4ccfc24791951c16bae1",
+    "dataverse_file_id": 4259569,
+    "dataverse_metadata": {
+      "dataset_version_id": 501722,
+      "declared_md5": "5917ffda146f4ccfc24791951c16bae1",
+      "ingested_content_type": "text/tab-separated-values",
+      "ingested_filesize": 82501,
+      "original_file_format": "text/csv",
+      "original_file_name": "caco2_wang.csv",
+      "original_file_size": 78931
+    },
+    "doi": "doi:10.7910/DVN/21LKWG",
+    "filename": "caco2_wang.tab",
+    "md5_note": "served_md5 是 TDC 实际下载到的字节（Dataverse 默认访问端点返回的 ingested .tab）；dataverse_declared_md5 是 Dataverse 文件元数据里声明的校验和，对应 original 格式文件（api/access/datafile/<id>?format=original），两者通常不同。",
+    "repository": "Harvard Dataverse",
+    "served_md5": "11681ff33d65be3a751a3fb0e45fa1a6"
+  }
+}

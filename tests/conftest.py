@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import os
-import socket
 import sys
 from pathlib import Path
 
@@ -23,23 +22,29 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 DATAVERSE_HOST = "dataverse.harvard.edu"
-DATAVERSE_PORT = 443
+# 轻量元数据端点；用 HTTP 探活而不是裸 socket，这样在需要代理的网络里也能正确判定。
+PROBE_URL = "https://dataverse.harvard.edu/api/files/4259569"
 
 _NOT_VERIFIED: list[dict[str, str]] = []
 _NETWORK_PROBE: tuple[bool, str] | None = None
 
 
-def network_available(timeout: float = 5.0) -> tuple[bool, str]:
-    """探测能否连上 Dataverse；结果在会话内缓存。"""
+def network_available(timeout: float = 20.0) -> tuple[bool, str]:
+    """探测能否访问 Dataverse；结果在会话内缓存。"""
     global _NETWORK_PROBE
     if os.environ.get("DRUG_LINE_OFFLINE", "").strip().lower() not in ("", "0", "false", "no"):
         return False, "环境变量 DRUG_LINE_OFFLINE 强制离线"
     if _NETWORK_PROBE is None:
         try:
-            with socket.create_connection((DATAVERSE_HOST, DATAVERSE_PORT), timeout=timeout):
-                _NETWORK_PROBE = (True, "")
-        except OSError as exc:
+            import requests
+
+            resp = requests.get(PROBE_URL, timeout=timeout, stream=True)
+            status = resp.status_code
+            resp.close()
+        except Exception as exc:  # noqa: BLE001 - 任何网络异常都按「不可达」处理
             _NETWORK_PROBE = (False, f"{type(exc).__name__}: {exc}")
+        else:
+            _NETWORK_PROBE = (True, "") if status == 200 else (False, f"HTTP {status}")
     return _NETWORK_PROBE
 
 
@@ -47,7 +52,7 @@ def network_available(timeout: float = 5.0) -> tuple[bool, str]:
 def network() -> bool:
     ok, reason = network_available()
     if not ok:
-        pytest.skip(f"NOT_VERIFIED: 无法连接 {DATAVERSE_HOST}（{reason}）")
+        pytest.skip(f"NOT_VERIFIED: 无法访问 {DATAVERSE_HOST}（{reason}）")
     return True
 
 

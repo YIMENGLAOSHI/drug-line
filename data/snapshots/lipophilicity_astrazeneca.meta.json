@@ -1,0 +1,59 @@
+{
+  "columns": [
+    "Drug_ID",
+    "Drug",
+    "Y"
+  ],
+  "dataset": "Lipophilicity_AstraZeneca",
+  "license": {
+    "dataverse_deposit": "CC0 1.0",
+    "note": "TDC 页面写明 'Not Specified' 的数据集表示原始作者未声明许可，TDC 以 CC BY 4.0 分发；引用与再分发前请自行确认。",
+    "tdc_declared": "Not Specified. CC BY 4.0",
+    "tdc_page": "https://tdcommons.ai/single_pred_tasks/adme/"
+  },
+  "references": [
+    "AstraZeneca. Experimental in vitro DMPK and physicochemical data on a set of publicly disclosed compounds (2016). doi:10.6019/chembl3301361",
+    "Wu Z. et al. MoleculeNet: a benchmark for molecular machine learning. Chem. Sci. 2018, 9, 513-530."
+  ],
+  "retrieved_utc": "2026-12-15T10:54:49Z",
+  "rows": 4200,
+  "size_matches_tdc_page": true,
+  "slug": "lipophilicity_astrazeneca",
+  "snapshot": {
+    "bytes": 281082,
+    "filename": "lipophilicity_astrazeneca.csv",
+    "sha256": "a36f6ec8884e083f8dce06ec17e1885ce900ba75fef975f9c451b2a49bd5e170"
+  },
+  "target": "logD（pH 7.4）",
+  "task": "regression",
+  "tdc_page_declared_size": 4200,
+  "tdc_version_mismatch": false,
+  "tdc_version_pinned": "0.4.17",
+  "tool_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
+    "python": "3.11.16",
+    "rdkit": "2023.09.6",
+    "scikit-learn": "1.5.2"
+  },
+  "upstream": {
+    "access_url": "https://dataverse.harvard.edu/api/access/datafile/4259595",
+    "dataverse_declared_md5": "86b11a01b981e0096ee9c063c2959bd8",
+    "dataverse_file_id": 4259595,
+    "dataverse_metadata": {
+      "dataset_version_id": 501722,
+      "declared_md5": "86b11a01b981e0096ee9c063c2959bd8",
+      "ingested_content_type": "text/tab-separated-values",
+      "ingested_filesize": 297882,
+      "original_file_format": "text/csv",
+      "original_file_name": "lipophilicity_astrazeneca.csv",
+      "original_file_size": 281082
+    },
+    "doi": "doi:10.7910/DVN/21LKWG",
+    "filename": "lipophilicity_astrazeneca.tab",
+    "md5_note": "served_md5 是 TDC 实际下载到的字节（Dataverse 默认访问端点返回的 ingested .tab）；dataverse_declared_md5 是 Dataverse 文件元数据里声明的校验和，对应 original 格式文件（api/access/datafile/<id>?format=original），两者通常不同。",
+    "repository": "Harvard Dataverse",
+    "served_md5": "77e72d4ec76530271bf4e296b62368ff"
+  }
+}
