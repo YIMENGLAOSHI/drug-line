@@ -3,7 +3,7 @@
 # 用途：记录本仓指标与 RIA 回执是在哪一组传递依赖版本上算出来的；CI 直接按 requirements*.txt 安装。
 aiobotocore==3.10.0
 aiohappyeyeballs==2.6.2
-aiohttp==3.14.3
+aiohttp==3.14.5
 aioitertools==0.13.0
 aiosignal==1.4.0
 anndata==0.12.10
