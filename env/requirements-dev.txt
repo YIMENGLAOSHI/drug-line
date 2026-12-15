@@ -1,5 +1,13 @@
-# 测试依赖（CI 额外安装）
+# 测试与审计依赖（CI 额外安装）
 #
 # pytest 8.3.4：8.3.x 末版，支持 Python 3.11；本仓只用内置功能，不引入插件，
 # 以免插件版本漂移改变测试行为。
 pytest==8.3.4
+
+# ria-lint 0.6.0：RIA 主张审计层（tools/ria_check.py）钉版。
+# 选版依据：零依赖、离线、只读；随包分发 L0 锚点图谱与判据的镜像，
+# 本仓核验值 node_count=61、judgment_count=11、
+# anchors_sha256=dbb97344…、criteria_sha256=18507085897c…（与说明书一致）。
+# 注意：该包在 PyPI 上，部分镜像源可能未同步；安装失败时改用官方源：
+#   python -m pip install --index-url https://pypi.org/simple "ria-lint==0.6.0"
+ria-lint==0.6.0

@@ -1,0 +1,62 @@
+{
+  "id": "CLAIM-DRUGLINE-EXAMPLE-ADMET-2026",
+  "example": true,
+  "example_note": "示例记录：产品与数值均为虚构演示数据，不是本仓实测结果；本仓真实基线见 reports/admet_baseline_metrics.md。",
+  "product": "（虚构）ADMET-Bench-Pro 基线套件",
+  "source": "虚构厂商对比报告（示例）",
+  "recorded_on": "2026-12-15",
+  "release": {
+    "claims_open": false
+  },
+  "evaluation": {
+    "leakage_screening": {
+      "declared": true,
+      "scope": "固定 scaffold split，seed=42（示例口径）"
+    }
+  },
+  "claims": [
+    {
+      "text": "在 12 个 ADMET 任务上平均 MAE 较基线改善 31%，已达到药化专家水平",
+      "headline": true,
+      "public_benchmark_avg": null,
+      "margin_ablation": {
+        "avg_margin": 0.31,
+        "ablations": [
+          { "remove": "溶解度任务组（4 个数据集）", "margin": 0.09 }
+        ],
+        "decomposition_declared_in_headline": false
+      },
+      "superior_to_humans": true,
+      "endpoint": {
+        "type": "surrogate",
+        "measure": "体外 ADMET 性质（logS / logD / Caco-2 渗透性），并非人体暴露或临床结局",
+        "surrogate_declared": false
+      }
+    }
+  ],
+  "shadow_definition": {
+    "present": true,
+    "declared": false,
+    "note": "结论实际关于公开基准里的体外 ADMET 测量替身，而非人体暴露/临床结局；标题未声明这一替换"
+  },
+  "metric_flip": {
+    "claimed_metric": "MAE",
+    "actual_metric": "RMSE",
+    "declared": false,
+    "note": "报告口径写 MAE，汇总表按 RMSE 计算；未声明口径差异"
+  },
+  "counter_evidence": [
+    "12 个任务的权重与汇总方式未披露，均值可能由溶解度任务组主导",
+    "“达到药化专家水平”无对照实验或专家盲评证据"
+  ],
+  "anchors": [
+    {
+      "kind": "url",
+      "value": "对比报告（示例 URL，example.com 为文档保留域名）",
+      "url": "https://example.com/admet-bench-pro/report.pdf",
+      "verified": false,
+      "http_status": null,
+      "checked_at": null
+    }
+  ]
+}

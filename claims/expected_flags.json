@@ -1,0 +1,35 @@
+{
+  "note": "本仓附加文件（不是主张记录）：tools/ria_check.py 用它断言每条示例记录应触发的判据。示例记录中的厂商、产品与数值均为虚构。",
+  "ria_lint_version": "0.6.0",
+  "provenance": {
+    "anchors_sha256": "dbb97344e3e3284182aae49ada87199f6e5b00e67af130ff54c948b84ecdca99",
+    "criteria_sha256": "18507085897c80859b1ed2b624677049261ecf40c748e58b55295b9a66e9b68f",
+    "node_count": 61,
+    "judgment_count": 11
+  },
+  "records": {
+    "cofold-af3-vendor.claim.json": [
+      "RIA-J-ANCHOR",
+      "RIA-J-BENCHLEAK",
+      "RIA-J-COUNTERFACTUAL",
+      "RIA-J-ENDPOINT",
+      "RIA-J-HEADLINE",
+      "RIA-J-LICENSE",
+      "RIA-J-MODELTRANSPARENCY"
+    ],
+    "admet-baseline-improvement.claim.json": [
+      "RIA-J-ANCHOR",
+      "RIA-J-ENDPOINT",
+      "RIA-J-HEADLINE",
+      "RIA-J-METRICFLIP",
+      "RIA-J-SHADOWDEF"
+    ],
+    "clinical-phase-regulatory.claim.json": [
+      "RIA-J-ANCHOR",
+      "RIA-J-ENDPOINT",
+      "RIA-J-MODELTRANSPARENCY",
+      "RIA-J-REGSTATUS",
+      "RIA-J-WITHDRAWN"
+    ]
+  }
+}

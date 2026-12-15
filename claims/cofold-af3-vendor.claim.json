@@ -1,0 +1,69 @@
+{
+  "id": "CLAIM-DRUGLINE-EXAMPLE-COFOLD-2026",
+  "example": true,
+  "example_note": "示例记录：厂商、产品与数值均为虚构，仅用于演示 RIA 判据触发；不对应任何真实公司、模型或测评结果。",
+  "product": "（虚构）ExampleFold-1 共折叠模型",
+  "source": "虚构厂商技术报告与发布会口径（示例）",
+  "recorded_on": "2026-12-15",
+  "release": {
+    "claims_open": true,
+    "code_url": "https://example.com/examplefold/code",
+    "weights_url": "https://example.com/examplefold/weights",
+    "license": null,
+    "license_file_present": false,
+    "note": "对外称“代码与权重已开放”，但未登记任何 license"
+  },
+  "evaluation": {
+    "leakage_screening": {
+      "declared": false,
+      "scope": "未声明训练集与公开共折叠基准测试集的重叠筛查（训练数据来源与时间窗亦未披露）"
+    }
+  },
+  "claims": [
+    {
+      "text": "ExampleFold-1 在 5 个公开共折叠基准上平均领先 AlphaFold 3，结构预测已达实验专家水平",
+      "headline": true,
+      "public_benchmark_avg": {
+        "n_benchmarks": 5,
+        "score": 0.71,
+        "basis": "vendor self-report（无第三方复算）"
+      },
+      "margin_ablation": {
+        "avg_margin": 0.06,
+        "ablations": [
+          { "remove": "抗体-抗原复合物任务组", "margin": 0.012 },
+          { "remove": "小分子-蛋白任务组", "margin": 0.055 }
+        ],
+        "decomposition_declared_in_headline": false
+      },
+      "superior_to_humans": true,
+      "endpoint": {
+        "type": "surrogate",
+        "measure": "预测复合物结构 RMSD / DockQ（并非功能或活性测定）",
+        "surrogate_declared": false
+      },
+      "synthetic_or_twin_control": true,
+      "control_design_declared": false
+    }
+  ],
+  "model_transparency": {
+    "model_drives_claim": true,
+    "spec_reproducible": false,
+    "third_party_check": false,
+    "note": "只给分数、演示视频与精选案例；训练数据清单、推理规格、失败案例与不确定度均未公开"
+  },
+  "counter_evidence": [
+    "对照组由厂商用合成/数字孪生结构生成，未声明是否保留真实实验结构对照",
+    "5 个基准的权重与任务构成未披露，均值领先可能由单一任务组驱动"
+  ],
+  "anchors": [
+    {
+      "kind": "url",
+      "value": "厂商技术报告（示例 URL，example.com 为文档保留域名）",
+      "url": "https://example.com/examplefold/tech-report.pdf",
+      "verified": false,
+      "http_status": null,
+      "checked_at": null
+    }
+  ]
+}

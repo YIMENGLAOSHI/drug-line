@@ -48,6 +48,9 @@ jobs:
       - name: 联网测试（无网络或上游不可达时 skip，并记 NOT_VERIFIED）
         run: python -m pytest -m "network" -q
 
+      - name: RIA 主张审计（ria-lint==0.6.0，离线）
+        run: python tools/ria_check.py --claims claims --reports reports
+
       - name: 重算基线并与已提交指标表比对（仅提示，不阻断）
         id: recompute
         continue-on-error: true

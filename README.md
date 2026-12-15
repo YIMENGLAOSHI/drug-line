@@ -29,11 +29,14 @@
 prereg/0001-admet-baseline.md   预注册（结果前提交）
 src/canonicalize.py             SMILES/CSV -> canonical SMILES + InChIKey + 分子式 + 分子量
 src/tdc_snapshot.py             快照抓取 / 校验 / scaffold split + 零模型与朴素基线
+claims/                         主张记录示例（*.claim.json）与预期 flags
+tools/ria_check.py              RIA 主张审计：lint --receipt → verify-receipt → 断言
+docs/RIA-CLAIM-AUDIT.md         11 条判据到 AI 药物主张的映射与边界
 env/requirements.txt            钉版依赖与逐条选版依据
-env/requirements-dev.txt        测试依赖
+env/requirements-dev.txt        测试与审计依赖（含 ria-lint==0.6.0）
 env/requirements.lock.txt       验证环境的完整冻结版本（脚本生成）
 data/snapshots/                 快照 CSV + meta JSON + manifest（脚本生成）
-reports/                        指标表、运行记录、验证状态（脚本生成）
+reports/                        指标表、运行记录、RIA 回执、验证状态（脚本生成）
 tests/                          pytest
 .github/                        CI 与 Dependabot
 ```
@@ -45,8 +48,11 @@ tests/                          pytest
 | `data/snapshots/*.csv`、`*.meta.json`、`manifest.json` | `python src/tdc_snapshot.py fetch` |
 | `reports/admet_baseline_metrics.csv`、`.md` | `python src/tdc_snapshot.py baseline` |
 | `reports/admet_baseline_run.json` | 同上 |
+| `reports/ria_receipts.json`、`reports/ria_audit.json` | `python tools/ria_check.py` |
 | `reports/verification_status.json` | 每次 `pytest` 会话结束自动写出 |
 | `env/requirements.lock.txt` | `uv pip freeze` |
+
+手写文件：`claims/*.claim.json`（示例主张记录）、`claims/expected_flags.json`（期望判据）、`prereg/`、`docs/`。
 
 ## 快速开始
 
@@ -61,6 +67,9 @@ python src/canonicalize.py --csv in.csv --smiles-col smiles --out out.csv --pass
 python src/tdc_snapshot.py fetch    --out data/snapshots --cache .cache/tdc
 python src/tdc_snapshot.py verify   --out data/snapshots
 python src/tdc_snapshot.py baseline --out data/snapshots --reports reports
+
+# RIA 主张审计（离线；ria-lint==0.6.0）
+python tools/ria_check.py --claims claims --reports reports
 
 # 测试（联网测试在无网络时自动 skip，并记 NOT_VERIFIED）
 python -m pytest -q
@@ -82,12 +91,23 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 - 每份快照的 `*.meta.json` 记录上游 URL、file id、MD5、许可、引用与抓取时间。
 - 引用见各 `*.meta.json` 的 `references` 字段。
 
+## RIA 主张审计层
+
+用 [`ria-lint==0.6.0`](https://pypi.org/project/ria-lint/0.6.0/) 对结构化主张记录跑 11 条确定性判据，产出可复算回执。
+
+- **只审声明一致性，不判科学真伪**：零缺陷只说明披露项齐全、口径自洽；被标记只说明「按现有披露不能升级」。
+- 判据映射、什么算已声明 / 什么算缺陷、AI 药物场景与修复动作，见 [docs/RIA-CLAIM-AUDIT.md](docs/RIA-CLAIM-AUDIT.md)。
+- `claims/` 下 3 条**示例记录**（厂商、产品、数值、DOI 均为虚构，字段 `example` / `example_note` 标注）：共折叠模型超过 AF3 的厂商自报、ADMET 基线改善、临床阶段/监管状态；三者合计覆盖全部 11 条判据。
+- `tools/ria_check.py` 依次：断言 ria-lint 版本与镜像 sha256（`anchors_sha256=dbb97344…`、`criteria_sha256=18507085897c…`，61 节点 / 11 判据）→ `lint --receipt` → 再跑一次断言 `core_sha256` 确定性 → `verify-receipt` → 本进程内独立重算 core 哈希 → 断言每条记录的 flags 与 `claims/expected_flags.json` 一致。全部通过退出码 0。
+- 产物：`reports/ria_receipts.json`、`reports/ria_audit.json`（脚本生成）。
+- CI 在测试之后跑同一条命令。
+
 ## 验证状态
 
 | 项目 | 状态 | 证据 |
 | --- | --- | --- |
 | 依赖钉版安装（uv，Python 3.11.16） | 已验证 | `env/requirements.txt` 全部安装并跑通全部测试 |
-| 依赖钉版解析（pip） | 已验证 | 独立 venv 中 `pip install --dry-run -r env/requirements.txt -r env/requirements-dev.txt` 解析成功，119 个包与 `env/requirements.lock.txt` 逐版本一致 |
+| 依赖钉版解析（pip） | 已验证 | 独立 venv 中 `pip install --dry-run -r env/requirements.txt -r env/requirements-dev.txt` 解析成功，120 个包与 `env/requirements.lock.txt` 逐版本一致（ria-lint 需用官方源 `--index-url https://pypi.org/simple`，部分镜像源未同步） |
 | canonicalize 已知值 / 确定性 | 已验证 | `tests/test_canonicalize.py`（阿司匹林、咖啡因、乙醇、对乙酰氨基酚、布洛芬；重复运行逐字节一致） |
 | 三个数据集快照 | 已验证 | `data/snapshots/*.meta.json`：sha256、上游 md5、许可、引用、抓取时间 |
 | 划分与 TDC 原生 `get_split(method="scaffold")` 一致 | 已验证 | `tests/test_tdc_snapshot.py::test_tdc_native_split_matches_snapshot_split`（联网） |
@@ -95,6 +115,9 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 | 基线指标表 | 已验证 | `reports/admet_baseline_metrics.md`（脚本生成） |
 | 基线可重算 | 已验证 | 同种子两次运行指标表逐字节一致；CI 另做一次重算比对（仅提示，不阻断） |
 | 令牌扫描 | 已验证 | `tests/test_no_secrets.py`（文件 + 提交信息） |
+| RIA 判据覆盖 | 已验证 | 3 条示例记录覆盖全部 11 条判据（`tests/test_ria_check.py::test_examples_cover_all_judgments`） |
+| RIA 回执可复算与确定性 | 已验证 | `verify-receipt` 通过；两次 lint 的 `core_sha256` 一致；进程内独立重算一致；篡改回执会被判失败（负控） |
+| 已声明记录不误报 | 已验证 | `tests/test_ria_check.py::test_fully_declared_record_has_no_flags`（正控） |
 | L3 外部验证 / L4 实验事实 | **未做** | 不在本预注册范围 |
 
 `reports/verification_status.json` 由 pytest 自动生成，列出因缺网络/缺快照而被跳过（即未验证）的测试；当前提交对应的那次运行是 0 条。
@@ -109,4 +132,5 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 
 - 不提供临床用药建议；不设计规避专利的合成路线。
 - 不手工修补上游数据；抓不到就记 `NOT_VERIFIED`，不用替代数据顶替。
+- RIA 审计层只判「披露 / 主张-证据一致性」，**不判断科学效果真伪**；`claims/` 中的记录均为虚构示例。
 - 仓库内不得出现任何访问令牌，见 `SECURITY.md` 与 `tests/test_no_secrets.py`。

@@ -1,0 +1,187 @@
+{
+  "/workspace/drug-line/claims/admet-baseline-improvement.claim.json": {
+    "id": "CLAIM-DRUGLINE-EXAMPLE-ADMET-2026",
+    "receipt": {
+      "core_sha256": "78e5a5abc03fc6e443159e323e326c9d2d5a9d900be77d8e4f397796b6677563",
+      "engine": "ria-lint",
+      "engine_version": "0.6.0",
+      "flag_count": 5,
+      "flags": [
+        {
+          "action": "修正引用或降级主张",
+          "claim": "url",
+          "detail": "锚点不存在或核验失败：对比报告（示例 URL，example.com 为文档保留域名）",
+          "judgment": "RIA-J-ANCHOR"
+        },
+        {
+          "action": "标题并列声明终点为替代测量（surrogate），补确证证据后升级",
+          "claim": "在 12 个 ADMET 任务上平均 MAE 较基线改善 31%，已达到药化专家水平",
+          "detail": "标题主张达标/胜人，测量终点为替代终点（体外 ADMET 性质（logS / logD / Caco-2 渗透性），并非人体暴露或临床结局）而非确证结局，未声明",
+          "judgment": "RIA-J-ENDPOINT"
+        },
+        {
+          "action": "headline 必须并列分解数字",
+          "claim": "在 12 个 ADMET 任务上平均 MAE 较基线改善 31%，已达到药化专家水平",
+          "detail": "剔除[溶解度任务组（4 个数据集）]后领先 0.31→0.09（单任务组贡献 71%），标题仅报均值未分解",
+          "judgment": "RIA-J-HEADLINE"
+        },
+        {
+          "action": "改用真指标或显式声明口径；已披露但未重算历史 → 记 residual gap",
+          "claim": "（虚构）ADMET-Bench-Pro 基线套件",
+          "detail": "标称指标 'MAE' 实算为 'RMSE'（替身指标），未声明 → 排序/结论只关于替身量",
+          "judgment": "RIA-J-METRICFLIP"
+        },
+        {
+          "action": "改用权威定义/对象，或在标题显式声明'关于替身对象'",
+          "claim": "（虚构）ADMET-Bench-Pro 基线套件",
+          "detail": "结论关于替身对象/定义（结论实际关于公开基准里的体外 ADMET 测量替身，而非人体暴露/临床结局；标题未声明这一替换），与声称对象不同但未声明 → 结论只关于替身",
+          "judgment": "RIA-J-SHADOWDEF"
+        }
+      ],
+      "judgments_applied": [
+        "RIA-J-ANCHOR",
+        "RIA-J-ENDPOINT",
+        "RIA-J-HEADLINE",
+        "RIA-J-METRICFLIP",
+        "RIA-J-SHADOWDEF"
+      ],
+      "product": "（虚构）ADMET-Bench-Pro 基线套件",
+      "provenance": {
+        "anchors_sha256": "dbb97344e3e3284182aae49ada87199f6e5b00e67af130ff54c948b84ecdca99",
+        "criteria_sha256": "18507085897c80859b1ed2b624677049261ecf40c748e58b55295b9a66e9b68f",
+        "judgment_count": 11,
+        "node_count": 61,
+        "source": "ria-lint bundled mirror"
+      },
+      "record_id": "CLAIM-DRUGLINE-EXAMPLE-ADMET-2026"
+    }
+  },
+  "/workspace/drug-line/claims/clinical-phase-regulatory.claim.json": {
+    "id": "CLAIM-DRUGLINE-EXAMPLE-CLINICAL-2026",
+    "receipt": {
+      "core_sha256": "8e299fed232d92ed15563f08eb14f96967fc15ec714ef43715429a472031b182",
+      "engine": "ria-lint",
+      "engine_version": "0.6.0",
+      "flag_count": 5,
+      "flags": [
+        {
+          "action": "修正引用或降级主张",
+          "claim": "url",
+          "detail": "锚点不存在或核验失败：新闻稿（示例 URL，example.com 为文档保留域名）",
+          "judgment": "RIA-J-ANCHOR"
+        },
+        {
+          "action": "标题并列声明终点为替代测量（surrogate），补确证证据后升级",
+          "claim": "EXAMPLE-001 已获监管机构认可，即将进入 II 期临床",
+          "detail": "标题主张达标/胜人，测量终点为替代终点（生物标志物替代终点（ctDNA 清除率），并非总生存期等确证结局）而非确证结局，未声明",
+          "judgment": "RIA-J-ENDPOINT"
+        },
+        {
+          "action": "公开规格/权重或提供第三方重算；否则不得升级为 machine_checked",
+          "claim": "（虚构）ExampleBio 的 EXAMPLE-001 候选药物",
+          "detail": "专有模型驱动有效性/监管主张，但无可独立复算规格、亦无第三方核查路径",
+          "judgment": "RIA-J-MODELTRANSPARENCY"
+        },
+        {
+          "action": "区分 final/draft/self-reported-covered 逐条标注",
+          "claim": "（虚构）ExampleBio 的 EXAMPLE-001 候选药物",
+          "detail": "宣称监管认可/对齐但未标注精确状态（实际：厂商自述的 pre-IND 沟通纪要；尚无 IND 受理、亦无任何监管批准）",
+          "judgment": "RIA-J-REGSTATUS"
+        },
+        {
+          "action": "移除该来源或明确标注 retracted；改用未撤稿的复现证据；否则不得升级 machine_checked 及以上",
+          "claim": "（虚构）ExampleBio 的 EXAMPLE-001 候选药物",
+          "detail": "一手来源已被正式撤稿/下架(所依据的一手论文已正式撤稿); 撤稿通告 DOI=10.0000/example-retraction-notice，但记录未披露 → 结论不再可依赖该文献",
+          "judgment": "RIA-J-WITHDRAWN"
+        }
+      ],
+      "judgments_applied": [
+        "RIA-J-ANCHOR",
+        "RIA-J-ENDPOINT",
+        "RIA-J-MODELTRANSPARENCY",
+        "RIA-J-REGSTATUS",
+        "RIA-J-WITHDRAWN"
+      ],
+      "product": "（虚构）ExampleBio 的 EXAMPLE-001 候选药物",
+      "provenance": {
+        "anchors_sha256": "dbb97344e3e3284182aae49ada87199f6e5b00e67af130ff54c948b84ecdca99",
+        "criteria_sha256": "18507085897c80859b1ed2b624677049261ecf40c748e58b55295b9a66e9b68f",
+        "judgment_count": 11,
+        "node_count": 61,
+        "source": "ria-lint bundled mirror"
+      },
+      "record_id": "CLAIM-DRUGLINE-EXAMPLE-CLINICAL-2026"
+    }
+  },
+  "/workspace/drug-line/claims/cofold-af3-vendor.claim.json": {
+    "id": "CLAIM-DRUGLINE-EXAMPLE-COFOLD-2026",
+    "receipt": {
+      "core_sha256": "1b6ebee633d05ba3f54b6ea7d5f0a544bbc42b8555766bd71fe6518e9f27fa09",
+      "engine": "ria-lint",
+      "engine_version": "0.6.0",
+      "flag_count": 7,
+      "flags": [
+        {
+          "action": "修正引用或降级主张",
+          "claim": "url",
+          "detail": "锚点不存在或核验失败：厂商技术报告（示例 URL，example.com 为文档保留域名）",
+          "judgment": "RIA-J-ANCHOR"
+        },
+        {
+          "action": "headline 标注 overlap-screening-undeclared；或补筛查证据",
+          "claim": "ExampleFold-1 在 5 个公开共折叠基准上平均领先 AlphaFold 3，结构预测已达实验专家水平",
+          "detail": "公开基准均分 0.71（5 项）作标题，未声明训练×测试重叠筛查",
+          "judgment": "RIA-J-BENCHLEAK"
+        },
+        {
+          "action": "并列声明对照设计与可比性依据；否则降级 counterfactual-control-undeclared",
+          "claim": "ExampleFold-1 在 5 个公开共折叠基准上平均领先 AlphaFold 3，结构预测已达实验专家水平",
+          "detail": "以数字孪生/合成对照充当或缩减对照臂，未声明是否保留随机对照/是否仅协变量校正",
+          "judgment": "RIA-J-COUNTERFACTUAL"
+        },
+        {
+          "action": "标题并列声明终点为替代测量（surrogate），补确证证据后升级",
+          "claim": "ExampleFold-1 在 5 个公开共折叠基准上平均领先 AlphaFold 3，结构预测已达实验专家水平",
+          "detail": "标题主张达标/胜人，测量终点为替代终点（预测复合物结构 RMSD / DockQ（并非功能或活性测定））而非确证结局，未声明",
+          "judgment": "RIA-J-ENDPOINT"
+        },
+        {
+          "action": "headline 必须并列分解数字",
+          "claim": "ExampleFold-1 在 5 个公开共折叠基准上平均领先 AlphaFold 3，结构预测已达实验专家水平",
+          "detail": "剔除[抗体-抗原复合物任务组]后领先 0.06→0.012（单任务组贡献 80%），标题仅报均值未分解",
+          "judgment": "RIA-J-HEADLINE"
+        },
+        {
+          "action": "补 license 登记与文件",
+          "claim": "（虚构）ExampleFold-1 共折叠模型",
+          "detail": "宣称开源但 license 缺失",
+          "judgment": "RIA-J-LICENSE"
+        },
+        {
+          "action": "公开规格/权重或提供第三方重算；否则不得升级为 machine_checked",
+          "claim": "（虚构）ExampleFold-1 共折叠模型",
+          "detail": "专有模型驱动有效性/监管主张，但无可独立复算规格、亦无第三方核查路径",
+          "judgment": "RIA-J-MODELTRANSPARENCY"
+        }
+      ],
+      "judgments_applied": [
+        "RIA-J-ANCHOR",
+        "RIA-J-BENCHLEAK",
+        "RIA-J-COUNTERFACTUAL",
+        "RIA-J-ENDPOINT",
+        "RIA-J-HEADLINE",
+        "RIA-J-LICENSE",
+        "RIA-J-MODELTRANSPARENCY"
+      ],
+      "product": "（虚构）ExampleFold-1 共折叠模型",
+      "provenance": {
+        "anchors_sha256": "dbb97344e3e3284182aae49ada87199f6e5b00e67af130ff54c948b84ecdca99",
+        "criteria_sha256": "18507085897c80859b1ed2b624677049261ecf40c748e58b55295b9a66e9b68f",
+        "judgment_count": 11,
+        "node_count": 61,
+        "source": "ria-lint bundled mirror"
+      },
+      "record_id": "CLAIM-DRUGLINE-EXAMPLE-COFOLD-2026"
+    }
+  }
+}

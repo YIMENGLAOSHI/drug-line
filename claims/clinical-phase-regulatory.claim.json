@@ -1,0 +1,56 @@
+{
+  "id": "CLAIM-DRUGLINE-EXAMPLE-CLINICAL-2026",
+  "example": true,
+  "example_note": "示例记录：机构、候选药物、数值与 DOI 均为虚构，仅用于演示 RIA 判据触发；不对应任何真实公司、药物或监管文件。",
+  "product": "（虚构）ExampleBio 的 EXAMPLE-001 候选药物",
+  "source": "虚构公司新闻稿与投资者材料（示例）",
+  "recorded_on": "2026-12-15",
+  "release": {
+    "claims_open": false
+  },
+  "claims": [
+    {
+      "text": "EXAMPLE-001 已获监管机构认可，即将进入 II 期临床",
+      "headline": true,
+      "public_benchmark_avg": null,
+      "margin_ablation": null,
+      "superior_to_humans": true,
+      "endpoint": {
+        "type": "surrogate",
+        "measure": "生物标志物替代终点（ctDNA 清除率），并非总生存期等确证结局",
+        "surrogate_declared": false
+      }
+    }
+  ],
+  "regulatory": {
+    "claims_qualified": true,
+    "status_declared": false,
+    "actual_status": "厂商自述的 pre-IND 沟通纪要；尚无 IND 受理、亦无任何监管批准"
+  },
+  "model_transparency": {
+    "model_drives_claim": true,
+    "spec_reproducible": false,
+    "third_party_check": false,
+    "note": "候选药物由专有模型挑选，未提供可独立复算的规格、权重或第三方核查路径"
+  },
+  "withdrawal": {
+    "retracted": true,
+    "disclosed": false,
+    "reason": "所依据的一手论文已正式撤稿",
+    "notice_doi": "10.0000/example-retraction-notice"
+  },
+  "counter_evidence": [
+    "新闻稿未区分 final / draft / 厂商自述覆盖，也未给出监管文件编号",
+    "标题以替代终点支撑“获认可”表述，未声明终点类型"
+  ],
+  "anchors": [
+    {
+      "kind": "url",
+      "value": "新闻稿（示例 URL，example.com 为文档保留域名）",
+      "url": "https://example.com/examplebio/press-release",
+      "verified": false,
+      "http_status": null,
+      "checked_at": null
+    }
+  ]
+}
