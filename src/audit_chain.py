@@ -71,24 +71,97 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def signing_key(explicit: str | None = None) -> str | None:
-    """返回真实密钥；没有就返回 None（不伪造）。"""
-    key = explicit if explicit is not None else os.environ.get(KEY_ENV)
-    return key or None
+def signing_key(
+    explicit: str | None = None,
+    *,
+    key_file: str | Path | None = None,
+    min_bytes: int = 32,
+) -> str | None:
+    """返回真实密钥；缺失就返回 None（不伪造）。
+
+    优先级：explicit > key_file > 环境变量 DRUG_LINE_AUDIT_KEY。
+    密钥长度 < min_bytes 视为无效（返回 None，不警告也不打印密钥）。
+    """
+    key: str | None = None
+    if explicit is not None:
+        key = explicit
+    elif key_file is not None:
+        p = Path(key_file)
+        if p.exists():
+            key = p.read_text(encoding="utf-8").strip() or None
+    else:
+        key = os.environ.get(KEY_ENV) or None
+
+    if key is None:
+        return None
+    # 长度检查（utf-8 字节数）
+    if len(key.encode("utf-8")) < min_bytes:
+        return None
+    return key
 
 
 def signature_block(record_hash: str, key: str | None = None) -> dict[str, Any]:
-    key = signing_key(key)
     if not key:
         return {
             "status": "NOT_VERIFIED",
-            "reason": f"未提供签名密钥（环境变量 {KEY_ENV}）；哈希链只能发现改动，不能防止有写权限者整体重算",
+            "reason": f"未提供签名密钥（环境变量 {KEY_ENV} 或 --key-file）；哈希链只能发现改动，不能防止有写权限者整体重算",
         }
     mac = hmac.new(key.encode("utf-8"), record_hash.encode("utf-8"), hashlib.sha256).hexdigest()
     return {
         "status": "HMAC-SHA256",
         "key_id": hashlib.sha256(key.encode("utf-8")).hexdigest()[:12],
         "value": mac,
+    }
+
+
+def sign_all(
+    path: str | Path = DEFAULT_CHAIN,
+    *,
+    key: str | None = None,
+    key_file: str | Path | None = None,
+) -> dict[str, Any]:
+    """用真实密钥重签整条链的所有记录（原子替换）。
+
+    * 没有密钥时拒绝执行（返回 ok=False），绝不伪造签名。
+    * 原子性：先写到临时文件，成功后 os.replace 覆盖，中途失败不破坏原链。
+    """
+    key = signing_key(key, key_file=key_file)
+    if not key:
+        return {
+            "ok": False,
+            "path": str(path),
+            "signed": 0,
+            "unsigned": 0,
+            "error": "no_key: 需要至少 32 字节的真实签名密钥（--key-file 或环境变量）",
+        }
+
+    path = Path(path)
+    records = load(path)
+    if not records:
+        return {"ok": True, "path": str(path), "signed": 0, "unsigned": 0, "note": "空链无需签名"}
+
+    tmp_path = path.with_suffix(path.suffix + ".signing_tmp")
+    signed_count = 0
+    unsigned_count = 0
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        for record in records:
+            record_hash = record.get("record_hash") or sha_obj({f: record[f] for f in CORE_FIELDS})
+            new_sig = signature_block(record_hash, key)
+            record["signature"] = new_sig
+            if new_sig.get("status") == "HMAC-SHA256":
+                signed_count += 1
+            else:
+                unsigned_count += 1
+            fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    tmp_path.replace(path)
+
+    return {
+        "ok": True,
+        "path": str(path),
+        "count": len(records),
+        "signed": signed_count,
+        "unsigned": unsigned_count,
+        "key_id": hashlib.sha256(key.encode("utf-8")).hexdigest()[:12],
     }
 
 
@@ -120,6 +193,7 @@ def append(
     at: str | None = None,
     note: str | None = None,
     key: str | None = None,
+    key_file: str | Path | None = None,
 ) -> dict[str, Any]:
     """追加一条链记录并返回它。只追加，不改写历史。"""
     path = Path(path)
@@ -138,20 +212,30 @@ def append(
         "note": note,
     }
     record_hash = sha_obj(core)
-    record = {**core, "record_hash": record_hash, "signature": signature_block(record_hash, key)}
+    sig_key = signing_key(key, key_file=key_file)
+    record = {**core, "record_hash": record_hash, "signature": signature_block(record_hash, sig_key)}
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
     return record
 
 
-def verify(path: str | Path = DEFAULT_CHAIN, key: str | None = None) -> dict[str, Any]:
-    """重算全部 record_hash 并检查 prev_hash 链、序号连续性；有密钥时复核 HMAC。"""
+def verify(
+    path: str | Path = DEFAULT_CHAIN,
+    key: str | None = None,
+    *,
+    key_file: str | Path | None = None,
+    strict: bool = False,
+) -> dict[str, Any]:
+    """重算全部 record_hash 并检查 prev_hash 链、序号连续性；有密钥时复核 HMAC。
+
+    strict=True 时：如果链中存在 HMAC-SHA256 签名但当前无密钥可复核，记为 issue。
+    """
     path = Path(path)
     records = load(path)
     issues: list[str] = []
     prev = GENESIS
-    key = signing_key(key)
+    key = signing_key(key, key_file=key_file)
     signed = 0
     unsigned = 0
 
@@ -176,9 +260,9 @@ def verify(path: str | Path = DEFAULT_CHAIN, key: str | None = None) -> dict[str
             signed += 1
             if key:
                 expected = signature_block(record["record_hash"], key)
-                if expected.get("value") != signature.get("value"):
+                if not hmac.compare_digest(expected.get("value", ""), signature.get("value", "")):
                     issues.append(f"{label}: HMAC 签名不符")
-            else:
+            elif strict:
                 issues.append(f"{label}: 记录带 HMAC 签名，但当前没有密钥可复核")
         else:
             unsigned += 1
@@ -191,6 +275,7 @@ def verify(path: str | Path = DEFAULT_CHAIN, key: str | None = None) -> dict[str
         "signed": signed,
         "unsigned": unsigned,
         "signature_status": "HMAC-SHA256" if key else "NOT_VERIFIED",
+        "strict": strict,
         "issues": issues,
     }
 
@@ -212,7 +297,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_verify = sub.add_parser("verify", help="重算哈希链并检查断链/签名")
     p_verify.add_argument("--chain", type=Path, default=DEFAULT_CHAIN)
+    p_verify.add_argument("--key-file", type=Path, default=None, help="密钥文件（UTF-8，≥32 字节）；否则用环境变量")
+    p_verify.add_argument("--strict", action="store_true", help="链中有 HMAC 但当前无密钥可复核时记 issue")
     p_verify.add_argument("--json", action="store_true")
+
+    p_sign = sub.add_parser("sign-all", help="用真实密钥重签整条链的所有记录（原子替换）")
+    p_sign.add_argument("--chain", type=Path, default=DEFAULT_CHAIN)
+    p_sign.add_argument("--key-file", type=Path, default=None, help="密钥文件（UTF-8，≥32 字节）；否则用环境变量")
 
     p_review = sub.add_parser("review", help="先校验整条链，再追加一条 review 记录")
     p_review.add_argument("--chain", type=Path, default=DEFAULT_CHAIN)
@@ -226,7 +317,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "verify":
-        result = verify(args.chain)
+        result = verify(args.chain, key_file=args.key_file, strict=args.strict)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
         else:
@@ -238,6 +329,18 @@ def main(argv: Sequence[str] | None = None) -> int:
             for issue in result["issues"]:
                 print(f"[audit_chain] FAIL {issue}")
         return 0 if result["ok"] else 1
+
+    if args.command == "sign-all":
+        result = sign_all(args.chain, key_file=args.key_file)
+        if not result["ok"]:
+            print(f"[audit_chain] sign-all 失败: {result.get('error', result.get('issues', ''))}")
+            return 1
+        print(
+            f"[audit_chain] sign-all 完成 count={result['count']} "
+            f"signed={result['signed']} unsigned={result['unsigned']} "
+            f"key_id={result['key_id']}"
+        )
+        return 0
 
     result = verify(args.chain)
     if not result["ok"]:

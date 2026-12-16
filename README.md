@@ -155,6 +155,8 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 - **系统验证声明**：`compliance/validation/VAL-2026-01.md`（v2 新增），覆盖 8 项验证动作（SHA-256 可复算、审计链完整性、CI 门禁、评测卡一致性、conformance-kit 可复算性、RIA 审计、访问控制实查、保留策略合规性）；SDLC 覆盖开发/测试 ✅、设计/部署/运维/退役 ⚠️。
 - **签名**：只有环境变量 `DRUG_LINE_AUDIT_KEY` 提供真实密钥时才写 HMAC-SHA256；没有密钥就写
   `signature.status = NOT_VERIFIED`，卡片 `audit_trail.secure` 记 `false`，7 个签名相关检查项保持 NOT_VERIFIED。**不伪造签名**。这也是当前唯一 FAIL（`gxp.p11_audit_trail`）的原因。
+  - 密钥配置：仓库 Settings → Secrets → Actions → `DRUG_LINE_AUDIT_KEY`（≥32 字节）。CI 有密钥时自动执行 `sign-all` 并 strict 复核；无密钥时保持 unsigned 状态。
+  - 签名命令：`python src/audit_chain.py sign-all --chain compliance/chain.jsonl [--key-file /path/to/key]`（优先级：`--key-file` > 环境变量；临时文件用完即删）。
 - **保留策略 / 访问控制**：`compliance/policies/retention.json`（声明保留至 2076-12-16，不删除）与
   `compliance/policies/access_control.json`（授权人员取自 GitHub API 实测；分支保护未能核实 → 标 NOT_VERIFIED）。
 - **真实执行过的核对**：`compliance/restore_check.json`（从 GitHub 重新 clone 并重算快照 sha256）。

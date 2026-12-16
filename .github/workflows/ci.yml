@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DRUG_LINE_OFFLINE: ${{ github.event.inputs.offline && '1' || '' }}
+      DRUG_LINE_AUDIT_KEY: ${{ secrets.DRUG_LINE_AUDIT_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -54,12 +55,29 @@ jobs:
       - name: 评测卡：schema 校验与关键数字重算（离线）
         run: python -m eval.card verify
 
-      - name: 哈希链与 GxP 卡片校验（离线）
+      - name: 哈希链与 GxP 卡片校验（离线，无签名密钥）
+        if: ${{ env.DRUG_LINE_AUDIT_KEY == '' }}
         run: |
           python src/audit_chain.py verify --chain compliance/chain.jsonl
           python src/gxp_card.py verify
 
-      - name: conformance-kit gxp-data-integrity 重跑并比对回执
+      - name: 签名路径：sign-all + 重签 GxP 卡片 + conformance strict 复核（有密钥）
+        if: ${{ env.DRUG_LINE_AUDIT_KEY != '' }}
+        run: |
+          echo "[sign] 检测到 DRUG_LINE_AUDIT_KEY（长度 ${#DRUG_LINE_AUDIT_KEY}），执行签名路径"
+          python src/audit_chain.py sign-all --chain compliance/chain.jsonl
+          python src/audit_chain.py verify --chain compliance/chain.jsonl --strict
+          python src/gxp_card.py build --no-record
+          python src/gxp_card.py verify
+          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+          git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
+          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt
+          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
+          # 签名路径产物（chain.jsonl / cards / receipts）只在 CI 内验证；
+          # 仓库保持 unsigned 状态直到维护者人工 commit 签名版本。
+
+      - name: conformance-kit gxp-data-integrity 重跑并比对回执（无密钥路径）
+        if: ${{ env.DRUG_LINE_AUDIT_KEY == '' }}
         run: |
           git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
           git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
