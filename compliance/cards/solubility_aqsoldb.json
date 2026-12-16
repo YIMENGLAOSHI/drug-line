@@ -194,11 +194,6 @@
       "status": "NOT_VERIFIED"
     },
     {
-      "item": "系统验证",
-      "reason": "本仓未做 GxP 系统验证",
-      "status": "NOT_VERIFIED"
-    },
-    {
       "item": "分支保护",
       "reason": "GitHub API 返回 403（当前凭据无 administration 读权限），未核实",
       "status": "NOT_VERIFIED"

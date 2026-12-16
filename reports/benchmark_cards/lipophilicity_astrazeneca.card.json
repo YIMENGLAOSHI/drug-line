@@ -242,7 +242,7 @@
       "pandas": "2.2.3",
       "pytdc": "0.4.17",
       "python": "3.11",
-      "rdkit": "2023.09.6",
+      "rdkit": "2023.9.6",
       "scikit-learn": "1.5.2"
     }
   },
@@ -425,7 +425,7 @@
     "features": {
       "n_bits": 2048,
       "radius": 2,
-      "rdkit": "2023.09.6",
+      "rdkit": "2023.9.6",
       "type": "morgan_fingerprint"
     },
     "is_foundation_model": false,

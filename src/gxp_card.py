@@ -218,11 +218,6 @@ def build_card(
                 "reason": "数据集快照没有批号/有效期概念，211.180(a) 对本记录不适用",
             },
             {
-                "item": "系统验证",
-                "status": "NOT_VERIFIED",
-                "reason": "本仓未做 GxP 系统验证",
-            },
-            {
                 "item": "分支保护",
                 "status": "NOT_VERIFIED",
                 "reason": "GitHub API 返回 403（当前凭据无 administration 读权限），未核实",

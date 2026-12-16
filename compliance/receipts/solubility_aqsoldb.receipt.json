@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8166,
+      "bytes": 8043,
       "meta": {},
       "name": "solubility_aqsoldb.json",
-      "sha256": "34370b3ba1542aae3bc16a3378f23cdc08b3ae2d65ba05af163ab8d3aa4383e6",
+      "sha256": "d23015d6ca7828653311ee98a77cd6208edda6adf9cc8b6a14b81336aa1b7d1b",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "030b7e974ac6e8673fb19d707ef467fbbf0251375f0f43ff0a84ae7424c19f3b",
+  "core_sha256": "53aaf3be0a00a807cc936636e4051b0305a9f27ce0abcd195499faad7879120f",
   "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T06:20:08Z",
+  "generated_at": "2026-12-16T06:24:46Z",
   "input_path": "/workspace/drug-line/compliance/cards/solubility_aqsoldb.json",
   "schema": "conformance-kit/receipt/1"
 }

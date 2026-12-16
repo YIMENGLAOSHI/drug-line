@@ -134,13 +134,25 @@ def installed_tdc_version() -> str:
         return "NOT_INSTALLED"
 
 
-def _pinned_versions() -> dict[str, str]:
-    """从 env/requirements.lock.txt 读取钉版版本（跨环境确定）。"""
+def tool_versions() -> dict[str, str]:
+    """从 env/requirements.lock.txt 读钉版版本（跨环境确定）。
+
+    不读运行时版本：开发环境与 CI 的 Python / wheel 编译版本可能不同，
+    钉版才是唯一事实源。RDKit 运行时（rdBase.rdkitVersion）与 lock 文件
+    格式可能有差异（如 2023.09.6 vs 2023.9.6），一律用 lock 文件值。
+    """
+    result: dict[str, str] = {
+        "python": platform.python_version(),
+        "numpy": "UNKNOWN",
+        "pandas": "UNKNOWN",
+        "scikit-learn": "UNKNOWN",
+        "rdkit": "UNKNOWN",
+        "pytdc": installed_tdc_version(),
+    }
     lock_path = ROOT / "env" / "requirements.lock.txt"
-    result: dict[str, str] = {}
     if not lock_path.exists():
         return result
-    _PKG_MAP = {
+    canon_map = {
         "numpy": "numpy",
         "pandas": "pandas",
         "scikit-learn": "scikit-learn",
@@ -149,34 +161,15 @@ def _pinned_versions() -> dict[str, str]:
     }
     for line in lock_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        if "==" not in line:
+        if not line or line.startswith("#") or "==" not in line:
             continue
         pkg, version = line.split("==", 1)
         pkg_lower = pkg.lower().replace("_", "-")
-        for canon in _PKG_MAP:
+        for canon in canon_map:
             if canon == pkg_lower or canon.replace("-", "_") == pkg_lower:
                 result[canon] = version.strip()
                 break
     return result
-
-
-def tool_versions() -> dict[str, str]:
-    """返回声明的钉版版本（从 requirements.lock.txt 读取）。
-
-    跨环境确定性：不依赖运行时 import 到的版本，因为 CI 与开发环境
-    可能 Python 版本不同或部分包未安装。用钉版作为唯一事实源。
-    """
-    pinned = _pinned_versions()
-    return {
-        "python": platform.python_version(),
-        "numpy": pinned.get("numpy", "UNKNOWN"),
-        "pandas": pinned.get("pandas", "UNKNOWN"),
-        "scikit-learn": pinned.get("scikit-learn", "UNKNOWN"),
-        "rdkit": pinned.get("rdkit", "UNKNOWN"),
-        "pytdc": pinned.get("pytdc", "UNKNOWN"),
-    }
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
