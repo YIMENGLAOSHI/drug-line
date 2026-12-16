@@ -1,6 +1,6 @@
 {
   "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
-  "command": "python -m conformance.run --kit gxp-data-integrity --input /workspace/drug-line/compliance/cards/caco2_wang.json --receipt /workspace/drug-line/compliance/receipts/caco2_wang.receipt.json",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input /home/runner/work/drug-line/drug-line/compliance/cards/caco2_wang.json --receipt /home/runner/work/drug-line/drug-line/compliance/receipts/caco2_wang.receipt.json",
   "core": {
     "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
     "catalog": {
@@ -429,14 +429,14 @@
         "check_id": "gxp.p11_audit_trail",
         "clause_id": "P11-11.10e-AUDIT-TRAIL",
         "evidence": {
-          "bad_count": 1,
+          "bad_count": 0,
           "computer_generated": true,
           "entry_count": 1,
-          "secure": false
+          "secure": true
         },
         "kind": "machine",
-        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL：1 项审计轨迹声明与条款不符（共核 1 条条目）。示例：audit_trail.secure 不为 true。修复：审计轨迹须计算机生成、安全、带时间戳，修改/删除须保留旧值。",
-        "status": "FAIL"
+        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL（21 CFR 11.10(e)）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.p11_authority",
@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 7979,
+      "bytes": 7572,
       "meta": {},
       "name": "caco2_wang.json",
-      "sha256": "52d32a72c928edb638f92f84e376e98c6e396142041695c12ee338b0203e689c",
+      "sha256": "68fbac3b9f93b2df2cf0a9761bf8f717983a2d7dcb94e5768539a04d78be406a",
       "synthetic": false
     },
     "kit": {
@@ -1284,17 +1284,17 @@
       }
     ],
     "summary": {
-      "fail": 1,
+      "fail": 0,
       "machine_checks": 30,
       "manual_checks": 16,
       "not_verified": 25,
-      "pass": 20,
+      "pass": 21,
       "total": 46
     }
   },
-  "core_sha256": "664ecf3f1f361f8a36497d363dada06cdabd93ce7eb1726faff09ec82aa5e01e",
-  "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T06:29:50Z",
-  "input_path": "/workspace/drug-line/compliance/cards/caco2_wang.json",
+  "core_sha256": "71971658eb86b51b2bfdc5e81b2cd9afc1c7d92edbd27f4a71aa15b05a1e4b1c",
+  "cwd": "/home/runner/work/drug-line/drug-line",
+  "generated_at": "2026-12-16T08:50:56Z",
+  "input_path": "/home/runner/work/drug-line/drug-line/compliance/cards/caco2_wang.json",
   "schema": "conformance-kit/receipt/1"
 }

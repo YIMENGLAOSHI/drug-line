@@ -1,6 +1,6 @@
 {
   "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
-  "command": "python -m conformance.run --kit gxp-data-integrity --input /workspace/drug-line/compliance/cards/solubility_aqsoldb.json --receipt /workspace/drug-line/compliance/receipts/solubility_aqsoldb.receipt.json",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input /home/runner/work/drug-line/drug-line/compliance/cards/solubility_aqsoldb.json --receipt /home/runner/work/drug-line/drug-line/compliance/receipts/solubility_aqsoldb.receipt.json",
   "core": {
     "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
     "catalog": {
@@ -429,14 +429,14 @@
         "check_id": "gxp.p11_audit_trail",
         "clause_id": "P11-11.10e-AUDIT-TRAIL",
         "evidence": {
-          "bad_count": 1,
+          "bad_count": 0,
           "computer_generated": true,
           "entry_count": 1,
-          "secure": false
+          "secure": true
         },
         "kind": "machine",
-        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL：1 项审计轨迹声明与条款不符（共核 1 条条目）。示例：audit_trail.secure 不为 true。修复：审计轨迹须计算机生成、安全、带时间戳，修改/删除须保留旧值。",
-        "status": "FAIL"
+        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL（21 CFR 11.10(e)）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.p11_authority",
@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8043,
+      "bytes": 7636,
       "meta": {},
       "name": "solubility_aqsoldb.json",
-      "sha256": "ee3287caad6687f8cee5058c14ac34d4344357ebf85fd52e0f6500ff003f5530",
+      "sha256": "ff5e9e6c69141f368827b9f690f78a2b2e432388a5f2543e4204275a507c9edf",
       "synthetic": false
     },
     "kit": {
@@ -1284,17 +1284,17 @@
       }
     ],
     "summary": {
-      "fail": 1,
+      "fail": 0,
       "machine_checks": 30,
       "manual_checks": 16,
       "not_verified": 25,
-      "pass": 20,
+      "pass": 21,
       "total": 46
     }
   },
-  "core_sha256": "b607cc86ae06f160c513695284d787abd82dd4b40086b8b52b68a7f0e1bd5c4d",
-  "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T06:29:50Z",
-  "input_path": "/workspace/drug-line/compliance/cards/solubility_aqsoldb.json",
+  "core_sha256": "7fe2dce37b0d9ac5a2f6e7eae88675778b16778c64092c8ed62395bddef754a9",
+  "cwd": "/home/runner/work/drug-line/drug-line",
+  "generated_at": "2026-12-16T08:50:56Z",
+  "input_path": "/home/runner/work/drug-line/drug-line/compliance/cards/solubility_aqsoldb.json",
   "schema": "conformance-kit/receipt/1"
 }
