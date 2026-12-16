@@ -174,7 +174,7 @@ def test_key_file_precedence(tmp_path: Path, monkeypatch):
     # 2) 不传 --key-file → 用 env 里的（重签，签名值变了）
     env_key_id = hashlib.sha256(env_key.encode("utf-8")).hexdigest()[:12]
     chain.sign_all(path)  # 不传 key_file → 走 env
-    v2 = chain.verify(path)
+    v2 = chain.verify(path, use_env_key=True)  # verify 默认不读 env，需要显式 use_env_key=True
     assert v2["signature_status"] == "HMAC-SHA256"
     assert v2["signed"] == 2
     # 用文件里的密钥验证会失败（因为签名是 env 里的密钥签的）
