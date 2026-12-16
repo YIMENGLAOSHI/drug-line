@@ -94,6 +94,16 @@ def build_card(
 
     all_signed = bool(entries) and all(e["signature"].get("status") == "HMAC-SHA256" for e in entries)
 
+    # audit_trail.secure_note：签名后更新，未签名时保留说明
+    secure_note_signed = (
+        "全部链记录均带 HMAC-SHA256 签名；签名覆盖 record_hash（不含签名字段本身），"
+        "由环境变量 DRUG_LINE_AUDIT_KEY 提供真实密钥生成；verify --strict 可复核。"
+    )
+    secure_note_unsigned = (
+        "全部链记录均带 HMAC-SHA256 签名时才算 secure；当前无签名密钥，"
+        "哈希链只能发现改动，不能防止有写权限者整体重算。"
+    )
+
     card: dict[str, Any] = {
         "schema": CARD_SCHEMA,
         "projection_note": (
@@ -119,10 +129,7 @@ def build_card(
         "audit_trail": {
             "computer_generated": True,
             "secure": all_signed,
-            "secure_note": (
-                "全部链记录均带 HMAC-SHA256 签名时才算 secure；当前无签名密钥，"
-                "哈希链只能发现改动，不能防止有写权限者整体重算。"
-            ),
+            "secure_note": secure_note_signed if all_signed else secure_note_unsigned,
             "entries": [project_entry(entry) for entry in entries],
         },
         "retention": {
@@ -191,37 +198,43 @@ def build_card(
                 "运维、退役阶段只做到声明级别；未建立变更控制编号体系与偏差登记流程。"
             ),
         },
-        # retrieval 块保持缺失 → conformance-kit 记 NOT_VERIFIED(input_missing)，诚实声明：
-        # ready_retrieval=true 可由 restore_check 验证，但 throughout_retention
-        # （保留期内持续可检索）依赖外部托管稳定性，本仓无法保证，故不声明 retrieval 块。
-        "unverified": [
+        # unverified 块：签名后移除电子签名与审计轨迹防篡改两条
+    }
+    unverified_base = [
+        {
+            "item": "保留期内持续可检索",
+            "status": "NOT_VERIFIED",
+            "reason": "只验证了当前可检索（restore_check），未验证保留期内",
+        },
+        {
+            "item": "批号与有效期",
+            "status": "NOT_VERIFIED",
+            "reason": "数据集快照没有批号/有效期概念，211.180(a) 对本记录不适用",
+        },
+        {
+            "item": "分支保护",
+            "status": "NOT_VERIFIED",
+            "reason": "GitHub API 返回 403（当前凭据无 administration 读权限），未核实",
+        },
+    ]
+    if not all_signed:
+        unverified_base.insert(
+            0,
             {
                 "item": "电子签名",
                 "status": "NOT_VERIFIED",
                 "reason": f"未提供签名密钥（环境变量 {chain.KEY_ENV}），未做任何签名；链记录 signature 字段为 NOT_VERIFIED",
             },
+        )
+        unverified_base.insert(
+            1,
             {
                 "item": "审计轨迹防篡改",
                 "status": "NOT_VERIFIED",
                 "reason": "哈希链只能发现改动；无签名密钥时无法防止有写权限者整体重算",
             },
-            {
-                "item": "保留期内持续可检索",
-                "status": "NOT_VERIFIED",
-                "reason": "只验证了当前可检索（restore_check），未验证保留期内",
-            },
-            {
-                "item": "批号与有效期",
-                "status": "NOT_VERIFIED",
-                "reason": "数据集快照没有批号/有效期概念，211.180(a) 对本记录不适用",
-            },
-            {
-                "item": "分支保护",
-                "status": "NOT_VERIFIED",
-                "reason": "GitHub API 返回 403（当前凭据无 administration 读权限），未核实",
-            },
-        ],
-    }
+        )
+    card["unverified"] = unverified_base
 
     if review is not None:
         card["audit_trail"]["review"] = {

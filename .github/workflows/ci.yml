@@ -12,7 +12,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -26,6 +26,9 @@ jobs:
       DRUG_LINE_AUDIT_KEY: ${{ secrets.DRUG_LINE_AUDIT_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-python@v5
         with:
@@ -55,33 +58,96 @@ jobs:
       - name: 评测卡：schema 校验与关键数字重算（离线）
         run: python -m eval.card verify
 
+      - name: conformance-kit clone
+        if: env.DRUG_LINE_AUDIT_KEY != '' || true
+        run: |
+          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+          git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
+
       - name: 哈希链与 GxP 卡片校验（离线，无签名密钥）
-        if: ${{ env.DRUG_LINE_AUDIT_KEY == '' }}
+        if: env.DRUG_LINE_AUDIT_KEY == ''
         run: |
           python src/audit_chain.py verify --chain compliance/chain.jsonl
           python src/gxp_card.py verify
+          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
 
-      - name: 签名路径：sign-all + 重签 GxP 卡片 + conformance strict 复核（有密钥）
-        if: ${{ env.DRUG_LINE_AUDIT_KEY != '' }}
+      # ======== 签名回写路径 ========
+      - name: sign-all + rebuild + verify --strict + 回写仓库（有密钥）
+        if: env.DRUG_LINE_AUDIT_KEY != ''
+        id: sign_writeback
         run: |
-          echo "[sign] 检测到 DRUG_LINE_AUDIT_KEY（长度 ${#DRUG_LINE_AUDIT_KEY}），执行签名路径"
+          set -euo pipefail
+          echo "[sign] DRUG_LINE_AUDIT_KEY 长度=${#DRUG_LINE_AUDIT_KEY}"
+
+          # 1) 签名整条链
           python src/audit_chain.py sign-all --chain compliance/chain.jsonl
+
+          # 2) strict 复核（签名必须能被当前密钥验证）
           python src/audit_chain.py verify --chain compliance/chain.jsonl --strict
+
+          # 3) 重建卡片（chain.jsonl 变化 → all_signed=true → secure_note/unverified 更新）
           python src/gxp_card.py build --no-record
           python src/gxp_card.py verify
-          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
-          git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
-          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt
-          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
-          # 签名路径产物（chain.jsonl / cards / receipts）只在 CI 内验证；
-          # 仓库保持 unsigned 状态直到维护者人工 commit 签名版本。
 
-      - name: conformance-kit gxp-data-integrity 重跑并比对回执（无密钥路径）
-        if: ${{ env.DRUG_LINE_AUDIT_KEY == '' }}
+          # 4) conformance 回执
+          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt
+
+          # 5) 检查产物范围：只允许这三个目录的文件变化
+          CHANGED=$(git diff --name-only HEAD)
+          ALLOWED='compliance/chain.jsonl
+compliance/cards/
+compliance/receipts/'
+          for f in $CHANGED; do
+            case "$f" in
+              compliance/chain.jsonl|compliance/cards/*|compliance/receipts/*) ;;
+              *) echo "[FATAL] 签名过程不应改动 $f" && exit 2 ;;
+            esac
+          done
+          echo "changed files:"
+          git diff --name-only HEAD
+
+          # 6) 密钥泄漏检查：签名产物里不应出现密钥值
+          if echo "$CHANGED" | grep -q .; then
+            for f in $CHANGED; do
+              if grep -Fq "$DRUG_LINE_AUDIT_KEY" "$f" 2>/dev/null; then
+                echo "[FATAL] 密钥值泄漏进 $f" && exit 3
+              fi
+            done
+            echo "[sign] 密钥泄漏检查通过"
+          fi
+
+          # 7) conformance 计数（用于输出 + 不泄漏密钥）
+          PYTHONPATH=/tmp/conformance-kit python -c "
+import json, subprocess, sys
+r = json.load(open('compliance/receipts/caco2_wang.receipt.json'))
+s = r['core']['summary']
+print(f'conformance: PASS={s[\"pass\"]} FAIL={s[\"fail\"]} NOT_VERIFIED={s[\"not_verified\"]}')
+"
+
+          # 8) commit + push，用 bot email + [skip ci] 防循环
+          if [ -z "$CHANGED" ]; then
+            echo "[sign] 无产物变化（已是签名状态？），跳过回写"
+            echo "changes=none" >> "$GITHUB_OUTPUT"
+          else
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json compliance/cards/manifest.json compliance/receipts/manifest.json 2>/dev/null || true
+            git diff --cached --quiet || git commit -m "chore(compliance): apply HMAC-SHA256 audit signatures [skip ci]
+
+signed by: github-actions[bot]
+key_id: $(python -c "import os,hashlib;print(hashlib.sha256(os.environ['DRUG_LINE_AUDIT_KEY'].encode()).hexdigest()[:12])")"
+            git push origin HEAD:main || {
+              echo "[sign] push 失败（可能是分支保护）；CI 已通过，但仓库需要手动合并"
+              echo "changes=pushed_failed" >> "$GITHUB_OUTPUT"
+              exit 0  # 不阻断 CI
+            }
+            echo "changes=pushed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 回写结果
+        if: env.DRUG_LINE_AUDIT_KEY != ''
         run: |
-          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
-          git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
-          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
+          echo "sign_writeback.changes=${{ steps.sign_writeback.outputs.changes }}"
 
       - name: 重算基线并与已提交指标表比对（仅提示，不阻断）
         id: recompute
