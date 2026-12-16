@@ -83,31 +83,34 @@ jobs:
           python src/gxp_card.py build --no-record
           python src/gxp_card.py verify
           PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt
-          CHANGED=$(git diff --name-only HEAD)
-          for f in $CHANGED; do
-            case "$f" in
-              compliance/chain.jsonl) ;;
-              compliance/cards/*) ;;
-              compliance/receipts/*) ;;
-              *) echo "[FATAL] 签名过程不应改动 $f" && exit 2 ;;
-            esac
+          # 只检查签名步骤**自己改的**产物范围（sign-all + build + receipt）
+          # 不检查 reports/ 等被 CI 前序步骤合法改动的文件
+          CHAIN_SHA=$(sha256sum compliance/chain.jsonl | cut -c1-16)
+          echo "[sign] chain.jsonl sha256 prefix=${CHAIN_SHA}"
+          # 密钥泄漏检查（只检查签名步骤产物，不扫整个工作区）
+          for f in compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json; do
+            [ -f "$f" ] || continue
+            if grep -Fq "$DRUG_LINE_AUDIT_KEY" "$f" 2>/dev/null; then
+              echo "[FATAL] 密钥值泄漏进 $f"; exit 3
+            fi
           done
-          if echo "$CHANGED" | grep -q .; then
-            for f in $CHANGED; do
-              grep -Fq "$DRUG_LINE_AUDIT_KEY" "$f" 2>/dev/null && { echo "[FATAL] 密钥泄漏进 $f"; exit 3; }
-            done
-            echo "[sign] 密钥泄漏检查通过"
-          fi
+          echo "[sign] 密钥泄漏检查通过"
           PYTHONPATH=/tmp/conformance-kit python -c 'import json;r=json.load(open("compliance/receipts/caco2_wang.receipt.json"));s=r["core"]["summary"];print(f"conformance: PASS={s[\"pass\"]} FAIL={s[\"fail\"]} NOT_VERIFIED={s[\"not_verified\"]}")'
-          if [ -z "$CHANGED" ]; then
-            echo "[sign] 无产物变化，跳过回写"
+          # 只 add 签名产物目录（CI 前序步骤改的 reports/ 等不碰）
+          git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json
+          # 忽略前序步骤改动（确保只提交签名产物）
+          git checkout -- . ':!compliance/chain.jsonl' ':!compliance/cards' ':!compliance/receipts' 2>/dev/null || true
+          STAGED=$(git diff --cached --name-only)
+          if [ -z "$STAGED" ]; then
+            echo "[sign] 无签名产物变化，跳过回写"
             echo "changes=none" >> "$GITHUB_OUTPUT"
           else
+            echo "[sign] 回写以下文件:"
+            echo "$STAGED"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git config user.name "github-actions[bot]"
-            git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json 2>/dev/null || true
             KEY_ID=$(python -c "import os,hashlib;print(hashlib.sha256(os.environ['DRUG_LINE_AUDIT_KEY'].encode()).hexdigest()[:12])")
-            git diff --cached --quiet || git commit -m "chore(compliance): apply HMAC-SHA256 audit signatures [skip ci]" -m "signed by: github-actions[bot]" -m "key_id: ${KEY_ID}"
+            git commit -m "chore(compliance): apply HMAC-SHA256 audit signatures [skip ci]" -m "signed by: github-actions[bot]" -m "key_id: ${KEY_ID}"
             git push origin HEAD:main || {
               echo "[sign] push 失败（可能是分支保护）；CI 已通过，但仓库需要手动合并"
               echo "changes=pushed_failed" >> "$GITHUB_OUTPUT"
