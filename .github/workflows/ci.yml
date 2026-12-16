@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           echo "[sign] DRUG_LINE_AUDIT_KEY 长度=${#DRUG_LINE_AUDIT_KEY}"
           python src/audit_chain.py sign-all --chain compliance/chain.jsonl
-          python src/audit_chain.py verify --chain compliance/chain.jsonl --strict
+          python src/audit_chain.py verify --chain compliance/chain.jsonl --strict --use-env-key
           python src/gxp_card.py build --no-record
           python src/gxp_card.py verify
           PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt

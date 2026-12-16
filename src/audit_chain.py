@@ -226,16 +226,20 @@ def verify(
     *,
     key_file: str | Path | None = None,
     strict: bool = False,
+    use_env_key: bool = False,
 ) -> dict[str, Any]:
     """重算全部 record_hash 并检查 prev_hash 链、序号连续性；有密钥时复核 HMAC。
 
+    verify 默认 **不** 从环境变量读密钥（use_env_key=False），
+    因为 CI 可能有密钥但链还没签名 —— verify 应该显式传 key/key_file 才验证。
     strict=True 时：如果链中存在 HMAC-SHA256 签名但当前无密钥可复核，记为 issue。
     """
     path = Path(path)
     records = load(path)
     issues: list[str] = []
     prev = GENESIS
-    key = signing_key(key, key_file=key_file)
+    # verify 只读显式传入的密钥，不自动读 env（除非 use_env_key=True）
+    key = signing_key(key, key_file=key_file) if (key or key_file or use_env_key) else None
     signed = 0
     unsigned = 0
 
@@ -299,6 +303,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--chain", type=Path, default=DEFAULT_CHAIN)
     p_verify.add_argument("--key-file", type=Path, default=None, help="密钥文件（UTF-8，≥32 字节）；否则用环境变量")
     p_verify.add_argument("--strict", action="store_true", help="链中有 HMAC 但当前无密钥可复核时记 issue")
+    p_verify.add_argument("--use-env-key", action="store_true", help="显式读环境变量密钥（默认 verify 不隐式读 env）")
     p_verify.add_argument("--json", action="store_true")
 
     p_sign = sub.add_parser("sign-all", help="用真实密钥重签整条链的所有记录（原子替换）")
@@ -317,7 +322,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "verify":
-        result = verify(args.chain, key_file=args.key_file, strict=args.strict)
+        result = verify(args.chain, key_file=args.key_file, strict=args.strict, use_env_key=args.use_env_key)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
         else:
