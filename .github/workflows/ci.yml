@@ -95,7 +95,7 @@ jobs:
             fi
           done
           echo "[sign] 密钥泄漏检查通过"
-          PYTHONPATH=/tmp/conformance-kit python -c 'import json;r=json.load(open("compliance/receipts/caco2_wang.receipt.json"));s=r["core"]["summary"];print(f"conformance: PASS={s[\"pass\"]} FAIL={s[\"fail\"]} NOT_VERIFIED={s[\"not_verified\"]}")'
+          PYTHONPATH=/tmp/conformance-kit python -c 'import json;r=json.load(open("compliance/receipts/caco2_wang.receipt.json"));s=r["core"]["summary"];print("conformance: PASS={} FAIL={} NOT_VERIFIED={}".format(s["pass"], s["fail"], s["not_verified"]))'
           # 只 add 签名产物目录（CI 前序步骤改的 reports/ 等不碰）
           git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json
           # 忽略前序步骤改动（确保只提交签名产物）
