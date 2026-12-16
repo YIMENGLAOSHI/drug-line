@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "dataset": "Caco2_Wang",
+      "filename": "caco2_wang.json",
+      "record_id": "drug-line/data/snapshots/caco2_wang.csv",
+      "sha256": "54e67bcd8b75ce66bf90baf1353ca83055f988323bccf43a898d05e98f182a07"
+    },
+    {
+      "dataset": "Lipophilicity_AstraZeneca",
+      "filename": "lipophilicity_astrazeneca.json",
+      "record_id": "drug-line/data/snapshots/lipophilicity_astrazeneca.csv",
+      "sha256": "bc4c1e77a7c3feb53d41b727fc5da093b23333523bb9895246717a7ad7774dce"
+    },
+    {
+      "dataset": "Solubility_AqSolDB",
+      "filename": "solubility_aqsoldb.json",
+      "record_id": "drug-line/data/snapshots/solubility_aqsoldb.csv",
+      "sha256": "70f82bbb42ac7871faa387a33f4607ff25c1a54046f08af86abe9867182150be"
+    }
+  ],
+  "kit": "gxp-data-integrity",
+  "schema": "conformance-kit/data-integrity-card/1",
+  "tool": "gxp_card"
+}

@@ -23,6 +23,7 @@ from . import ROOT, SCHEMA_PATH, __version__
 from . import audit as A  # noqa: F401  （同时把 src/ 加入 sys.path）
 from .card_schema import load_schema, validate_card
 
+import audit_chain as chain  # noqa: E402
 import tdc_snapshot as ts  # noqa: E402
 
 CARD_FORMAT_VERSION = "1.0"
@@ -414,7 +415,14 @@ def _dump(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def write_cards(cards: dict[str, dict[str, Any]], out_dir: Path) -> dict[str, Any]:
+def write_cards(
+    cards: dict[str, dict[str, Any]],
+    out_dir: Path,
+    record: bool = True,
+    chain_path: Path | None = None,
+    actor: str = ts.DEFAULT_ACTOR,
+    authority: str = ts.DEFAULT_AUTHORITY,
+) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     entries = []
     for name, card in sorted(cards.items()):
@@ -429,6 +437,18 @@ def write_cards(cards: dict[str, dict[str, Any]], out_dir: Path) -> dict[str, An
                 "rows": card["dataset"]["snapshot"]["rows"],
             }
         )
+        if record and chain_path is not None:
+            snapshot_path = card["dataset"]["snapshot"]["path"]
+            chain.append(
+                chain_path,
+                action="create",
+                actor=actor,
+                authority=authority,
+                artifact=ts._artifact_path(path),
+                input_sha256={snapshot_path: card["dataset"]["snapshot"]["sha256"]},
+                output_sha256={ts._artifact_path(path): sha256_file(path)},
+                note=f"benchmark card 生成（{name}）",
+            )
     manifest = {
         "tool": "eval.card",
         "tool_version": __version__,
@@ -710,6 +730,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p_build.add_argument("--docs", type=Path, default=DEFAULT_DOCS)
     p_build.add_argument("--datasets", nargs="*", default=None)
+    p_build.add_argument("--chain", type=Path, default=chain.DEFAULT_CHAIN, help="追加式哈希链 JSONL 路径")
+    p_build.add_argument("--actor", default=ts.DEFAULT_ACTOR, help="写入哈希链的操作者标识")
+    p_build.add_argument("--authority", default=ts.DEFAULT_AUTHORITY, help="写入哈希链的权限依据")
+    p_build.add_argument("--no-record", action="store_true", help="不写哈希链（仅用于调试）")
 
     p_verify = sub.add_parser("verify", help="schema 校验 + 重算关键数字 + 与指标表一致 + RIA 复核")
     p_verify.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -725,7 +749,14 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "build":
         cards = build_all(args.datasets, args.snapshots)
-        manifest = write_cards(cards, args.out)
+        manifest = write_cards(
+            cards,
+            args.out,
+            record=not args.no_record,
+            chain_path=args.chain,
+            actor=args.actor,
+            authority=args.authority,
+        )
         write_docs(cards, args.docs)
         for name, card in sorted(cards.items()):
             print(

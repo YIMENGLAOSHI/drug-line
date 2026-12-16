@@ -14,7 +14,7 @@
   "references": [
     "Wang NN et al. ADME Properties Evaluation in Drug Discovery: Prediction of Caco-2 Cell Permeability Using a Combination of NSGA-II and Boosting. J. Chem. Inf. Model. 2016, 56(4), 763-773."
   ],
-  "retrieved_utc": "2026-12-15T10:54:26Z",
+  "retrieved_utc": "2026-12-16T03:27:56Z",
   "rows": 910,
   "size_matches_tdc_page": false,
   "slug": "caco2_wang",

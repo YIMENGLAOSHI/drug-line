@@ -1,0 +1,21 @@
+{
+  "policy_id": "drug-line-retention-1",
+  "declared_on": "2026-12-16",
+  "declared_by": "agent:trae-code（受仓库所有者委托起草，随 PR 提交审阅）",
+  "scope": "data/snapshots/、reports/、compliance/ 下的全部记录，以及 compliance/chain.jsonl 审计链",
+  "record_until": "2076-12-16",
+  "audit_trail_until": "2076-12-16",
+  "no_deletion": true,
+  "append_only_audit_chain": true,
+  "rationale": "本仓记录用于可复算审计，不做删除；声明保留期限为自本策略生效日起 50 年，审计链保留期不短于记录保留期。",
+  "review": {
+    "frequency": "每年",
+    "owner": "仓库维护者",
+    "next_review": "2027-12-16"
+  },
+  "notes": [
+    "本策略是仓库声明，不是法规判定；GxP 适用性由使用者自行评估。",
+    "record_until / audit_trail_until 是声明期限，到期前须重新评审；期间不执行删除。",
+    "保留期内的持续可检索性依赖外部托管（GitHub），本仓未验证，见卡片 unverified。"
+  ]
+}

@@ -31,9 +31,13 @@ src/canonicalize.py             SMILES/CSV -> canonical SMILES + InChIKey + 分�
 src/tdc_snapshot.py             快照抓取 / 校验 / scaffold split + 零模型与朴素基线
 eval/                           评测层：benchmark card 构建 / 校验 / 泄漏与校准审计
 eval/schemas/                   卡片 schema（零依赖 JSON Schema 子集）
+compliance/                     GxP 投影：哈希链、策略声明、卡片、回执、恢复核对
+src/audit_chain.py              追加式哈希链（JSONL，只追加；无密钥不签名）
+src/gxp_card.py                 GxP 数据完整性卡片投影与回执比对
 claims/                         主张记录示例（*.claim.json）与预期 flags
 tools/ria_check.py              RIA 主张审计：lint --receipt → verify-receipt → 断言
 docs/RIA-CLAIM-AUDIT.md         11 条判据到 AI 药物主张的映射与边界
+docs/GXP-DATA-INTEGRITY.md      哈希链、保留/访问控制声明与 30 项检查的证据来源
 docs/BENCHMARK-CARDS.md         三张评测卡的汇总与逐卡明细（脚本生成）
 env/requirements.txt            钉版依赖与逐条选版依据
 env/requirements-dev.txt        测试与审计依赖（含 ria-lint==0.6.0）
@@ -53,6 +57,10 @@ tests/                          pytest
 | `reports/admet_baseline_run.json` | 同上 |
 | `reports/benchmark_cards/*.card.json`、`manifest.json` | `python -m eval.card build` |
 | `docs/BENCHMARK-CARDS.md` | 同上 |
+| `compliance/chain.jsonl`（追加式，不重写） | `tdc_snapshot.py fetch` / `eval.card build` / `gxp_card.py build` / `audit_chain.py review` |
+| `compliance/cards/*.json`、`manifest.json` | `python src/gxp_card.py build` |
+| `compliance/restore_check.json` | `python src/gxp_card.py restore-check` |
+| `compliance/receipts/*.receipt.json` | `python src/gxp_card.py receipt`（conformance-kit） |
 | `reports/ria_receipts.json`、`reports/ria_audit.json` | `python tools/ria_check.py` |
 | `reports/verification_status.json` | 每次 `pytest` 会话结束自动写出 |
 | `env/requirements.lock.txt` | `uv pip freeze` |
@@ -79,6 +87,13 @@ python -m eval.card verify
 
 # RIA 主张审计（离线；ria-lint==0.6.0）
 python tools/ria_check.py --claims claims --reports reports
+
+# 哈希链与 GxP 投影（build/verify 离线；restore-check 与 receipt 需要网络/kit）
+python src/audit_chain.py verify --chain compliance/chain.jsonl
+python src/gxp_card.py build
+python src/gxp_card.py verify
+python src/gxp_card.py restore-check          # 从 GitHub 重新 clone 并核对快照 sha256
+PYTHONPATH=<conformance-kit clone> python src/gxp_card.py receipt --check
 
 # 测试（联网测试在无网络时自动 skip，并记 NOT_VERIFIED）
 python -m pytest -q
@@ -131,6 +146,21 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 
 三张卡的核心数字见 [docs/BENCHMARK-CARDS.md](docs/BENCHMARK-CARDS.md)。
 
+## GxP 数据完整性投影（conformance-kit）
+
+把快照、评测卡与审计记录投影成 `conformance-kit/data-integrity-card/1` 卡片，再用 `gxp-data-integrity` kit 跑 30 项机器检查 + 16 条人工条款。
+
+- **追加式哈希链**：`compliance/chain.jsonl`，字段含时间、动作、输入/输出 sha256、`prev_hash`、`record_hash`；
+  只追加不改写；`python src/audit_chain.py verify` 重算全部哈希与链。
+- **签名**：只有环境变量 `DRUG_LINE_AUDIT_KEY` 提供真实密钥时才写 HMAC-SHA256；没有密钥就写
+  `signature.status = NOT_VERIFIED`，卡片 `audit_trail.secure` 记 `false`，6 个签名相关检查项保持 NOT_VERIFIED。**不伪造签名**。
+- **保留策略 / 访问控制**：`compliance/policies/retention.json`（声明保留至 2076-12-16，不删除）与
+  `compliance/policies/access_control.json`（授权人员取自 GitHub API 实测；分支保护未能核实 → 标 NOT_VERIFIED）。
+- **真实执行过的核对**：`compliance/restore_check.json`（从 GitHub 重新 clone 并重算快照 sha256）。
+- 逐项状态以 `compliance/receipts/*.receipt.json` 为准；证据来源与仍缺证据的原因见
+  [docs/GXP-DATA-INTEGRITY.md](docs/GXP-DATA-INTEGRITY.md)。
+- 边界：只判「卡片声明与条款可机器检查子集的一致性」，不构成认证，不判断质量体系是否有效。
+
 ## 验证状态
 
 | 项目 | 状态 | 证据 |
@@ -151,6 +181,12 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 | 泄漏审计 | 已验证 | scaffold split 下 train↔test 骨架与 SMILES 重叠均为 0；随机 split 下存在重叠且测试集更乐观 |
 | 评测卡可重算 | 已验证 | 重建卡片与已提交卡片逐字节一致；与 `reports/admet_baseline_metrics.csv` 交叉核对一致 |
 | 评测卡 RIA 复核 | 已验证 | 3 张卡 `ria-lint` flags 均为 `[]`（已声明项齐全） |
+| 哈希链完整性与防篡改 | 已验证 | `compliance/chain.jsonl` 重算通过；改动历史会被检出（`tests/test_audit_chain.py`） |
+| 保留策略 / 访问控制声明 | 已验证 | 策略文件与卡片一致；授权人员来自 GitHub API 实测 |
+| 恢复/检索核对 | 已验证 | `compliance/restore_check.json`：重新 clone 后 3 个快照 sha256 全部一致 |
+| GxP 卡片回执 | 已验证 | conformance-kit `gxp-data-integrity` 回执已提交；CI 重跑并比对 `core_sha256` |
+| 电子签名 / 审计轨迹防篡改 | **NOT_VERIFIED** | 没有签名密钥，按约定不伪造；6 个签名检查项保持 NOT_VERIFIED |
+| 系统验证 / 保留期内持续可检索 / 批号有效期 | **NOT_VERIFIED** | 卡片与策略 `unverified` 中逐项标注 |
 | 前瞻性 OOD / 第三方核查 / 区间校准 | **NOT_VERIFIED** | 卡片 `unverified` 中逐项标注 |
 | L3 外部验证 / L4 实验事实 | **未做** | 不在本预注册范围 |
 

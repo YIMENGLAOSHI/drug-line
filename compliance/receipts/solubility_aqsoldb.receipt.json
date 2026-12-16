@@ -1,0 +1,1303 @@
+{
+  "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input /workspace/drug-line/compliance/cards/solubility_aqsoldb.json --receipt /workspace/drug-line/compliance/receipts/solubility_aqsoldb.receipt.json",
+  "core": {
+    "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+    "catalog": {
+      "catalog_version": "1.0.0",
+      "schema": "conformance-kit/catalog/1",
+      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+    },
+    "checks": [
+      {
+        "check_id": "A11-M-1-RISK-MANAGEMENT",
+        "clause_id": "A11-M-1-RISK-MANAGEMENT",
+        "evidence": {
+          "checklist": "人工确认风险管理文档覆盖患者安全、数据完整性与产品质量。",
+          "locator": "Annex 11 §1",
+          "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[A11-M-1-RISK-MANAGEMENT] 人工核查项（Annex 11 §1）：人工确认风险管理文档覆盖患者安全、数据完整性与产品质量。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "A11-M-10-CHANGE-MGMT",
+        "clause_id": "A11-M-10-CHANGE-MGMT",
+        "evidence": {
+          "checklist": "人工确认系统与配置变更按既定程序受控。",
+          "locator": "Annex 11 §10",
+          "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[A11-M-10-CHANGE-MGMT] 人工核查项（Annex 11 §10）：人工确认系统与配置变更按既定程序受控。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "A11-M-11-PERIODIC-EVAL",
+        "clause_id": "A11-M-11-PERIODIC-EVAL",
+        "evidence": {
+          "checklist": "人工确认定期评估记录。",
+          "locator": "Annex 11 §11",
+          "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[A11-M-11-PERIODIC-EVAL] 人工核查项（Annex 11 §11）：人工确认定期评估记录。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "A11-M-17-ARCHIVING",
+        "clause_id": "A11-M-17-ARCHIVING",
+        "evidence": {
+          "checklist": "人工确认归档数据的可访问性、可读性与完整性检查记录。",
+          "locator": "Annex 11 §17",
+          "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[A11-M-17-ARCHIVING] 人工核查项（Annex 11 §17）：人工确认归档数据的可访问性、可读性与完整性检查记录。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "FDA-DI-M-Q1e-BACKUP",
+        "clause_id": "FDA-DI-M-Q1e-BACKUP",
+        "evidence": {
+          "checklist": "人工确认备份是原始记录的真实副本、在保留期内安全保存，且包含元数据。",
+          "locator": "Q1.e",
+          "source_url": "https://www.fda.gov/media/119267/download",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[FDA-DI-M-Q1e-BACKUP] 人工核查项（Q1.e）：人工确认备份是原始记录的真实副本、在保留期内安全保存，且包含元数据。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+        "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+        "evidence": {
+          "checklist": "人工确认审计轨迹审核由记录审核责任人执行。",
+          "locator": "Q7",
+          "source_url": "https://www.fda.gov/media/119267/download",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[FDA-DI-M-Q7-WHO-REVIEWS] 人工核查项（Q7）：人工确认审计轨迹审核由记录审核责任人执行。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "FDA-DI-M-Q8-FREQUENCY",
+        "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+        "evidence": {
+          "checklist": "人工确认审计轨迹审核频率与法规要求或风险评估一致。",
+          "locator": "Q8",
+          "source_url": "https://www.fda.gov/media/119267/download",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[FDA-DI-M-Q8-FREQUENCY] 人工核查项（Q8）：人工确认审计轨迹审核频率与法规要求或风险评估一致。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "FDA-DI-M-Q9-TRUE-COPY",
+        "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+        "evidence": {
+          "checklist": "人工确认电子副本保留原始记录的内容、含义与全部元数据。",
+          "locator": "Q9",
+          "source_url": "https://www.fda.gov/media/119267/download",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[FDA-DI-M-Q9-TRUE-COPY] 人工核查项（Q9）：人工确认电子副本保留原始记录的内容、含义与全部元数据。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P11-M-11.10f-SEQUENCING",
+        "clause_id": "P11-M-11.10f-SEQUENCING",
+        "evidence": {
+          "checklist": "人工确认系统是否按流程强制步骤与事件顺序；本工具无法从记录级卡片判定。",
+          "locator": "21 CFR 11.10(f)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P11-M-11.10f-SEQUENCING] 人工核查项（21 CFR 11.10(f)）：人工确认系统是否按流程强制步骤与事件顺序；本工具无法从记录级卡片判定。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P11-M-11.10h-DEVICE",
+        "clause_id": "P11-M-11.10h-DEVICE",
+        "evidence": {
+          "checklist": "人工确认数据输入来源的有效性检查机制。",
+          "locator": "21 CFR 11.10(h)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P11-M-11.10h-DEVICE] 人工核查项（21 CFR 11.10(h)）：人工确认数据输入来源的有效性检查机制。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P11-M-11.10i-TRAINING",
+        "clause_id": "P11-M-11.10i-TRAINING",
+        "evidence": {
+          "checklist": "人工确认相关人员的教育、培训与经验记录。",
+          "locator": "21 CFR 11.10(i)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P11-M-11.10i-TRAINING] 人工核查项（21 CFR 11.10(i)）：人工确认相关人员的教育、培训与经验记录。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P11-M-11.10j-POLICIES",
+        "clause_id": "P11-M-11.10j-POLICIES",
+        "evidence": {
+          "checklist": "人工确认书面政策存在且被执行。",
+          "locator": "21 CFR 11.10(j)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P11-M-11.10j-POLICIES] 人工核查项（21 CFR 11.10(j)）：人工确认书面政策存在且被执行。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P11-M-11.10k-DOC-CONTROL",
+        "clause_id": "P11-M-11.10k-DOC-CONTROL",
+        "evidence": {
+          "checklist": "人工确认系统文档的分发、访问、使用与修订控制。",
+          "locator": "21 CFR 11.10(k)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P11-M-11.10k-DOC-CONTROL] 人工核查项（21 CFR 11.10(k)）：人工确认系统文档的分发、访问、使用与修订控制。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P211-M-211.180e-ANNUAL-REVIEW",
+        "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+        "evidence": {
+          "checklist": "人工确认年度评估记录与书面程序。",
+          "locator": "21 CFR 211.180(e)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P211-M-211.180e-ANNUAL-REVIEW] 人工核查项（21 CFR 211.180(e)）：人工确认年度评估记录与书面程序。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P211-M-211.180f-NOTIFICATION",
+        "clause_id": "P211-M-211.180f-NOTIFICATION",
+        "evidence": {
+          "checklist": "人工确认通报程序与记录。",
+          "locator": "21 CFR 211.180(f)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P211-M-211.180f-NOTIFICATION] 人工核查项（21 CFR 211.180(f)）：人工确认通报程序与记录。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "P211-M-211.68a-CALIBRATION",
+        "clause_id": "P211-M-211.68a-CALIBRATION",
+        "evidence": {
+          "checklist": "人工确认设备校准/检查程序与书面记录。",
+          "locator": "21 CFR 211.68(a)",
+          "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[P211-M-211.68a-CALIBRATION] 人工核查项（21 CFR 211.68(a)）：人工确认设备校准/检查程序与书面记录。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.a11_accuracy_check",
+        "clause_id": "A11-6-ACCURACY-CHECK",
+        "evidence": {
+          "bad_count": 0,
+          "entry_count": 4,
+          "undecided_count": 0
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_accuracy_check] A11-6-ACCURACY-CHECK（Annex 11 §6）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_audit_reason",
+        "clause_id": "A11-9-AUDIT-TRAIL-REASON",
+        "kind": "machine",
+        "message": "[gxp.a11_audit_reason] A11-9-AUDIT-TRAIL-REASON 未判定（reason=not_applicable）：审计条目中没有 modify / delete 动作，本条款不适用",
+        "reason": "not_applicable",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.a11_audit_review",
+        "clause_id": "A11-9-AUDIT-TRAIL-REVIEW",
+        "evidence": {
+          "declared_fields": [
+            "at",
+            "method",
+            "reviewer"
+          ],
+          "missing": []
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_audit_review] A11-9-AUDIT-TRAIL-REVIEW（Annex 11 §9）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_backup",
+        "clause_id": "A11-7.2-BACKUP",
+        "evidence": {
+          "bad": [],
+          "declared_fields": [
+            "exists",
+            "location",
+            "note",
+            "restore_checked_at"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_backup] A11-7.2-BACKUP（Annex 11 §7.2）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_builtin_checks",
+        "clause_id": "A11-5-BUILT-IN-CHECKS",
+        "evidence": {
+          "declared_fields": [
+            "builtin_checks",
+            "exchanges_data"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_builtin_checks] A11-5-BUILT-IN-CHECKS（Annex 11 §5）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_change_control",
+        "clause_id": "A11-4.2-CHANGE-CONTROL-DEVIATIONS",
+        "evidence": {
+          "bad": [],
+          "change_control_refs": [
+            "git 提交历史（每次变更一个 commit）",
+            ".github/workflows/ci.yml（CI 门禁）"
+          ],
+          "deviations": []
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_change_control] A11-4.2-CHANGE-CONTROL-DEVIATIONS（Annex 11 §4.2）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_operator_identity",
+        "clause_id": "A11-12.4-OPERATOR-IDENTITY",
+        "evidence": {
+          "bad_count": 0,
+          "entry_count": 1
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_operator_identity] A11-12.4-OPERATOR-IDENTITY（Annex 11 §12.4）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_security",
+        "clause_id": "A11-12.1-SECURITY",
+        "evidence": {
+          "declared_fields": [
+            "authorized_users",
+            "mechanism",
+            "role_permissions",
+            "source"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_security] A11-12.1-SECURITY（Annex 11 §12.1）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_sig_link",
+        "clause_id": "A11-14b-SIGNATURE-LINK",
+        "kind": "machine",
+        "message": "[gxp.a11_sig_link] A11-14b-SIGNATURE-LINK 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.a11_sig_time",
+        "clause_id": "A11-14c-SIGNATURE-TIME",
+        "kind": "machine",
+        "message": "[gxp.a11_sig_time] A11-14c-SIGNATURE-TIME 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.a11_storage",
+        "clause_id": "A11-7.1-STORAGE",
+        "evidence": {
+          "declared_fields": [
+            "accessibility_checked_at",
+            "electronic",
+            "physical"
+          ],
+          "missing": []
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_storage] A11-7.1-STORAGE（Annex 11 §7.1）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.a11_validation_doc",
+        "clause_id": "A11-4.1-VALIDATION-DOC",
+        "evidence": {
+          "declared_fields": [
+            "change_control_refs",
+            "deviations",
+            "lifecycle_steps_covered",
+            "note",
+            "report_ref",
+            "version"
+          ],
+          "lifecycle_steps_covered": false
+        },
+        "kind": "machine",
+        "message": "[gxp.a11_validation_doc] A11-4.1-VALIDATION-DOC：未声明验证文档覆盖生命周期相关步骤。示例：validation.lifecycle_steps_covered 不为 true。修复：validation.lifecycle_steps_covered 须为 true。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "gxp.fda_audit_trail_def",
+        "clause_id": "FDA-DI-Q1c-AUDIT-TRAIL-DEF",
+        "evidence": {
+          "bad_count": 0,
+          "entry_count": 1
+        },
+        "kind": "machine",
+        "message": "[gxp.fda_audit_trail_def] FDA-DI-Q1c-AUDIT-TRAIL-DEF（Q1.c）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p11_access",
+        "clause_id": "P11-11.10d-ACCESS",
+        "evidence": {
+          "authorized_user_count": 2,
+          "declared_fields": [
+            "authorized_users",
+            "mechanism",
+            "role_permissions",
+            "source"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_access] P11-11.10d-ACCESS（21 CFR 11.10(d)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p11_audit_retention",
+        "clause_id": "P11-11.10e-AUDIT-RETENTION",
+        "evidence": {
+          "audit_trail_until": "2076-12-16",
+          "record_until": "2076-12-16"
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_audit_retention] P11-11.10e-AUDIT-RETENTION（21 CFR 11.10(e)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p11_audit_trail",
+        "clause_id": "P11-11.10e-AUDIT-TRAIL",
+        "evidence": {
+          "bad_count": 1,
+          "computer_generated": true,
+          "entry_count": 1,
+          "secure": false
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL：1 项审计轨迹声明与条款不符（共核 1 条条目）。示例：audit_trail.secure 不为 true。修复：审计轨迹须计算机生成、安全、带时间戳，修改/删除须保留旧值。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "gxp.p11_authority",
+        "clause_id": "P11-11.10g-AUTHORITY",
+        "evidence": {
+          "bad_count": 0,
+          "checked": 1,
+          "role_permissions_declared": true
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_authority] P11-11.10g-AUTHORITY（21 CFR 11.10(g)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p11_copies",
+        "clause_id": "P11-11.10b-COPIES",
+        "evidence": {
+          "bad": [],
+          "declared_fields": [
+            "electronic",
+            "human_readable",
+            "note"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_copies] P11-11.10b-COPIES（21 CFR 11.10(b)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p11_retrieval",
+        "clause_id": "P11-11.10c-RETENTION",
+        "kind": "machine",
+        "message": "[gxp.p11_retrieval] P11-11.10c-RETENTION 未判定（reason=input_missing）：卡片没有 retrieval 块",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.p11_sig_datetime",
+        "clause_id": "P11-11.50a2-DATETIME",
+        "kind": "machine",
+        "message": "[gxp.p11_sig_datetime] P11-11.50a2-DATETIME 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.p11_sig_linking",
+        "clause_id": "P11-11.70-LINKING",
+        "kind": "machine",
+        "message": "[gxp.p11_sig_linking] P11-11.70-LINKING 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.p11_sig_meaning",
+        "clause_id": "P11-11.50a3-MEANING",
+        "kind": "machine",
+        "message": "[gxp.p11_sig_meaning] P11-11.50a3-MEANING 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.p11_sig_name",
+        "clause_id": "P11-11.50a1-NAME",
+        "kind": "machine",
+        "message": "[gxp.p11_sig_name] P11-11.50a1-NAME 未判定（reason=input_missing）：卡片没有 signatures 列表",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "gxp.p11_validation",
+        "clause_id": "P11-11.10a-VALIDATION",
+        "evidence": {
+          "declared_fields": [
+            "change_control_refs",
+            "deviations",
+            "lifecycle_steps_covered",
+            "note",
+            "report_ref",
+            "version"
+          ],
+          "missing": [
+            "report_ref",
+            "version"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.p11_validation] P11-11.10a-VALIDATION：验证声明缺 2 项必需字段（共核 2 项）。示例：validation.report_ref 缺失或为空。修复：补齐验证报告引用与版本。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "gxp.p211_authorized_changes",
+        "clause_id": "P211-211.68b-AUTHORIZED-CHANGES",
+        "evidence": {
+          "authorized_user_count": 2,
+          "bad_count": 0,
+          "entry_count": 1
+        },
+        "kind": "machine",
+        "message": "[gxp.p211_authorized_changes] P211-211.68b-AUTHORIZED-CHANGES（21 CFR 211.68(b)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p211_availability",
+        "clause_id": "P211-211.180c-AVAILABILITY",
+        "evidence": {
+          "bad": [],
+          "declared_fields": [
+            "checked_at",
+            "establishment",
+            "note",
+            "readily_available"
+          ]
+        },
+        "kind": "machine",
+        "message": "[gxp.p211_availability] P211-211.180c-AVAILABILITY（21 CFR 211.180(c)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p211_backup",
+        "clause_id": "P211-211.68b-BACKUP",
+        "evidence": {
+          "declared_fields": [
+            "exists",
+            "location",
+            "note",
+            "restore_checked_at"
+          ],
+          "exists": true
+        },
+        "kind": "machine",
+        "message": "[gxp.p211_backup] P211-211.68b-BACKUP（21 CFR 211.68(b)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p211_io_verification",
+        "clause_id": "P211-211.68b-IO-VERIFICATION",
+        "evidence": {
+          "declared_fields": [
+            "basis",
+            "frequency",
+            "method"
+          ],
+          "missing": []
+        },
+        "kind": "machine",
+        "message": "[gxp.p211_io_verification] P211-211.68b-IO-VERIFICATION（21 CFR 211.68(b)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p211_original_or_copy",
+        "clause_id": "P211-211.180d-ORIGINAL-OR-TRUE-COPY",
+        "evidence": {
+          "original": false,
+          "true_copy": {
+            "method": "PyTDC 0.4.17 get_data() 读入上游 Dataverse ingested .tab 后按固定格式写出 CSV；写入时记录 CSV sha256 与上游 served md5，由 tdc_snapshot.py verify 与 eval.card verify 复核"
+          }
+        },
+        "kind": "machine",
+        "message": "[gxp.p211_original_or_copy] P211-211.180d-ORIGINAL-OR-TRUE-COPY（21 CFR 211.180(d)）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "gxp.p211_retention",
+        "clause_id": "P211-211.180a-RETENTION",
+        "kind": "machine",
+        "message": "[gxp.p211_retention] P211-211.180a-RETENTION 未判定（reason=input_missing）：batch.expiration_date 缺失或不是 YYYY-MM-DD；条款对无有效期 OTC 另有 3 年规则，本工具不判定",
+        "reason": "input_missing",
+        "status": "NOT_VERIFIED"
+      }
+    ],
+    "clauses": [
+      {
+        "domain_id": "pharma",
+        "id": "A11-12.1-SECURITY",
+        "kind": "machine",
+        "locator": "Annex 11 §12.1",
+        "quote": "Physical and/or logical controls should be in place to restrict access to computerised system to authorised persons.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "限制授权人员访问的物理与/或逻辑控制",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-12.4-OPERATOR-IDENTITY",
+        "kind": "machine",
+        "locator": "Annex 11 §12.4",
+        "quote": "Management systems for data and for documents should be designed to record the identity of operators entering, changing, confirming or deleting data including date and time.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "记录操作者身份与日期时间",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-14b-SIGNATURE-LINK",
+        "kind": "machine",
+        "locator": "Annex 11 §14(b)",
+        "quote": "Electronic signatures are expected to: ... b. be permanently linked to their respective record,",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "电子签名与记录永久绑定",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-14c-SIGNATURE-TIME",
+        "kind": "machine",
+        "locator": "Annex 11 §14(c)",
+        "quote": "c. include the time and date that they were applied.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "电子签名含应用时间与日期",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-4.1-VALIDATION-DOC",
+        "kind": "machine",
+        "locator": "Annex 11 §4.1",
+        "quote": "The validation documentation and reports should cover the relevant steps of the life cycle. Manufacturers should be able to justify their standards, protocols, acceptance criteria, procedures and records based on their risk assessment.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "验证文档覆盖生命周期相关步骤",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-4.2-CHANGE-CONTROL-DEVIATIONS",
+        "kind": "machine",
+        "locator": "Annex 11 §4.2",
+        "quote": "Validation documentation should include change control records (if applicable) and reports on any deviations observed during the validation process.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "验证文档含变更控制与偏差报告",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-5-BUILT-IN-CHECKS",
+        "kind": "machine",
+        "locator": "Annex 11 §5",
+        "quote": "Computerised systems exchanging data electronically with other systems should include appropriate built-in checks for the correct and secure entry and processing of data, in order to minimize the risks.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "与外部系统交换数据时的内置校验",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-6-ACCURACY-CHECK",
+        "kind": "machine",
+        "locator": "Annex 11 §6",
+        "quote": "For critical data entered manually, there should be an additional check on the accuracy of the data. This check may be done by a second operator or by validated electronic means.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "关键人工录入数据的附加准确性核对",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-7.1-STORAGE",
+        "kind": "machine",
+        "locator": "Annex 11 §7.1",
+        "quote": "Data should be secured by both physical and electronic means against damage. Stored data should be checked for accessibility, readability and accuracy. Access to data should be ensured throughout the retention period.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "数据存储的物理与电子保护及可访问性检查",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-7.2-BACKUP",
+        "kind": "machine",
+        "locator": "Annex 11 §7.2",
+        "quote": "Regular back-ups of all relevant data should be done. Integrity and accuracy of back-up data and the ability to restore the data should be checked during validation and monitored periodically.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "定期备份及备份完整性/恢复能力检查",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-9-AUDIT-TRAIL-REASON",
+        "kind": "machine",
+        "locator": "Annex 11 §9",
+        "quote": "For change or deletion of GMP-relevant data the reason should be documented.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "GMP 相关数据变更或删除须记录理由",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "A11-9-AUDIT-TRAIL-REVIEW",
+        "kind": "machine",
+        "locator": "Annex 11 §9",
+        "quote": "Audit trails need to be available and convertible to a generally intelligible form and regularly reviewed.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "审计轨迹可读且定期审核",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认风险管理文档覆盖患者安全、数据完整性与产品质量。",
+        "domain_id": "pharma",
+        "id": "A11-M-1-RISK-MANAGEMENT",
+        "kind": "manual",
+        "locator": "Annex 11 §1",
+        "quote": "Risk management should be applied throughout the lifecycle of the computerised system taking into account patient safety, data integrity and product quality.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "全生命周期风险管理",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认系统与配置变更按既定程序受控。",
+        "domain_id": "pharma",
+        "id": "A11-M-10-CHANGE-MGMT",
+        "kind": "manual",
+        "locator": "Annex 11 §10",
+        "quote": "Any changes to a computerised system including system configurations should only be made in a controlled manner in accordance with a defined procedure.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "变更与配置管理",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认定期评估记录。",
+        "domain_id": "pharma",
+        "id": "A11-M-11-PERIODIC-EVAL",
+        "kind": "manual",
+        "locator": "Annex 11 §11",
+        "quote": "Computerised systems should be periodically evaluated to confirm that they remain in a valid state and are compliant with GMP.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "定期评估",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认归档数据的可访问性、可读性与完整性检查记录。",
+        "domain_id": "pharma",
+        "id": "A11-M-17-ARCHIVING",
+        "kind": "manual",
+        "locator": "Annex 11 §17",
+        "quote": "Data may be archived. This data should be checked for accessibility, readability and integrity.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+        "standard_id": "eu-gmp-annex11",
+        "title": "归档数据的可访问性、可读性与完整性",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认备份是原始记录的真实副本、在保留期内安全保存，且包含元数据。",
+        "domain_id": "pharma",
+        "id": "FDA-DI-M-Q1e-BACKUP",
+        "kind": "manual",
+        "locator": "Q1.e",
+        "quote": "FDA uses the term backup in § 211.68(b) to refer to a true copy of the original record that is maintained securely throughout the record retention period (e.g., § 211.180).",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.fda.gov/media/119267/download",
+        "standard_id": "fda-di-guidance-2018",
+        "title": "backup 的含义（真实副本、保留期内安全保存）",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认审计轨迹审核由记录审核责任人执行。",
+        "domain_id": "pharma",
+        "id": "FDA-DI-M-Q7-WHO-REVIEWS",
+        "kind": "manual",
+        "locator": "Q7",
+        "quote": "Personnel responsible for record review under CGMP should review the audit trails that capture changes to data associated with the record as they review the rest of the record.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.fda.gov/media/119267/download",
+        "standard_id": "fda-di-guidance-2018",
+        "title": "谁应审核审计轨迹",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认审计轨迹审核频率与法规要求或风险评估一致。",
+        "domain_id": "pharma",
+        "id": "FDA-DI-M-Q8-FREQUENCY",
+        "kind": "manual",
+        "locator": "Q8",
+        "quote": "If the review frequency for the data is specified in CGMP regulations, adhere to that frequency for the audit trail review.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.fda.gov/media/119267/download",
+        "standard_id": "fda-di-guidance-2018",
+        "title": "审计轨迹审核频率",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认电子副本保留原始记录的内容、含义与全部元数据。",
+        "domain_id": "pharma",
+        "id": "FDA-DI-M-Q9-TRUE-COPY",
+        "kind": "manual",
+        "locator": "Q9",
+        "quote": "Yes. Electronic copies can be used as true copies of paper or electronic records, provided the copies preserve the content and meaning of the original record, which includes all metadata required to reconstruct the CGMP activity and the static or dynamic nature of the original records.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.fda.gov/media/119267/download",
+        "standard_id": "fda-di-guidance-2018",
+        "title": "电子副本作为准确复制件",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "FDA-DI-Q1c-AUDIT-TRAIL-DEF",
+        "kind": "machine",
+        "locator": "Q1.c",
+        "quote": "For purposes of this guidance, audit trail means a secure, computer-generated, time-stamped electronic record that allows for reconstruction of the course of events relating to the creation, modification, or deletion of an electronic record.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.fda.gov/media/119267/download",
+        "standard_id": "fda-di-guidance-2018",
+        "title": "审计轨迹定义（可重建事件过程）",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10a-VALIDATION",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(a)",
+        "quote": "Validation of systems to ensure accuracy, reliability, consistent intended performance, and the ability to discern invalid or altered records.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "系统验证",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10b-COPIES",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(b)",
+        "quote": "The ability to generate accurate and complete copies of records in both human readable and electronic form suitable for inspection, review, and copying by the agency.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "准确完整副本",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10c-RETENTION",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(c)",
+        "quote": "Protection of records to enable their accurate and ready retrieval throughout the records retention period.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "记录保护与即时检索",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10d-ACCESS",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(d)",
+        "quote": "Limiting system access to authorized individuals.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "限制授权人员访问",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10e-AUDIT-RETENTION",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(e)",
+        "quote": "Such audit trail documentation shall be retained for a period at least as long as that required for the subject electronic records and shall be available for agency review and copying.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "审计轨迹保留期不短于记录保留期",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10e-AUDIT-TRAIL",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(e)",
+        "quote": "Use of secure, computer-generated, time-stamped audit trails to independently record the date and time of operator entries and actions that create, modify, or delete electronic records. Record changes shall not obscure previously recorded information.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "安全、计算机生成、带时间戳的审计轨迹",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.10g-AUTHORITY",
+        "kind": "machine",
+        "locator": "21 CFR 11.10(g)",
+        "quote": "Use of authority checks to ensure that only authorized individuals can use the system, electronically sign a record, access the operation or computer system input or output device, alter a record, or perform the operation at hand.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "权限检查",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.50a1-NAME",
+        "kind": "machine",
+        "locator": "21 CFR 11.50(a)(1)",
+        "quote": "Signed electronic records shall contain information associated with the signing that clearly indicates all of the following: (1) The printed name of the signer;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.50",
+        "standard_id": "us-21cfr11",
+        "title": "签名须显示签署人印刷姓名",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.50a2-DATETIME",
+        "kind": "machine",
+        "locator": "21 CFR 11.50(a)(2)",
+        "quote": "(2) The date and time when the signature was executed; and",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.50",
+        "standard_id": "us-21cfr11",
+        "title": "签名须显示签署日期与时间",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.50a3-MEANING",
+        "kind": "machine",
+        "locator": "21 CFR 11.50(a)(3)",
+        "quote": "(3) The meaning (such as review, approval, responsibility, or authorship) associated with the signature.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.50",
+        "standard_id": "us-21cfr11",
+        "title": "签名须显示含义",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P11-11.70-LINKING",
+        "kind": "machine",
+        "locator": "21 CFR 11.70",
+        "quote": "Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records to ensure that the signatures cannot be excised, copied, or otherwise transferred to falsify an electronic record by ordinary means.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.70",
+        "standard_id": "us-21cfr11",
+        "title": "签名与记录绑定",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认系统是否按流程强制步骤与事件顺序；本工具无法从记录级卡片判定。",
+        "domain_id": "pharma",
+        "id": "P11-M-11.10f-SEQUENCING",
+        "kind": "manual",
+        "locator": "21 CFR 11.10(f)",
+        "quote": "Use of operational system checks to enforce permitted sequencing of steps and events, as appropriate.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "操作顺序的系统检查",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认数据输入来源的有效性检查机制。",
+        "domain_id": "pharma",
+        "id": "P11-M-11.10h-DEVICE",
+        "kind": "manual",
+        "locator": "21 CFR 11.10(h)",
+        "quote": "Use of device (e.g., terminal) checks to determine, as appropriate, the validity of the source of data input or operational instruction.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "设备（终端）来源检查",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认相关人员的教育、培训与经验记录。",
+        "domain_id": "pharma",
+        "id": "P11-M-11.10i-TRAINING",
+        "kind": "manual",
+        "locator": "21 CFR 11.10(i)",
+        "quote": "Determination that persons who develop, maintain, or use electronic record/electronic signature systems have the education, training, and experience to perform their assigned tasks.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "人员资质与培训",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认书面政策存在且被执行。",
+        "domain_id": "pharma",
+        "id": "P11-M-11.10j-POLICIES",
+        "kind": "manual",
+        "locator": "21 CFR 11.10(j)",
+        "quote": "The establishment of, and adherence to, written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures, in order to deter record and signature falsification.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "电子签名问责的书面政策",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认系统文档的分发、访问、使用与修订控制。",
+        "domain_id": "pharma",
+        "id": "P11-M-11.10k-DOC-CONTROL",
+        "kind": "manual",
+        "locator": "21 CFR 11.10(k)",
+        "quote": "Use of appropriate controls over systems documentation including: (1) Adequate controls over the distribution of, access to, and use of documentation for system operation and maintenance. (2) Revision and change control procedures to maintain an audit trail that documents time-sequenced development and modification of systems documentation.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.10",
+        "standard_id": "us-21cfr11",
+        "title": "系统文档控制",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.180a-RETENTION",
+        "kind": "machine",
+        "locator": "21 CFR 211.180(a)",
+        "quote": "Any production, control, or distribution record that is required to be maintained in compliance with this part and is specifically associated with a batch of a drug product shall be retained for at least 1 year after the expiration date of the batch or, in the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, 3 years after distribution of the batch.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+        "standard_id": "us-21cfr211",
+        "title": "批相关记录保留至有效期后至少 1 年",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.180c-AVAILABILITY",
+        "kind": "machine",
+        "locator": "21 CFR 211.180(c)",
+        "quote": "All records required under this part, or copies of such records, shall be readily available for authorized inspection during the retention period at the establishment where the activities described in such records occurred.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+        "standard_id": "us-21cfr211",
+        "title": "保留期内可随时供授权检查",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.180d-ORIGINAL-OR-TRUE-COPY",
+        "kind": "machine",
+        "locator": "21 CFR 211.180(d)",
+        "quote": "Records required under this part may be retained either as original records or as true copies such as photocopies, microfilm, microfiche, or other accurate reproductions of the original records.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+        "standard_id": "us-21cfr211",
+        "title": "原始记录或真实副本",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.68b-AUTHORIZED-CHANGES",
+        "kind": "machine",
+        "locator": "21 CFR 211.68(b)",
+        "quote": "Appropriate controls shall be exercised over computer or related systems to assure that changes in master production and control records or other records are instituted only by authorized personnel.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68",
+        "standard_id": "us-21cfr211",
+        "title": "记录变更只能由授权人员发起",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.68b-BACKUP",
+        "kind": "machine",
+        "locator": "21 CFR 211.68(b)",
+        "quote": "A backup file of data entered into the computer or related system shall be maintained except where certain data, such as calculations performed in connection with laboratory analysis, are eliminated by computerization or other automated processes.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68",
+        "standard_id": "us-21cfr211",
+        "title": "数据备份文件",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "P211-211.68b-IO-VERIFICATION",
+        "kind": "machine",
+        "locator": "21 CFR 211.68(b)",
+        "quote": "Input to and output from the computer or related system of formulas or other records or data shall be checked for accuracy. The degree and frequency of input/output verification shall be based on the complexity and reliability of the computer or related system.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68",
+        "standard_id": "us-21cfr211",
+        "title": "输入输出准确性核对及其程度与频率依据",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认年度评估记录与书面程序。",
+        "domain_id": "pharma",
+        "id": "P211-M-211.180e-ANNUAL-REVIEW",
+        "kind": "manual",
+        "locator": "21 CFR 211.180(e)",
+        "quote": "Written records required by this part shall be maintained so that data therein can be used for evaluating, at least annually, the quality standards of each drug product to determine the need for changes in drug product specifications or manufacturing or control procedures.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+        "standard_id": "us-21cfr211",
+        "title": "至少每年一次的质量标准评估",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认通报程序与记录。",
+        "domain_id": "pharma",
+        "id": "P211-M-211.180f-NOTIFICATION",
+        "kind": "manual",
+        "locator": "21 CFR 211.180(f)",
+        "quote": "Procedures shall be established to assure that the responsible officials of the firm, if they are not personally involved in or immediately aware of such actions, are notified in writing of any investigations conducted under §§ 211.198, 211.204, or 211.208 of these regulations, any recalls, reports of inspectional observations issued by the Food and Drug Administration, or any regulatory actions relating to good manufacturing practices brought by the Food and Drug Administration.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180",
+        "standard_id": "us-21cfr211",
+        "title": "向负责人书面通报",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工确认设备校准/检查程序与书面记录。",
+        "domain_id": "pharma",
+        "id": "P211-M-211.68a-CALIBRATION",
+        "kind": "manual",
+        "locator": "21 CFR 211.68(a)",
+        "quote": "If such equipment is so used, it shall be routinely calibrated, inspected, or checked according to a written program designed to assure proper performance. Written records of those calibration checks and inspections shall be maintained.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68",
+        "standard_id": "us-21cfr211",
+        "title": "设备的常规校准、检查与记录",
+        "verification": "verified"
+      }
+    ],
+    "disclosures": [
+      "本工具只检查卡片声明与条款可机器检查子集的一致性，不判断质量体系是否实际有效。",
+      "绑定到 FDA 数据完整性指南的检查项是口径检查；该指南自述为 nonbinding recommendations。",
+      "卡片缺字段一律记 NOT_VERIFIED(input_missing)，不记 FAIL。",
+      "NOT_VERIFIED 既不等于通过也不等于不通过；reason 字段说明未判定的原因。",
+      "core 不含时间戳与路径，core_sha256 可由同一输入重算复现；时间戳、路径与命令行只在外层信封。",
+      "本工具对条款「可机器检查子集」的解释是本仓解释，不是标准原文的等价形式化。"
+    ],
+    "engine": {
+      "name": "conformance-kit",
+      "version": "0.1.0"
+    },
+    "evidence": {
+      "attestation": {
+        "kind": "machine_receipt",
+        "mock": false
+      },
+      "ceiling": "machine_checked",
+      "level": "machine_checked",
+      "note": "level 只描述本工具本次运行的可声称强度；synthetic 输入与仅含 NOT_VERIFIED 的运行上限为 executed。本回执不是 evidence-schema 记录，升级为记录时须另补 machineCheck 字段。",
+      "scale_ref": "evidence-schema · mappings/levels.json（五级科学证据量表）",
+      "synthetic_input": false
+    },
+    "input": {
+      "bytes": 8045,
+      "meta": {},
+      "name": "solubility_aqsoldb.json",
+      "sha256": "70f82bbb42ac7871faa387a33f4607ff25c1a54046f08af86abe9867182150be",
+      "synthetic": false
+    },
+    "kit": {
+      "artifact_kind": "data-integrity-card",
+      "id": "gxp-data-integrity",
+      "version": "0.1.0"
+    },
+    "standards": [
+      {
+        "domain_id": "pharma",
+        "id": "eu-gmp-annex11",
+        "name": "EudraLex Volume 4 — Good Manufacturing Practice — Annex 11: Computerised Systems",
+        "normative_status": "guidance",
+        "notes": [
+          "钉版 PDF 的 sha256 为 8ec11211ba33bf88ad4e71acc6bf60fd0e7823cfa495b116872e2c287e4aebbb。",
+          "欧盟委员会另有 Annex 11 修订的征求意见稿（consultation guidelines），本目录不引用该草案。"
+        ],
+        "publisher": "European Commission, Health and Consumers Directorate-General",
+        "retrieved": "2026-12-15",
+        "scope": "GMP 受监管活动中使用的各类计算机化系统；本目录引用 Annex 11 正文各节。",
+        "source_urls": [
+          "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+        ],
+        "status": "in_force",
+        "verification": "verified",
+        "version": "revision 1（SANCO/C8/AM/sl/ares(2010)1064599；2011-06-30 起适用）"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "fda-di-guidance-2018",
+        "name": "Data Integrity and Compliance With Drug CGMP: Questions and Answers — Guidance for Industry",
+        "normative_status": "guidance_nonbinding",
+        "notes": [
+          "钉版 PDF 的 sha256 为 1b5074c592ed75035022566b6e151c219b5b6349414beaf4229e73117a0997c6。",
+          "本指南不具约束力；绑定到本标准的检查项是口径检查，不构成法规符合性判定。"
+        ],
+        "publisher": "U.S. Food and Drug Administration",
+        "retrieved": "2026-12-15",
+        "scope": "CGMP 数据完整性术语与期望的问答式说明；文件自述为 nonbinding recommendations。",
+        "source_urls": [
+          "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+          "https://www.fda.gov/media/119267/download"
+        ],
+        "status": "published",
+        "verification": "verified",
+        "version": "December 2018（Final Level 1 Guidance；Docket FDA-2018-D-3984）"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "us-21cfr11",
+        "name": "21 CFR Part 11 — Electronic Records; Electronic Signatures",
+        "normative_status": "regulation",
+        "notes": [
+          "eCFR 自述为 authoritative but unofficial；条款原文逐字取自 eCFR 当前版本页面。"
+        ],
+        "publisher": "U.S. Food and Drug Administration",
+        "retrieved": "2026-12-15",
+        "scope": "封闭系统电子记录的控制要求与电子签名要求；本目录引用 §11.10、§11.50、§11.70 的公开正文。",
+        "source_urls": [
+          "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11"
+        ],
+        "status": "in_force",
+        "verification": "verified",
+        "version": "eCFR current（Title 21, up to date as of 2026-12-11）"
+      },
+      {
+        "domain_id": "pharma",
+        "id": "us-21cfr211",
+        "name": "21 CFR Part 211 — Current Good Manufacturing Practice for Finished Pharmaceuticals",
+        "normative_status": "regulation",
+        "publisher": "U.S. Food and Drug Administration",
+        "retrieved": "2026-12-15",
+        "scope": "成品药 CGMP；本目录引用 §211.68 与 §211.180 的公开正文。",
+        "source_urls": [
+          "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211"
+        ],
+        "status": "in_force",
+        "verification": "verified",
+        "version": "eCFR current（Title 21, up to date as of 2026-12-10）"
+      }
+    ],
+    "summary": {
+      "fail": 3,
+      "machine_checks": 30,
+      "manual_checks": 16,
+      "not_verified": 25,
+      "pass": 18,
+      "total": 46
+    }
+  },
+  "core_sha256": "848b844fafe97cf813d1857f12ada16491abff81fd109eb7dcb5f861e2c3f810",
+  "cwd": "/workspace/drug-line",
+  "generated_at": "2026-12-16T03:34:54Z",
+  "input_path": "/workspace/drug-line/compliance/cards/solubility_aqsoldb.json",
+  "schema": "conformance-kit/receipt/1"
+}

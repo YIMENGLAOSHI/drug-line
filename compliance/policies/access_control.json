@@ -1,0 +1,34 @@
+{
+  "mechanism": "GitHub 仓库权限：公开仓；写权限限于仓库所有者（admin）与已授权的自动化身份；提交经 CI 门禁",
+  "authorized_users": [
+    { "id": "yimeng2026", "role": "owner" },
+    { "id": "agent:trae-code", "role": "automation" }
+  ],
+  "role_permissions": {
+    "owner": ["create", "modify", "delete", "approve", "sign"],
+    "automation": ["create", "review"]
+  },
+  "source": {
+    "checked_at": "2026-12-16T03:22:54Z",
+    "api": "GET /repos/yimeng2026/drug-line/collaborators",
+    "observed": [
+      {
+        "login": "yimeng2026",
+        "role_name": "admin",
+        "permissions": ["admin", "maintain", "push", "triage", "pull"]
+      }
+    ]
+  },
+  "notes": [
+    "agent:trae-code 是本次任务中执行工具的自动化身份，由仓库所有者授权操作本仓。",
+    "owner 角色的权限对应 GitHub admin 权限；automation 只被授予 create 与 review。",
+    "签名权限（sign）未授予 automation：当前没有签名密钥。"
+  ],
+  "unverified": [
+    {
+      "item": "分支保护",
+      "status": "NOT_VERIFIED",
+      "reason": "GET /repos/yimeng2026/drug-line/branches/main/protection 返回 403（当前凭据无 administration 读权限），未核实"
+    }
+  ]
+}

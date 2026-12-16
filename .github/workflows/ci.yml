@@ -54,6 +54,17 @@ jobs:
       - name: 评测卡：schema 校验与关键数字重算（离线）
         run: python -m eval.card verify
 
+      - name: 哈希链与 GxP 卡片校验（离线）
+        run: |
+          python src/audit_chain.py verify --chain compliance/chain.jsonl
+          python src/gxp_card.py verify
+
+      - name: conformance-kit gxp-data-integrity 重跑并比对回执
+        run: |
+          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+          git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
+          PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
+
       - name: 重算基线并与已提交指标表比对（仅提示，不阻断）
         id: recompute
         continue-on-error: true

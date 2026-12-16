@@ -512,7 +512,7 @@
     "threshold": 0.3
   },
   "product": "drug-line ADMET 基线（Morgan FP + RandomForest）· Caco2_Wang",
-  "recorded_on": "2026-12-15",
+  "recorded_on": "2026-12-16",
   "regulatory": {
     "actual_status": "不适用：本卡不主张任何监管状态",
     "claims_qualified": false,

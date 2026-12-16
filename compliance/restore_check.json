@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-16T03:28:20Z",
+  "files": [
+    {
+      "actual_sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+      "expected_sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+      "file": "data/snapshots/caco2_wang.csv",
+      "match": true
+    },
+    {
+      "actual_sha256": "a36f6ec8884e083f8dce06ec17e1885ce900ba75fef975f9c451b2a49bd5e170",
+      "expected_sha256": "a36f6ec8884e083f8dce06ec17e1885ce900ba75fef975f9c451b2a49bd5e170",
+      "file": "data/snapshots/lipophilicity_astrazeneca.csv",
+      "match": true
+    },
+    {
+      "actual_sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+      "expected_sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+      "file": "data/snapshots/solubility_aqsoldb.csv",
+      "match": true
+    }
+  ],
+  "head": "1aea854d4e7e8d2a0f4ce077c9e7a3c53bf92bc9",
+  "method": "git clone --depth 1 后重算 data/snapshots/*.csv 的 sha256 并与 manifest.json 比对",
+  "ok": true,
+  "ref": "main",
+  "repo": "https://github.com/yimeng2026/drug-line.git"
+}

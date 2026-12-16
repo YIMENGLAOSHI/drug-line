@@ -26,6 +26,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
+import audit_chain as chain
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ACTOR = "agent:trae-code"
+DEFAULT_AUTHORITY = "repo-owner-authorized-automation"
+
 import numpy as np
 import pandas as pd
 
@@ -172,11 +178,22 @@ def _dataverse_file_metadata(file_id: int) -> dict[str, Any] | None:
 # --------------------------------------------------------------------------- fetch
 
 
+def _artifact_path(path: Path) -> str:
+    """链里的 artifact 用相对仓库根的路径（不在仓库内时退回绝对路径）。"""
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def fetch_dataset(
     name: str,
     out_dir: Path,
     cache_dir: Path,
     allow_version_mismatch: bool = False,
+    actor: str = DEFAULT_ACTOR,
+    authority: str = DEFAULT_AUTHORITY,
+    chain_path: Path | None = None,
 ) -> dict[str, Any]:
     spec = DATASETS[name]
     actual = installed_tdc_version()
@@ -242,6 +259,27 @@ def fetch_dataset(
         "retrieved_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     _write_json(out_dir / f"{spec['slug']}.meta.json", meta)
+
+    if chain_path is not None:
+        inputs: dict[str, str] = {}
+        if raw_path.exists():
+            inputs[f"cache/{spec['upstream_filename']}"] = sha256_file(raw_path)
+        chain.append(
+            chain_path,
+            action="create",
+            actor=actor,
+            authority=authority,
+            artifact=_artifact_path(csv_path),
+            input_sha256=inputs,
+            output_sha256={
+                _artifact_path(csv_path): meta["snapshot"]["sha256"],
+                _artifact_path(out_dir / f"{spec['slug']}.meta.json"): sha256_file(
+                    out_dir / f"{spec['slug']}.meta.json"
+                ),
+            },
+            at=meta["retrieved_utc"],
+            note=f"TDC 抓取；上游 served md5={served_md5}",
+        )
     return meta
 
 
@@ -274,7 +312,15 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     for name in names:
         if name not in DATASETS:
             raise SystemExit(f"未知数据集 {name!r}；可选：{list(DATASETS)}")
-        meta = fetch_dataset(name, out_dir, cache_dir, allow_version_mismatch=args.allow_version_mismatch)
+        meta = fetch_dataset(
+            name,
+            out_dir,
+            cache_dir,
+            allow_version_mismatch=args.allow_version_mismatch,
+            actor=args.actor,
+            authority=args.authority,
+            chain_path=args.chain,
+        )
         metas.append(meta)
         print(
             f"[fetch] {name}: rows={meta['rows']} sha256={meta['snapshot']['sha256']} "
@@ -596,6 +642,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch.add_argument("--cache", default=".cache/tdc", help="TDC 原始文件缓存目录（不提交）")
     p_fetch.add_argument("--datasets", nargs="*", default=None, help="默认抓取全部三个数据集")
     p_fetch.add_argument("--allow-version-mismatch", action="store_true", help="允许 PyTDC 版本偏离钉版")
+    p_fetch.add_argument("--actor", default=DEFAULT_ACTOR, help="写入哈希链的操作者标识")
+    p_fetch.add_argument("--authority", default=DEFAULT_AUTHORITY, help="写入哈希链的权限依据")
+    p_fetch.add_argument(
+        "--chain",
+        type=Path,
+        default=chain.DEFAULT_CHAIN,
+        help="追加式哈希链 JSONL 路径（默认 compliance/chain.jsonl）",
+    )
     p_fetch.set_defaults(func=cmd_fetch)
 
     p_verify = sub.add_parser("verify", help="离线校验快照 SHA256")

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -71,10 +72,16 @@ def _skip_reason(longrepr: object) -> str:
     return str(longrepr)
 
 
+def _sanitize(reason: str) -> str:
+    """去掉 URL 与超长文本：上游错误里可能带预签名参数（形似凭据），不写进仓库。"""
+    cleaned = re.sub(r"https?://\S+", "<url>", reason.strip())
+    return cleaned[:300]
+
+
 def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     if report.skipped and "NOT_VERIFIED" in _skip_reason(report.longrepr):
         _NOT_VERIFIED.append(
-            {"nodeid": report.nodeid, "reason": _skip_reason(report.longrepr).strip()}
+            {"nodeid": report.nodeid, "reason": _sanitize(_skip_reason(report.longrepr))}
         )
 
 

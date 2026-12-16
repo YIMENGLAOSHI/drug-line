@@ -1,0 +1,218 @@
+{
+  "access_control": {
+    "authorized_users": [
+      {
+        "id": "yimeng2026",
+        "role": "owner"
+      },
+      {
+        "id": "agent:trae-code",
+        "role": "automation"
+      }
+    ],
+    "mechanism": "GitHub 仓库权限：公开仓；写权限限于仓库所有者（admin）与已授权的自动化身份；提交经 CI 门禁",
+    "role_permissions": {
+      "automation": [
+        "create",
+        "review"
+      ],
+      "owner": [
+        "create",
+        "modify",
+        "delete",
+        "approve",
+        "sign"
+      ]
+    },
+    "source": {
+      "api": "GET /repos/yimeng2026/drug-line/collaborators",
+      "checked_at": "2026-12-16T03:22:54Z",
+      "observed": [
+        {
+          "login": "yimeng2026",
+          "permissions": [
+            "admin",
+            "maintain",
+            "push",
+            "triage",
+            "pull"
+          ],
+          "role_name": "admin"
+        }
+      ]
+    }
+  },
+  "audit_trail": {
+    "computer_generated": true,
+    "entries": [
+      {
+        "action": "create",
+        "actor": "agent:trae-code",
+        "artifact": "data/snapshots/solubility_aqsoldb.csv",
+        "at": "2026-12-16T03:27:58Z",
+        "authority": "repo-owner-authorized-automation",
+        "field": null,
+        "input_sha256": {
+          "cache/solubility_aqsoldb.tab": "0b593f7b55abbe477ba4284aefd7b5450551f4ed21ac4aed80a097931141c9a4"
+        },
+        "new_value": {
+          "artifact": "data/snapshots/solubility_aqsoldb.csv",
+          "output_sha256": {
+            "data/snapshots/solubility_aqsoldb.csv": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+            "data/snapshots/solubility_aqsoldb.meta.json": "408ab05a878d789c61903b809503c76eebc3b3e0c099c93e14d15ed903aaab41"
+          }
+        },
+        "old_value": null,
+        "output_sha256": {
+          "data/snapshots/solubility_aqsoldb.csv": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+          "data/snapshots/solubility_aqsoldb.meta.json": "408ab05a878d789c61903b809503c76eebc3b3e0c099c93e14d15ed903aaab41"
+        },
+        "prev_hash": "631a521244b68b848f0389f999bca3b8ce894dc18162e70dbabc00ef520f40a1",
+        "reason": null,
+        "record_hash": "4965a3a4c26f0cefe452a288705b081940166f2d4b78b18fa27d4e9a945211fe",
+        "recorded_at": "2026-12-16T03:27:58Z",
+        "seq": 3,
+        "signature": {
+          "reason": "未提供签名密钥（环境变量 DRUG_LINE_AUDIT_KEY）；哈希链只能发现改动，不能防止有写权限者整体重算",
+          "status": "NOT_VERIFIED"
+        }
+      }
+    ],
+    "review": {
+      "at": "2026-12-16T03:34:44Z",
+      "method": "整条链重算校验通过后记录的审核条目（自动化审核，非人工 QA）",
+      "reviewer": "agent:trae-code"
+    },
+    "secure": false,
+    "secure_note": "全部链记录均带 HMAC-SHA256 签名时才算 secure；当前无签名密钥，哈希链只能发现改动，不能防止有写权限者整体重算。"
+  },
+  "availability": {
+    "checked_at": "2026-12-16T03:28:20Z",
+    "establishment": "yimeng2026/drug-line（GitHub 托管仓库）",
+    "note": "仅声明当前可检索（已由 restore_check 核对），不声明保留期内持续可检索",
+    "readily_available": true
+  },
+  "backup": {
+    "exists": true,
+    "location": "GitHub 托管仓库 yimeng2026/drug-line（git 分布式副本）",
+    "note": "restore_check 记录了从 GitHub 重新 clone 并核对 data/snapshots/*.csv sha256 的结果",
+    "restore_checked_at": "2026-12-16T03:28:20Z"
+  },
+  "copies": {
+    "electronic": true,
+    "human_readable": true,
+    "note": "快照为 CSV、报告与文档为 Markdown/JSON，均可直接阅读；GitHub 提供电子副本"
+  },
+  "io_verification": {
+    "basis": "数据来源为外部公开数据集且流程确定性，输入输出可被校验和完整覆盖",
+    "frequency": "每次抓取、每次构建、每次 CI",
+    "method": "SHA-256 校验和比对：快照 CSV ↔ meta/manifest；评测卡 ↔ 已提交指标表；审计链 record_hash 重算"
+  },
+  "manual_entries": [
+    {
+      "critical": true,
+      "field": "compliance/policies/retention.json",
+      "verification": {
+        "at": "2026-12-16",
+        "by": "agent:trae-code",
+        "method": "gxp kit 复算 retention 条款 + 卡片与策略文件一致性校验"
+      }
+    },
+    {
+      "critical": true,
+      "field": "compliance/policies/access_control.json",
+      "verification": {
+        "at": "2026-12-16T03:22:54Z",
+        "by": "agent:trae-code",
+        "method": "GitHub API 协作者清单核对"
+      }
+    },
+    {
+      "critical": false,
+      "field": "claims/*.claim.json"
+    },
+    {
+      "critical": false,
+      "field": "prereg/0001-admet-baseline.md"
+    }
+  ],
+  "projection_note": "本卡片由 src/gxp_card.py 从已提交产物 + compliance/chain.jsonl + compliance/policies/*.json 生成；只填能核实的字段，其余留空由检查器记 NOT_VERIFIED。",
+  "record": {
+    "created_at": "2026-12-16T03:27:58Z",
+    "created_by": "agent:trae-code",
+    "gmp_relevant": false,
+    "id": "drug-line/data/snapshots/solubility_aqsoldb.csv",
+    "original": false,
+    "sha256": "d44e597cd899e16c61cca40edb5ca2cca2c69ee8e84125f9d68e7c4c8464430b",
+    "true_copy": {
+      "method": "PyTDC 0.4.17 get_data() 读入上游 Dataverse ingested .tab 后按固定格式写出 CSV；写入时记录 CSV sha256 与上游 served md5，由 tdc_snapshot.py verify 与 eval.card verify 复核"
+    },
+    "type": "dataset_snapshot"
+  },
+  "retention": {
+    "audit_trail_until": "2076-12-16",
+    "policy_ref": "compliance/policies/retention.json",
+    "record_until": "2076-12-16"
+  },
+  "schema": "conformance-kit/data-integrity-card/1",
+  "storage": {
+    "accessibility_checked_at": "2026-12-16T03:28:20Z",
+    "electronic": "GitHub 托管仓库 + 只读快照 + SHA-256 校验和 + 追加式哈希链",
+    "physical": "由托管方（GitHub）承担；本仓无自建机房"
+  },
+  "system_interfaces": {
+    "builtin_checks": "下载后计算上游 md5 与快照 sha256 并写入 meta；eval.card verify 重算卡片并与已提交指标表交叉核对",
+    "exchanges_data": true
+  },
+  "tool_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
+    "python": "3.11",
+    "rdkit": "2023.09.6",
+    "scikit-learn": "1.5.2"
+  },
+  "unverified": [
+    {
+      "item": "电子签名",
+      "reason": "未提供签名密钥（环境变量 DRUG_LINE_AUDIT_KEY），未做任何签名；链记录 signature 字段为 NOT_VERIFIED",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "审计轨迹防篡改",
+      "reason": "哈希链只能发现改动；无签名密钥时无法防止有写权限者整体重算",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "保留期内持续可检索",
+      "reason": "只验证了当前可检索（restore_check），未验证保留期内",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "批号与有效期",
+      "reason": "数据集快照没有批号/有效期概念，211.180(a) 对本记录不适用",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "系统验证",
+      "reason": "本仓未做 GxP 系统验证",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "item": "分支保护",
+      "reason": "GitHub API 返回 403（当前凭据无 administration 读权限），未核实",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "validation": {
+    "change_control_refs": [
+      "git 提交历史（每次变更一个 commit）",
+      ".github/workflows/ci.yml（CI 门禁）"
+    ],
+    "deviations": [],
+    "lifecycle_steps_covered": false,
+    "note": "本仓为研究工程仓库，未做 GxP 系统验证，因此 report_ref/version 为空、lifecycle_steps_covered=false；变更控制通过 git 提交与 CI 门禁实现；本仓未建立偏差登记流程，deviations 为空表示当前无已登记偏差。",
+    "report_ref": null,
+    "version": null
+  }
+}
