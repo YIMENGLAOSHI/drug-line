@@ -78,68 +78,40 @@ jobs:
         run: |
           set -euo pipefail
           echo "[sign] DRUG_LINE_AUDIT_KEY 长度=${#DRUG_LINE_AUDIT_KEY}"
-
-          # 1) 签名整条链
           python src/audit_chain.py sign-all --chain compliance/chain.jsonl
-
-          # 2) strict 复核（签名必须能被当前密钥验证）
           python src/audit_chain.py verify --chain compliance/chain.jsonl --strict
-
-          # 3) 重建卡片（chain.jsonl 变化 → all_signed=true → secure_note/unverified 更新）
           python src/gxp_card.py build --no-record
           python src/gxp_card.py verify
-
-          # 4) conformance 回执
           PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt
-
-          # 5) 检查产物范围：只允许这三个目录的文件变化
           CHANGED=$(git diff --name-only HEAD)
-          ALLOWED='compliance/chain.jsonl
-compliance/cards/
-compliance/receipts/'
           for f in $CHANGED; do
             case "$f" in
-              compliance/chain.jsonl|compliance/cards/*|compliance/receipts/*) ;;
+              compliance/chain.jsonl) ;;
+              compliance/cards/*) ;;
+              compliance/receipts/*) ;;
               *) echo "[FATAL] 签名过程不应改动 $f" && exit 2 ;;
             esac
           done
-          echo "changed files:"
-          git diff --name-only HEAD
-
-          # 6) 密钥泄漏检查：签名产物里不应出现密钥值
           if echo "$CHANGED" | grep -q .; then
             for f in $CHANGED; do
-              if grep -Fq "$DRUG_LINE_AUDIT_KEY" "$f" 2>/dev/null; then
-                echo "[FATAL] 密钥值泄漏进 $f" && exit 3
-              fi
+              grep -Fq "$DRUG_LINE_AUDIT_KEY" "$f" 2>/dev/null && { echo "[FATAL] 密钥泄漏进 $f"; exit 3; }
             done
             echo "[sign] 密钥泄漏检查通过"
           fi
-
-          # 7) conformance 计数（用于输出 + 不泄漏密钥）
-          PYTHONPATH=/tmp/conformance-kit python -c "
-import json, subprocess, sys
-r = json.load(open('compliance/receipts/caco2_wang.receipt.json'))
-s = r['core']['summary']
-print(f'conformance: PASS={s[\"pass\"]} FAIL={s[\"fail\"]} NOT_VERIFIED={s[\"not_verified\"]}')
-"
-
-          # 8) commit + push，用 bot email + [skip ci] 防循环
+          PYTHONPATH=/tmp/conformance-kit python -c 'import json;r=json.load(open("compliance/receipts/caco2_wang.receipt.json"));s=r["core"]["summary"];print(f"conformance: PASS={s[\"pass\"]} FAIL={s[\"fail\"]} NOT_VERIFIED={s[\"not_verified\"]}")'
           if [ -z "$CHANGED" ]; then
-            echo "[sign] 无产物变化（已是签名状态？），跳过回写"
+            echo "[sign] 无产物变化，跳过回写"
             echo "changes=none" >> "$GITHUB_OUTPUT"
           else
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git config user.name "github-actions[bot]"
-            git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json compliance/cards/manifest.json compliance/receipts/manifest.json 2>/dev/null || true
-            git diff --cached --quiet || git commit -m "chore(compliance): apply HMAC-SHA256 audit signatures [skip ci]
-
-signed by: github-actions[bot]
-key_id: $(python -c "import os,hashlib;print(hashlib.sha256(os.environ['DRUG_LINE_AUDIT_KEY'].encode()).hexdigest()[:12])")"
+            git add compliance/chain.jsonl compliance/cards/*.json compliance/receipts/*.json 2>/dev/null || true
+            KEY_ID=$(python -c "import os,hashlib;print(hashlib.sha256(os.environ['DRUG_LINE_AUDIT_KEY'].encode()).hexdigest()[:12])")
+            git diff --cached --quiet || git commit -m "chore(compliance): apply HMAC-SHA256 audit signatures [skip ci]" -m "signed by: github-actions[bot]" -m "key_id: ${KEY_ID}"
             git push origin HEAD:main || {
               echo "[sign] push 失败（可能是分支保护）；CI 已通过，但仓库需要手动合并"
               echo "changes=pushed_failed" >> "$GITHUB_OUTPUT"
-              exit 0  # 不阻断 CI
+              exit 0
             }
             echo "changes=pushed" >> "$GITHUB_OUTPUT"
           fi
