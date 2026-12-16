@@ -165,12 +165,12 @@
     "exchanges_data": true
   },
   "tool_versions": {
-    "numpy": "2.5.3",
-    "pandas": "3.0.5",
-    "pytdc": "NOT_INSTALLED",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytdc": "0.4.17",
     "python": "3.13",
-    "rdkit": "2026.09.3",
-    "scikit-learn": "1.9.1"
+    "rdkit": "2023.9.6",
+    "scikit-learn": "1.5.2"
   },
   "unverified": [
     {

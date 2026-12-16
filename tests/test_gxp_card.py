@@ -43,12 +43,15 @@ def test_cards_declare_no_signatures_and_flag_unverified():
         assert "signatures" not in card  # 没有签名密钥 → 不声明签名
         assert card["audit_trail"]["secure"] is False
         assert card["audit_trail"]["computer_generated"] is True
-        assert card["validation"]["report_ref"] is None
-        assert card["validation"]["lifecycle_steps_covered"] is False
+        # v2 加入 VAL-2026-01 验证声明 → report_ref/version 非空、覆盖生命周期
+        assert card["validation"]["report_ref"] == "compliance/validation/VAL-2026-01.md"
+        assert card["validation"]["version"] == "1.0"
+        assert card["validation"]["lifecycle_steps_covered"] is True
         assert card["record"]["original"] is False
         assert card["record"]["true_copy"]["method"]
         items = {item["item"] for item in card["unverified"]}
-        assert {"电子签名", "审计轨迹防篡改", "保留期内持续可检索", "系统验证"} <= items
+        assert {"电子签名", "审计轨迹防篡改", "保留期内持续可检索"} <= items
+        assert "系统验证" not in items  # v2 已有验证声明
         assert all(item["status"] == "NOT_VERIFIED" for item in card["unverified"])
 
 
@@ -99,9 +102,11 @@ def test_receipts_have_expected_shape_and_outcomes():
         # 没有签名密钥 → 6 个签名相关检查项必须保持 NOT_VERIFIED
         for check_id in SIGNATURE_CHECKS:
             assert statuses[check_id] == "NOT_VERIFIED", check_id
-        # 未做 GxP 系统验证 → 如实 FAIL
-        assert statuses["gxp.p11_validation"] == "FAIL"
-        assert statuses["gxp.a11_validation_doc"] == "FAIL"
+        # v2 已有 VAL-2026-01 验证声明 → 这两项变 PASS
+        assert statuses["gxp.p11_validation"] == "PASS"
+        assert statuses["gxp.a11_validation_doc"] == "PASS"
+        # 唯一剩余 FAIL：审计轨迹无 HMAC 签名（诚实声明）
+        assert statuses["gxp.p11_audit_trail"] == "FAIL"
         # 审计链真实存在 → 身份与定义类检查项应通过
         assert statuses["gxp.a11_operator_identity"] == "PASS"
         assert statuses["gxp.fda_audit_trail_def"] == "PASS"

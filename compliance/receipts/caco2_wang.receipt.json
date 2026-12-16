@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8109,
+      "bytes": 8102,
       "meta": {},
       "name": "caco2_wang.json",
-      "sha256": "7b8ddeaa1642ca92dba7e8e9c3cae806eaf012da23a71f49649701c6729e6d7f",
+      "sha256": "1ad5beab91ded14d59d5402557e21293148326a47c65d393501a8b7a01691712",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "92f075169e53d3b0f760cafa863f9102bb7ccf9acfcba64e097340ead2cb76dd",
+  "core_sha256": "84e2ded34f1679e71287980182a930ddb4076387e56fc3c701af154dbff9a25d",
   "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T06:12:29Z",
+  "generated_at": "2026-12-16T06:20:08Z",
   "input_path": "/workspace/drug-line/compliance/cards/caco2_wang.json",
   "schema": "conformance-kit/receipt/1"
 }
