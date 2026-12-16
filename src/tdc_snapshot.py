@@ -140,9 +140,12 @@ def tool_versions() -> dict[str, str]:
     不读运行时版本：开发环境与 CI 的 Python / wheel 编译版本可能不同，
     钉版才是唯一事实源。RDKit 运行时（rdBase.rdkitVersion）与 lock 文件
     格式可能有差异（如 2023.09.6 vs 2023.9.6），一律用 lock 文件值。
+
+    python 版本固定为钉版验证环境的 major.minor（3.11），
+    与 requirements.txt 头部声明一致。
     """
     result: dict[str, str] = {
-        "python": platform.python_version(),
+        "python": "3.11",  # 钉版验证环境版本（CPython 3.11.16），跨环境固定
         "numpy": "UNKNOWN",
         "pandas": "UNKNOWN",
         "scikit-learn": "UNKNOWN",

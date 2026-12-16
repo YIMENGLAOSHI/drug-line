@@ -1201,7 +1201,7 @@
       "bytes": 8099,
       "meta": {},
       "name": "lipophilicity_astrazeneca.json",
-      "sha256": "ff575c1c3ab5a2dec49df299b6a2ec4764c89659ceeb237bf12d48ae0338a521",
+      "sha256": "1c507504480c56f28311b54dcf4d13066ca86c71e8850a21f620e3e0a161057d",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "d69eeeef3b17f9cc47de272ea19ab5319e2b9fdf7541083f5b71b48efbce2e3e",
+  "core_sha256": "62c7fb716d26f5ed048a8e01c5a6aa8c8fc79af504ae647b2bbdd0d2a655587a",
   "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T06:24:46Z",
+  "generated_at": "2026-12-16T06:29:50Z",
   "input_path": "/workspace/drug-line/compliance/cards/lipophilicity_astrazeneca.json",
   "schema": "conformance-kit/receipt/1"
 }

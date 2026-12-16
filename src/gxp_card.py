@@ -48,9 +48,7 @@ def _canonical(payload: Any) -> str:
 
 
 def _tool_versions() -> dict[str, str]:
-    versions = dict(ts.tool_versions())
-    versions["python"] = ".".join(platform.python_version_tuple()[:2])  # 不记补丁版本，保证跨环境可复算
-    return versions
+    return dict(ts.tool_versions())  # 已固定为钉版验证环境版本，跨环境确定
 
 
 def project_entry(record: dict[str, Any]) -> dict[str, Any]:
