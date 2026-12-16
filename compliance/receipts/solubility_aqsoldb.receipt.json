@@ -381,11 +381,11 @@
             "report_ref",
             "version"
           ],
-          "lifecycle_steps_covered": false
+          "lifecycle_steps_covered": true
         },
         "kind": "machine",
-        "message": "[gxp.a11_validation_doc] A11-4.1-VALIDATION-DOC：未声明验证文档覆盖生命周期相关步骤。示例：validation.lifecycle_steps_covered 不为 true。修复：validation.lifecycle_steps_covered 须为 true。",
-        "status": "FAIL"
+        "message": "[gxp.a11_validation_doc] A11-4.1-VALIDATION-DOC（Annex 11 §4.1）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.fda_audit_trail_def",
@@ -517,14 +517,11 @@
             "report_ref",
             "version"
           ],
-          "missing": [
-            "report_ref",
-            "version"
-          ]
+          "missing": []
         },
         "kind": "machine",
-        "message": "[gxp.p11_validation] P11-11.10a-VALIDATION：验证声明缺 2 项必需字段（共核 2 项）。示例：validation.report_ref 缺失或为空。修复：补齐验证报告引用与版本。",
-        "status": "FAIL"
+        "message": "[gxp.p11_validation] P11-11.10a-VALIDATION（21 CFR 11.10(a)）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.p211_authorized_changes",
@@ -1201,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8045,
+      "bytes": 8173,
       "meta": {},
       "name": "solubility_aqsoldb.json",
-      "sha256": "70f82bbb42ac7871faa387a33f4607ff25c1a54046f08af86abe9867182150be",
+      "sha256": "6c37736a20efa55a73616ce4b98e99ca51128eed12741f85319c2e07265129bc",
       "synthetic": false
     },
     "kit": {
@@ -1287,17 +1284,17 @@
       }
     ],
     "summary": {
-      "fail": 3,
+      "fail": 1,
       "machine_checks": 30,
       "manual_checks": 16,
       "not_verified": 25,
-      "pass": 18,
+      "pass": 20,
       "total": 46
     }
   },
-  "core_sha256": "848b844fafe97cf813d1857f12ada16491abff81fd109eb7dcb5f861e2c3f810",
+  "core_sha256": "72e77ca1ab219e50b45607342e61387d5831c68c4be586cae3dc9882b6829304",
   "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T03:34:54Z",
+  "generated_at": "2026-12-16T06:12:29Z",
   "input_path": "/workspace/drug-line/compliance/cards/solubility_aqsoldb.json",
   "schema": "conformance-kit/receipt/1"
 }

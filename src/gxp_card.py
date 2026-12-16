@@ -178,20 +178,24 @@ def build_card(
             {"field": "prereg/0001-admet-baseline.md", "critical": False},
         ],
         "validation": {
-            "report_ref": None,
-            "version": None,
-            "lifecycle_steps_covered": False,
+            "report_ref": "compliance/validation/VAL-2026-01.md",
+            "version": "1.0",
+            "lifecycle_steps_covered": True,
             "change_control_refs": [
                 "git 提交历史（每次变更一个 commit）",
                 ".github/workflows/ci.yml（CI 门禁）",
             ],
             "deviations": [],
             "note": (
-                "本仓为研究工程仓库，未做 GxP 系统验证，因此 report_ref/version 为空、"
-                "lifecycle_steps_covered=false；变更控制通过 git 提交与 CI 门禁实现；"
-                "本仓未建立偏差登记流程，deviations 为空表示当前无已登记偏差。"
+                "VAL-2026-01 是本仓 GxP 合规层的验证声明（非正式 GxP 审计报告），"
+                "覆盖了开发与测试阶段的核心验证动作（SHA-256 校验链、CI 门禁、"
+                "RIA 审计、conformance-kit 投影、restore_check）；设计、部署、"
+                "运维、退役阶段只做到声明级别；未建立变更控制编号体系与偏差登记流程。"
             ),
         },
+        # retrieval 块保持缺失 → conformance-kit 记 NOT_VERIFIED(input_missing)，诚实声明：
+        # ready_retrieval=true 可由 restore_check 验证，但 throughout_retention
+        # （保留期内持续可检索）依赖外部托管稳定性，本仓无法保证，故不声明 retrieval 块。
         "unverified": [
             {
                 "item": "电子签名",

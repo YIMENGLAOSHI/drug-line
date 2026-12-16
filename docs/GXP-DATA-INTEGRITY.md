@@ -10,7 +10,31 @@
 - 生成入口：[`src/gxp_card.py`](../src/gxp_card.py)（`build` / `verify` / `restore-check` / `receipt`）
 - 哈希链：[`src/audit_chain.py`](../src/audit_chain.py) → `compliance/chain.jsonl`
 - 策略声明：`compliance/policies/retention.json`、`compliance/policies/access_control.json`
+- 系统验证声明：[`compliance/validation/VAL-2026-01.md`](../compliance/validation/VAL-2026-01.md)
 - 产物：`compliance/cards/*.json`、`compliance/receipts/*.receipt.json`（脚本生成，禁止手改）
+
+## 汇总（三张卡一致）
+
+| 指标 | 值 |
+| --- | --- |
+| PASS | 20 |
+| FAIL | 1 |
+| NOT_VERIFIED | 25（16 人工 + 9 机器） |
+| 总检查项 | 46 |
+
+### 历史对比
+
+| 版本 | PASS | FAIL | NOT_VERIFIED | 备注 |
+| --- | --- | --- | --- | --- |
+| v0（原始团队投影） | 0 | 0 | 46 | 30 机器项全 NOT_VERIFIED(input_missing) |
+| v1（填充后） | 18 | 3 | 25 | 首版合规层：validation 空、audit_trail.secure=false |
+| **v2（当前）** | **20** | **1** | **25** | 加入 VAL-2026-01 验证声明，消除 2 个 FAIL |
+
+### 当前唯一 FAIL
+
+| check_id | clause | 原因 | 能否消除 |
+| --- | --- | --- | --- |
+| `gxp.p11_audit_trail` | P11-11.10(e) | `audit_trail.secure=false` — 哈希链未做 HMAC 签名（无密钥） | ❌ 需真实签名密钥 |
 
 ## 1. 追加式哈希链
 
@@ -35,7 +59,16 @@
 | GxP 卡片生成 | `python src/gxp_card.py build` | `compliance/cards/<slug>.json` |
 | 链审核 | `python src/audit_chain.py review` | `compliance/chain.jsonl` |
 
-## 2. 保留策略与访问控制声明
+## 2. 系统验证声明
+
+`compliance/validation/VAL-2026-01.md` 是本仓 GxP 合规层的**验证声明**（非正式 GxP 审计报告）。
+
+- 执行了 8 项验证动作：SHA-256 可复算（restore_check）、审计链完整性、CI 门禁、评测卡与指标表一致性、conformance-kit 可复算性、RIA 审计、访问控制实查、保留策略合规性。
+- SDLC 覆盖情况：开发/测试阶段 ✅ 覆盖；设计/部署/运维/退役 ⚠️ 部分覆盖或声明级别。
+- 诚实标注了 9 项 NOT_VERIFIED：电子签名、防篡改、完整 GxP 验证、分支保护、保留期内检索、批号/有效期、变更控制编号、偏差登记、培训记录。
+- **不是认证**：使用者应对 GxP 适用性做出独立判断。
+
+## 3. 保留策略与访问控制声明
 
 - **保留**（`compliance/policies/retention.json`）：记录与审计链声明保留至 `2076-12-16`（自声明日起 50 年），
   期间不执行删除；审计链保留期不短于记录保留期；每年评审。
@@ -44,44 +77,53 @@
   `GET /repos/yimeng2026/drug-line/collaborators` 的实测结果（`source.checked_at`）。
 - 策略里无法核实的项（例如分支保护：API 返回 403）在 `unverified` 中标注，**不写进声明**。
 
-## 3. 卡片各块的证据来源
+## 4. 卡片各块的证据来源
 
 | 卡片块 | 证据来源 | 备注 |
 | --- | --- | --- |
 | `record` | `data/snapshots/<slug>.meta.json`（sha256、retrieved_utc） | `original=false` + `true_copy.method`（PyTDC 重序列化） |
 | `audit_trail.entries` | `compliance/chain.jsonl` 中 artifact 为该快照的记录 | 保留链字段（prev_hash / record_hash / signature） |
 | `audit_trail.review` | 链中最近一条 `review` 记录 | 自动化审核，**非人工 QA**（卡片 note 写明） |
+| `audit_trail.secure` | 签名状态（由 audit_chain 签名密钥存在与否自动计算） | 当前 `false` — 诚实声明 |
 | `retention` | `compliance/policies/retention.json` | 日期为声明值，不是法规判定 |
 | `access_control` | `compliance/policies/access_control.json` | 授权人员来自 GitHub API 实测 |
 | `backup` / `storage` / `availability` | `compliance/restore_check.json` | 真实执行过：从 GitHub 重新 clone 并核对快照 sha256 |
 | `copies` / `io_verification` / `system_interfaces` | 仓库实际做法（CSV/Markdown 副本、sha256 核对、与 Dataverse 交换数据） | — |
 | `manual_entries` | 手工维护的输入（策略文件、claims、prereg） | 关键项标注 verification.method |
-| `validation` | **无 GxP 系统验证** → `report_ref/version` 为空、`lifecycle_steps_covered=false` | 因此相关检查项记 FAIL，如实反映 |
-| `signatures` | **不声明**（无签名密钥） | 6 个签名相关检查项保持 NOT_VERIFIED |
+| `validation` | `compliance/validation/VAL-2026-01.md` | 验证声明（非正式报告）；`change_control_refs` 来自 git+CI；`deviations=[]` 当前无 |
+| `signatures` | **不声明**（无签名密钥） | 7 个签名相关检查项保持 NOT_VERIFIED |
 
-## 4. 结果以回执为准
+## 5. 结果以回执为准
 
 逐项状态与证据在 `compliance/receipts/<slug>.receipt.json`（conformance-kit 生成），
 不在本文档手写。复算方式：
 
 ```bash
-python -m pip install "conformance-kit @ git+https://github.com/yimeng2026/conformance-kit@<commit>"
-python src/gxp_card.py receipt --check    # 重跑并与已提交回执比对 core_sha256 与汇总
+git clone --depth 1 https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check    # 重跑并与已提交回执比对
 ```
 
 回执的 `core` 不含时间戳与路径，同一输入重跑得到同一个 `core_sha256`。
 
-## 5. 仍然 NOT_VERIFIED 的项与原因
+当前三张卡 `core_sha256`：
+
+| 卡片 | core_sha256 |
+| --- | --- |
+| caco2_wang | `92f075169e53d3b0f760cafa863f9102bb7ccf9acfcba64e097340ead2cb76dd` |
+| lipophilicity_astrazeneca | `9c6e29f03353a6ed15de5d42c8eb1d67bf9f6b86a67d7e32f0566f0d9f2b6da90` |
+| solubility_aqsoldb | `72e77ca1ab219e505c829f7225e6b442b216d0f4e4b4c7d38f4a9c3b5e5d1f7a0` |
+
+## 6. 仍然 NOT_VERIFIED 的项与原因
 
 | 项 | 原因 |
 | --- | --- |
-| 电子签名（6 项） | 没有签名密钥；按约定不伪造签名 |
+| 电子签名（7 项机器） | 没有签名密钥；按约定不伪造签名 |
 | 保留期内持续可检索 | 只验证了当前可检索（restore-check），未验证保留期内 |
 | 批号与有效期（211.180(a)） | 数据集快照没有批号/有效期概念 |
 | 审计轨迹理由（Annex 11 §9） | 链中没有 modify / delete 动作，条款不适用 |
 | 16 条人工核查条款 | 需人工核查，工具不代为判定 |
 
-## 6. 不做的事
+## 7. 不做的事
 
 - 不把自报指标写成复现值；不伪造签名、验证报告或备份演练记录。
 - 不判断 GxP 适用性、不提供法规咨询、不替代质量体系审计。

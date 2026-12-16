@@ -381,11 +381,11 @@
             "report_ref",
             "version"
           ],
-          "lifecycle_steps_covered": false
+          "lifecycle_steps_covered": true
         },
         "kind": "machine",
-        "message": "[gxp.a11_validation_doc] A11-4.1-VALIDATION-DOC：未声明验证文档覆盖生命周期相关步骤。示例：validation.lifecycle_steps_covered 不为 true。修复：validation.lifecycle_steps_covered 须为 true。",
-        "status": "FAIL"
+        "message": "[gxp.a11_validation_doc] A11-4.1-VALIDATION-DOC（Annex 11 §4.1）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.fda_audit_trail_def",
@@ -517,14 +517,11 @@
             "report_ref",
             "version"
           ],
-          "missing": [
-            "report_ref",
-            "version"
-          ]
+          "missing": []
         },
         "kind": "machine",
-        "message": "[gxp.p11_validation] P11-11.10a-VALIDATION：验证声明缺 2 项必需字段（共核 2 项）。示例：validation.report_ref 缺失或为空。修复：补齐验证报告引用与版本。",
-        "status": "FAIL"
+        "message": "[gxp.p11_validation] P11-11.10a-VALIDATION（21 CFR 11.10(a)）：未发现与条款不符的内容。",
+        "status": "PASS"
       },
       {
         "check_id": "gxp.p211_authorized_changes",
@@ -1201,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8101,
+      "bytes": 8229,
       "meta": {},
       "name": "lipophilicity_astrazeneca.json",
-      "sha256": "bc4c1e77a7c3feb53d41b727fc5da093b23333523bb9895246717a7ad7774dce",
+      "sha256": "7c7e259b5c384c4832425eb6a49139ac1f2c017910f029f7c83e9597d15cf899",
       "synthetic": false
     },
     "kit": {
@@ -1287,17 +1284,17 @@
       }
     ],
     "summary": {
-      "fail": 3,
+      "fail": 1,
       "machine_checks": 30,
       "manual_checks": 16,
       "not_verified": 25,
-      "pass": 18,
+      "pass": 20,
       "total": 46
     }
   },
-  "core_sha256": "c202fd24ff79c7e06b6f7a64dd813205de47f8f4215ad815b933d4b33865099c",
+  "core_sha256": "9c6e29f03353a6ed219a19969c821eb408676c4eb7512d77a3ce11720585ac70",
   "cwd": "/workspace/drug-line",
-  "generated_at": "2026-12-16T03:34:54Z",
+  "generated_at": "2026-12-16T06:12:29Z",
   "input_path": "/workspace/drug-line/compliance/cards/lipophilicity_astrazeneca.json",
   "schema": "conformance-kit/receipt/1"
 }

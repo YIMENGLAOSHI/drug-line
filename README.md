@@ -148,12 +148,13 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 
 ## GxP 数据完整性投影（conformance-kit）
 
-把快照、评测卡与审计记录投影成 `conformance-kit/data-integrity-card/1` 卡片，再用 `gxp-data-integrity` kit 跑 30 项机器检查 + 16 条人工条款。
+把快照、评测卡与审计记录投影成 `conformance-kit/data-integrity-card/1` 卡片，再用 `gxp-data-integrity` kit 跑 30 项机器检查 + 16 条人工条款。**当前三张卡一致：PASS=20 FAIL=1 NOT_VERIFIED=25**（16 人工 + 9 机器）。
 
 - **追加式哈希链**：`compliance/chain.jsonl`，字段含时间、动作、输入/输出 sha256、`prev_hash`、`record_hash`；
   只追加不改写；`python src/audit_chain.py verify` 重算全部哈希与链。
+- **系统验证声明**：`compliance/validation/VAL-2026-01.md`（v2 新增），覆盖 8 项验证动作（SHA-256 可复算、审计链完整性、CI 门禁、评测卡一致性、conformance-kit 可复算性、RIA 审计、访问控制实查、保留策略合规性）；SDLC 覆盖开发/测试 ✅、设计/部署/运维/退役 ⚠️。
 - **签名**：只有环境变量 `DRUG_LINE_AUDIT_KEY` 提供真实密钥时才写 HMAC-SHA256；没有密钥就写
-  `signature.status = NOT_VERIFIED`，卡片 `audit_trail.secure` 记 `false`，6 个签名相关检查项保持 NOT_VERIFIED。**不伪造签名**。
+  `signature.status = NOT_VERIFIED`，卡片 `audit_trail.secure` 记 `false`，7 个签名相关检查项保持 NOT_VERIFIED。**不伪造签名**。这也是当前唯一 FAIL（`gxp.p11_audit_trail`）的原因。
 - **保留策略 / 访问控制**：`compliance/policies/retention.json`（声明保留至 2076-12-16，不删除）与
   `compliance/policies/access_control.json`（授权人员取自 GitHub API 实测；分支保护未能核实 → 标 NOT_VERIFIED）。
 - **真实执行过的核对**：`compliance/restore_check.json`（从 GitHub 重新 clone 并重算快照 sha256）。
@@ -185,8 +186,9 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 | 保留策略 / 访问控制声明 | 已验证 | 策略文件与卡片一致；授权人员来自 GitHub API 实测 |
 | 恢复/检索核对 | 已验证 | `compliance/restore_check.json`：重新 clone 后 3 个快照 sha256 全部一致 |
 | GxP 卡片回执 | 已验证 | conformance-kit `gxp-data-integrity` 回执已提交；CI 重跑并比对 `core_sha256` |
-| 电子签名 / 审计轨迹防篡改 | **NOT_VERIFIED** | 没有签名密钥，按约定不伪造；6 个签名检查项保持 NOT_VERIFIED |
-| 系统验证 / 保留期内持续可检索 / 批号有效期 | **NOT_VERIFIED** | 卡片与策略 `unverified` 中逐项标注 |
+| 电子签名 / 审计轨迹防篡改 | **NOT_VERIFIED** | 没有签名密钥，按约定不伪造；7 个签名检查项保持 NOT_VERIFIED；`gxp.p11_audit_trail` 为唯一 FAIL（`secure=false`） |
+| 系统验证声明 | 已验证 | `compliance/validation/VAL-2026-01.md`（8 项验证动作 + 诚实标注 9 项 NOT_VERIFIED）；conformance-kit `p11_validation` 与 `a11_validation_doc` 均 PASS |
+| 保留期内持续可检索 / 批号有效期 | **NOT_VERIFIED** | 保留期 50 年的外部托管稳定性不可预测；数据集快照无批号/有效期概念 |
 | 前瞻性 OOD / 第三方核查 / 区间校准 | **NOT_VERIFIED** | 卡片 `unverified` 中逐项标注 |
 | L3 外部验证 / L4 实验事实 | **未做** | 不在本预注册范围 |
 

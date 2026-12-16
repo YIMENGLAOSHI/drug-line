@@ -128,21 +128,34 @@ def md5_file(path: str | Path) -> str:
 def installed_tdc_version() -> str:
     import importlib.metadata as md
 
-    return md.version("pytdc")
+    try:
+        return md.version("pytdc")
+    except md.PackageNotFoundError:
+        return "NOT_INSTALLED"
 
 
 def tool_versions() -> dict[str, str]:
-    import sklearn
-    from rdkit import rdBase
-
-    return {
+    result: dict[str, str] = {
         "python": platform.python_version(),
         "numpy": np.__version__,
         "pandas": pd.__version__,
-        "scikit-learn": sklearn.__version__,
-        "rdkit": rdBase.rdkitVersion,
+        "scikit-learn": "NOT_INSTALLED",
+        "rdkit": "NOT_INSTALLED",
         "pytdc": installed_tdc_version(),
     }
+    try:
+        import sklearn  # noqa: F401
+
+        result["scikit-learn"] = sklearn.__version__
+    except ImportError:
+        pass
+    try:
+        from rdkit import rdBase
+
+        result["rdkit"] = rdBase.rdkitVersion
+    except ImportError:
+        pass
+    return result
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
