@@ -1,3 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drug-line"
+version = "0.1.0"
+description = "药品线可复算骨架：预注册 → 数据快照 → 零模型/朴素基线 → 证据分级"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # 与 env/requirements.txt 的钉版保持一致；该文件是逐条选版依据与结果契约。
+    "rdkit>=2023.9.5,<2024.3.1",
+    "numpy>=1.26.4,<2.0.0",
+    "pandas>=2.1.4,<3.0.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.2.2,<2.0.0",
+    "PyTDC>=0.4.17,<0.5",
+    "requests>=2.31",
+    # PyTDC 0.4.17 在 import 时执行 import pkg_resources，需显式安装 setuptools。
+    "setuptools>=68",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ria-lint>=0.6",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src", "eval" = "eval" }
+py-modules = ["audit_chain", "canonicalize", "gxp_card", "tdc_snapshot"]
+packages = ["eval"]
+
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
