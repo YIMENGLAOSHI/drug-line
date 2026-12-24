@@ -1,6 +1,6 @@
 # drug-line
 
-[![CI](https://github.com/yimeng2026/drug-line/actions/workflows/ci.yml/badge.svg)](https://github.com/yimeng2026/drug-line/actions/workflows/ci.yml)
+[![CI](https://github.com/YIMENGLAOSHI/drug-line/actions/workflows/ci.yml/badge.svg)](https://github.com/YIMENGLAOSHI/drug-line/actions/workflows/ci.yml)
 
 药品线的第一块可执行骨架：**预注册 → 数据快照 → 零模型/朴素基线 → 证据分级**。
 
