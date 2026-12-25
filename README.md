@@ -169,7 +169,7 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
   [docs/GXP-DATA-INTEGRITY.md](docs/GXP-DATA-INTEGRITY.md)。
 - **别人怎么自己验**：见 [docs/REPRODUCE.md](docs/REPRODUCE.md) —— 不装任何东西时，
   用 8 行标准库即可从已提交回执重算 `core_sha256`（三份的值列在表里）；
-  要重跑检查，则把 conformance-kit 钉到 sha `442598d`（= `v0.1.0`）再执行
+  要重跑检查，则把 conformance-kit 钉到 sha `c64241e`（= `v0.1.0`）再执行
   `python src/gxp_card.py receipt --check`，CI 用的就是这个 pin。
 - 边界：只判「卡片声明与条款可机器检查子集的一致性」，不构成认证，不判断质量体系是否有效。
 
@@ -217,3 +217,4 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 - 不手工修补上游数据；抓不到就记 `NOT_VERIFIED`，不用替代数据顶替。
 - RIA 审计层只判「披露 / 主张-证据一致性」，**不判断科学效果真伪**；`claims/` 中的记录均为虚构示例。
 - 仓库内不得出现任何访问令牌，见 `SECURITY.md` 与 `tests/test_no_secrets.py`。
+

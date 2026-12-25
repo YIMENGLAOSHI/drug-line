@@ -38,8 +38,8 @@ kit 版本、条款原文引用、输入字节哈希、逐项结果。所以同�
 ```bash
 git init /tmp/conformance-kit && cd /tmp/conformance-kit
 git remote add origin https://github.com/YIMENGLAOSHI/conformance-kit
-git fetch --depth 1 origin 442598d6c4574cd45b3c7701ae2dd9114ff68670   # v0.1.0
-git checkout 442598d6c4574cd45b3c7701ae2dd9114ff68670
+git fetch --depth 1 origin c64241e808f46b69632b0ffff2cd571fb69cdda5   # v0.1.0
+git checkout c64241e808f46b69632b0ffff2cd571fb69cdda5
 ```
 
 ```bash
@@ -90,3 +90,4 @@ Windows 检出转成 CRLF 后，`data/snapshots/manifest.json` 里记的 sha256 
 但不要拿"整份回执文件字节"做跨平台比对。
 
 判据一句话：**"本地过、CI 不过"的哈希差异，先查换行符。**
+

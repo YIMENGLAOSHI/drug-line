@@ -56,13 +56,13 @@ jobs:
       - name: 评测卡：schema 校验与关键数字重算（离线）
         run: python -m eval.card verify
 
-      # 钉 sha 而非 tag：tag 会移动，sha 不会。442598d = conformance-kit v0.1.0。
+      # 钉 sha 而非 tag：tag 会移动，sha 不会。c64241e = conformance-kit v0.1.0。
       # v0.1.0 修掉了两处平台相关的字节漏口（检出转 CRLF / 写盘转 CRLF），
       # 回执的 core_sha256 因此与平台无关；本仓的三份回执在 0.1.0 下逐字节一致。
       - name: conformance-kit clone
         run: |
           git clone --quiet https://github.com/${{ github.repository_owner }}/conformance-kit.git /tmp/conformance-kit
-          git -C /tmp/conformance-kit checkout --quiet 442598d6c4574cd45b3c7701ae2dd9114ff68670
+          git -C /tmp/conformance-kit checkout --quiet c64241e808f46b69632b0ffff2cd571fb69cdda5
 
       # 审计链与 GxP 卡片的立场：仓库不持有 HMAC 密钥，因此不声明签名，
       # 全部签名相关检查项必须诚实呈现为 NOT_VERIFIED。
@@ -89,3 +89,4 @@ jobs:
           name: reports
           path: reports/
           if-no-files-found: ignore
+
