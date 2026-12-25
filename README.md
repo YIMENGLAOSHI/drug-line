@@ -1,5 +1,9 @@
 # drug-line
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/drug-line/commits/main) · **药品线**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 [![CI](https://github.com/YIMENGLAOSHI/drug-line/actions/workflows/ci.yml/badge.svg)](https://github.com/YIMENGLAOSHI/drug-line/actions/workflows/ci.yml)
 
 药品线的第一块可执行骨架：**预注册 → 数据快照 → 零模型/朴素基线 → 证据分级**。
