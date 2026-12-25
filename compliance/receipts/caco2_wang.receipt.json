@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8207,
+      "bytes": 7994,
       "meta": {},
       "name": "caco2_wang.json",
-      "sha256": "8a4df2a3902ab138a65dad96c2e9057c4b63cf0abafdbd1f4d636a0e73afeaf9",
+      "sha256": "cff67002ad183d89d8e725df87c19d86c53370cd70790ad2a398dbd0e5c311de",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "3e1fcc29f09c229c7465ff91640c512cea9c8738c88a7b0f08116e2c8f873a86",
+  "core_sha256": "d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546",
   "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
-  "generated_at": "2026-12-25T12:42:07Z",
+  "generated_at": "2026-12-25T15:08:59Z",
   "input_path": "compliance/cards/caco2_wang.json",
   "schema": "conformance-kit/receipt/1"
 }

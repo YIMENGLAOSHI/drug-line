@@ -286,7 +286,11 @@ def write_cards(
     entries = []
     for name, card in sorted(cards.items()):
         path = out_dir / f"{ts.DATASETS[name]['slug']}.json"
-        path.write_text(json.dumps(card, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        path.write_text(
+            json.dumps(card, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         entries.append(
             {
                 "dataset": name,
@@ -313,7 +317,9 @@ def write_cards(
         "cards": sorted(entries, key=lambda item: item["filename"]),
     }
     (out_dir / MANIFEST_NAME).write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return manifest
 
@@ -399,7 +405,11 @@ def restore_check(repo_url: str = DEFAULT_REPO_URL, ref: str = "main", out_path:
         "ok": all(item["match"] for item in files),
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_path.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     return result
 
 

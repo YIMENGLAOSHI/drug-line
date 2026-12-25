@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8271,
+      "bytes": 8058,
       "meta": {},
       "name": "solubility_aqsoldb.json",
-      "sha256": "cb035922701e777f039105018f165543a2addbeebd1c76d490472efccba36c6b",
+      "sha256": "6485dd470b34f802d9aacd8c3a712a37c46b58eb49343db37e60a018aa63da57",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "7d02146e22957d6f970b7a6123343f5d18b8373b1b0bd875366c911994917b6b",
+  "core_sha256": "d59e1c60702b1f856b1b60f485baf3eda42d4cd76c03ff5bdea728041a66dd29",
   "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
-  "generated_at": "2026-12-25T12:42:08Z",
+  "generated_at": "2026-12-25T15:09:00Z",
   "input_path": "compliance/cards/solubility_aqsoldb.json",
   "schema": "conformance-kit/receipt/1"
 }

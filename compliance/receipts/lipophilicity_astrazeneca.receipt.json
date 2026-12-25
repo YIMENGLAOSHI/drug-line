@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 8327,
+      "bytes": 8114,
       "meta": {},
       "name": "lipophilicity_astrazeneca.json",
-      "sha256": "f1c9ee576d891c545dd2bdb94498d51f8b8582df2b7f2e91af7b03836f497d04",
+      "sha256": "c98b7023e8d6e7758cede544a1ca113dc3620a40bb1b49eedf1a9c84d6cf5c13",
       "synthetic": false
     },
     "kit": {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "32839a1cdfcba4b6086dc5fdc12fbfecaea75cea2f2fe1f2657454c6a1539899",
+  "core_sha256": "b746e6487ac869b4218055272136381751c2fa223a5575bd320f53d830801014",
   "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
-  "generated_at": "2026-12-25T12:42:08Z",
+  "generated_at": "2026-12-25T15:09:00Z",
   "input_path": "compliance/cards/lipophilicity_astrazeneca.json",
   "schema": "conformance-kit/receipt/1"
 }

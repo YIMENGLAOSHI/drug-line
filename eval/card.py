@@ -412,7 +412,11 @@ def build_all(names: Sequence[str] | None = None, snapshots_dir: Path = DEFAULT_
 
 def _dump(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 def write_cards(
@@ -576,7 +580,7 @@ def write_docs(cards: dict[str, dict[str, Any]], docs_path: Path) -> None:
         ]
 
     docs_path.parent.mkdir(parents=True, exist_ok=True)
-    docs_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    docs_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- 校验

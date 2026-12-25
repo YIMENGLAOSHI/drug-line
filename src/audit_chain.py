@@ -143,7 +143,9 @@ def sign_all(
     tmp_path = path.with_suffix(path.suffix + ".signing_tmp")
     signed_count = 0
     unsigned_count = 0
-    with open(tmp_path, "w", encoding="utf-8") as fh:
+    # newline="\n"：链是字节级证据（record_hash 覆盖全部字段、csv 里的 sha256 也按字节算），
+    # 默认文本模式在 Windows 会把 \n 写成 \r\n，同一个提交在两个平台就不是同一串字节。
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
         for record in records:
             record_hash = record.get("record_hash") or sha_obj({f: record[f] for f in CORE_FIELDS})
             new_sig = signature_block(record_hash, key)
@@ -215,7 +217,7 @@ def append(
     sig_key = signing_key(key, key_file=key_file)
     record = {**core, "record_hash": record_hash, "signature": signature_block(record_hash, sig_key)}
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
     return record
 

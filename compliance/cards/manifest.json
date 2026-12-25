@@ -4,19 +4,19 @@
       "dataset": "Caco2_Wang",
       "filename": "caco2_wang.json",
       "record_id": "drug-line/data/snapshots/caco2_wang.csv",
-      "sha256": "8a4df2a3902ab138a65dad96c2e9057c4b63cf0abafdbd1f4d636a0e73afeaf9"
+      "sha256": "cff67002ad183d89d8e725df87c19d86c53370cd70790ad2a398dbd0e5c311de"
     },
     {
       "dataset": "Lipophilicity_AstraZeneca",
       "filename": "lipophilicity_astrazeneca.json",
       "record_id": "drug-line/data/snapshots/lipophilicity_astrazeneca.csv",
-      "sha256": "f1c9ee576d891c545dd2bdb94498d51f8b8582df2b7f2e91af7b03836f497d04"
+      "sha256": "c98b7023e8d6e7758cede544a1ca113dc3620a40bb1b49eedf1a9c84d6cf5c13"
     },
     {
       "dataset": "Solubility_AqSolDB",
       "filename": "solubility_aqsoldb.json",
       "record_id": "drug-line/data/snapshots/solubility_aqsoldb.csv",
-      "sha256": "cb035922701e777f039105018f165543a2addbeebd1c76d490472efccba36c6b"
+      "sha256": "6485dd470b34f802d9aacd8c3a712a37c46b58eb49343db37e60a018aa63da57"
     }
   ],
   "kit": "gxp-data-integrity",

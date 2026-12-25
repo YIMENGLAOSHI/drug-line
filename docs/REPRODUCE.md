@@ -23,9 +23,9 @@ for p in sorted(glob.glob("compliance/receipts/*.receipt.json")):
 
 | 回执 | `core_sha256` | 汇总 |
 |---|---|---|
-| `caco2_wang.receipt.json` | `3e1fcc29f09c229c7465ff91640c512cea9c8738c88a7b0f08116e2c8f873a86` | 20 PASS / 1 FAIL / 25 NOT_VERIFIED |
-| `lipophilicity_astrazeneca.receipt.json` | `32839a1cdfcba4b6086dc5fdc12fbfecaea75cea2f2fe1f2657454c6a1539899` | 同上 |
-| `solubility_aqsoldb.receipt.json` | `7d02146e22957d6f970b7a6123343f5d18b8373b1b0bd875366c911994917b6b` | 同上 |
+| `caco2_wang.receipt.json` | `d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546` | 20 PASS / 1 FAIL / 25 NOT_VERIFIED |
+| `lipophilicity_astrazeneca.receipt.json` | `b746e6487ac869b4218055272136381751c2fa223a5575bd320f53d830801014` | 同上 |
+| `solubility_aqsoldb.receipt.json` | `d59e1c60702b1f856b1b60f485baf3eda42d4cd76c03ff5bdea728041a66dd29` | 同上 |
 
 为什么这几行能算证据：`core` 里**没有**时间戳、机器路径、命令行，只有
 kit 版本、条款原文引用、输入字节哈希、逐项结果。所以同一个输入在任何机器上重算，
@@ -79,15 +79,20 @@ PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
 Windows 检出转成 CRLF 后，`data/snapshots/manifest.json` 里记的 sha256 就对不上，
 `python src/tdc_snapshot.py verify` 与卡片校验在本机失败、在 CI 通过。
 现已用 [`.gitattributes`](../.gitattributes) 固定：默认文本按 LF 检出，
-`data/snapshots/**` 与 `compliance/**` 标记 `-text`（照 blob 原字节落盘，不做任何转换）。
+`data/snapshots/**`（快照与 meta）与 `compliance/**`（卡片、回执、策略、链）一律按 LF 落盘。
 
-**已知遗留（有意留着，不悄悄改）：** `compliance/cards/*.json`、`compliance/receipts/*.json`
-这 7 个文件是早期在 Windows 上生成的，**blob 本身是 CRLF 编码**。它们互为字节证据
-（卡片字节 → 回执 `core.input.sha256`；卡片字节 → `manifest.json` 的 `sha256`），
-所以统一到 LF 不是改个换行就行，必须按序重算：卡片 → manifest → 回执 → 本文档的期望值表，
-并往 `compliance/chain.jsonl` 追加一条记载改字节的记录。
-这件事留给单独一次提交做，不在改文档的提交里夹带。在此之前：**`core_sha256` 的复算不受影响**，
-但不要拿"整份回执文件字节"做跨平台比对。
+**三、已经清掉的遗留。** 早先 `compliance/cards/*.json` 与 `compliance/receipts/*.json` 这 7 个文件
+是早期在 Windows 上生成的，**blob 本身是 CRLF 编码**。它们互为字节证据（卡片字节 → 回执
+`core.input.sha256`；卡片字节 → `manifest.json` 的 `sha256`），所以统一到 LF 不是换个换行就行，
+而是按序做了一遍：卡片（LF 重写）→ `manifest.json` 的 sha256 → 三份回执重新生成 → 本文档的期望值表。
+改字节这件事**在链里有据可查**：`compliance/chain.jsonl` 的 `seq=11..13` 是三条 `normalize-eol` 记录，
+每条都带改动前后的 sha256（例如 `caco2_wang.json`：`8a4df2a3…` → `cff67002…`）。
+
+同时把写盘侧的漏口一并堵上：`src/gxp_card.py`、`src/audit_chain.py`、`src/tdc_snapshot.py`、
+`src/canonicalize.py`、`eval/card.py`、`tools/ria_check.py` 里所有写已提交产物的 `write_text` / `open`
+都显式指定 `newline="\n"`——否则在 Windows 上重新生成，又会写回 CRLF，等于把刚清掉的坑重新挖开。
+
+所以现在**可以**拿整份回执的字节做跨平台比对：同一份提交在任何平台检出，拿到的就是同一串 LF 字节。
 
 判据一句话：**"本地过、CI 不过"的哈希差异，先查换行符。**
 

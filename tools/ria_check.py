@@ -136,7 +136,9 @@ def audit(claims_dir: Path, reports_dir: Path) -> tuple[dict[str, Any], list[str
     reports_dir.mkdir(parents=True, exist_ok=True)
     receipts_path = reports_dir / RECEIPTS_NAME
     receipts_path.write_text(
-        json.dumps(lint_out, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(lint_out, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     # 5. verify-receipt（重算 core 哈希 + 图谱/判据漂移检查）
@@ -216,7 +218,9 @@ def audit(claims_dir: Path, reports_dir: Path) -> tuple[dict[str, Any], list[str
     }
     audit_path = reports_dir / AUDIT_NAME
     audit_path.write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return summary, problems
 

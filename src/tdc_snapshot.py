@@ -180,6 +180,7 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(
         json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -612,7 +613,9 @@ def run_baseline(
             f"{d['relative_improvement'] * 100:.2f}% | {'PASS' if d['h1_pass'] else 'FAIL'} |"
         )
     md_lines.append("")
-    (reports_dir / "admet_baseline_metrics.md").write_text("\n".join(md_lines), encoding="utf-8")
+    (reports_dir / "admet_baseline_metrics.md").write_text(
+        "\n".join(md_lines), encoding="utf-8", newline="\n"
+    )
 
     run_info = {
         "tool": TOOL_NAME,

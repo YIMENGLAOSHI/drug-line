@@ -8,6 +8,8 @@
 # 快照 CSV 的 sha256 写在 data/snapshots/manifest.json 里，并接受 restore-check 复核。
 data/snapshots/** -text
 
-# 卡片、回执、策略声明互为字节证据；现存的这 7 个 JSON 是早期在 Windows 上生成的（CRLF），
-# 因此这里固定不转换——改了字节就等于改证据，须连同 manifest 与回执一起重算（见 docs/REPRODUCE.md 末节）。
-compliance/** -text
+# 卡片、回执、策略声明互为字节证据（卡片字节 → 回执 core.input.sha256；卡片字节 → manifest.sha256）。
+# 一律按 LF 检出与入库：证据文件在两个平台必须是同一串字节。
+# 2026-12-25 之前这 7 个 JSON 是早期在 Windows 上生成的 CRLF blob，已统一为 LF，
+# 改动过程记在 compliance/chain.jsonl 的 normalize-eol 条目里（旧/新 sha256 都在）。
+compliance/** text eol=lf
