@@ -73,8 +73,9 @@
         "recorded_at": "2026-12-16T03:27:57Z",
         "seq": 2,
         "signature": {
-          "reason": "未提供签名密钥（环境变量 DRUG_LINE_AUDIT_KEY 或 --key-file）；哈希链只能发现改动，不能防止有写权限者整体重算",
-          "status": "NOT_VERIFIED"
+          "key_id": "7008f99fcce4",
+          "status": "HMAC-SHA256",
+          "value": "528d6e7f6ac5a874b9871d12bfd0aa06646661281794c448403ac460ba51cb8e"
         }
       }
     ],
@@ -83,8 +84,8 @@
       "method": "整条链重算校验通过后记录的审核条目（自动化审核，非人工 QA）",
       "reviewer": "agent:trae-code"
     },
-    "secure": false,
-    "secure_note": "全部链记录均带 HMAC-SHA256 签名时才算 secure；当前无签名密钥，哈希链只能发现改动，不能防止有写权限者整体重算。"
+    "secure": true,
+    "secure_note": "全部链记录均带 HMAC-SHA256 签名；签名覆盖 record_hash（不含签名字段本身），由环境变量 DRUG_LINE_AUDIT_KEY 提供真实密钥生成；verify --strict 可复核。"
   },
   "availability": {
     "checked_at": "2026-12-16T03:28:20Z",
@@ -173,16 +174,6 @@
     "scikit-learn": "1.5.2"
   },
   "unverified": [
-    {
-      "item": "电子签名",
-      "reason": "未提供签名密钥（环境变量 DRUG_LINE_AUDIT_KEY），未做任何签名；链记录 signature 字段为 NOT_VERIFIED",
-      "status": "NOT_VERIFIED"
-    },
-    {
-      "item": "审计轨迹防篡改",
-      "reason": "哈希链只能发现改动；无签名密钥时无法防止有写权限者整体重算",
-      "status": "NOT_VERIFIED"
-    },
     {
       "item": "保留期内持续可检索",
       "reason": "只验证了当前可检索（restore_check），未验证保留期内",
