@@ -43,6 +43,7 @@ tools/ria_check.py              RIA 主张审计：lint --receipt → verify-rec
 docs/RIA-CLAIM-AUDIT.md         11 条判据到 AI 药物主张的映射与边界
 docs/GXP-DATA-INTEGRITY.md      哈希链、保留/访问控制声明与 30 项检查的证据来源
 docs/BENCHMARK-CARDS.md         三张评测卡的汇总与逐卡明细（脚本生成）
+docs/REPRODUCE.md              外部复算：零依赖重算 core_sha256 + 用钉住的 kit 重跑
 env/requirements.txt            钉版依赖与逐条选版依据
 env/requirements-dev.txt        测试与审计依赖（含 ria-lint==0.6.0）
 env/requirements.lock.txt       验证环境的完整冻结版本（脚本生成）
@@ -166,6 +167,10 @@ DRUG_LINE_OFFLINE=1 python -m pytest -q      # 强制离线
 - **真实执行过的核对**：`compliance/restore_check.json`（从 GitHub 重新 clone 并重算快照 sha256）。
 - 逐项状态以 `compliance/receipts/*.receipt.json` 为准；证据来源与仍缺证据的原因见
   [docs/GXP-DATA-INTEGRITY.md](docs/GXP-DATA-INTEGRITY.md)。
+- **别人怎么自己验**：见 [docs/REPRODUCE.md](docs/REPRODUCE.md) —— 不装任何东西时，
+  用 8 行标准库即可从已提交回执重算 `core_sha256`（三份的值列在表里）；
+  要重跑检查，则把 conformance-kit 钉到 sha `442598d`（= `v0.1.0`）再执行
+  `python src/gxp_card.py receipt --check`，CI 用的就是这个 pin。
 - 边界：只判「卡片声明与条款可机器检查子集的一致性」，不构成认证，不判断质量体系是否有效。
 
 ## 验证状态
