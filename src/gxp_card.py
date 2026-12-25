@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -402,9 +403,46 @@ def restore_check(repo_url: str = DEFAULT_REPO_URL, ref: str = "main", out_path:
     return result
 
 
+def _lf_catalog_env() -> dict[str, str]:
+    """让 catalog 的字节在两个平台上一致。
+
+    回执 core 里的 catalog.sha256 是 standards/catalog.yaml 的字节哈希。该文件在
+    仓库里是 LF，Windows 检出会转成 CRLF，于是同一份 kit 提交在 Windows 上算出的
+    core_sha256 与 CI 不同（实例：caco2_wang 本地 e079e21c…、CI 8fa4a87d…）。
+    这里在存在 CRLF 时给子进程一个 LF 归一副本，CI（本就 LF）不受影响。
+    """
+    env = dict(os.environ)
+    path = env.get("CONFORMANCE_KIT_CATALOG")
+    if not path:
+        try:
+            import conformance.catalog as kit_catalog  # noqa: PLC0415 — 仅在需要时探测
+            path = kit_catalog.DEFAULT_CATALOG_PATH
+        except Exception:
+            return env
+    try:
+        raw = Path(path).read_bytes()
+    except OSError:
+        return env
+    if b"\r\n" not in raw:
+        return env
+    normalized = Path(tempfile.mkdtemp()) / "catalog.yaml"
+    normalized.write_bytes(raw.replace(b"\r\n", b"\n"))
+    env["CONFORMANCE_KIT_CATALOG"] = str(normalized)
+    return env
+
+
 def run_kit(card_path: Path, receipt_path: Path) -> dict[str, Any]:
     """调用 conformance-kit 的 gxp-data-integrity；存在 FAIL 时退出码为 1，属正常。"""
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    # 传仓库内相对路径：回执信封里的 input_path/command 才不会写成某台机器的绝对路径
+    if card_path.is_absolute():
+        try:
+            card_arg = card_path.relative_to(ROOT).as_posix()
+        except ValueError:
+            card_arg = str(card_path)
+    else:
+        card_arg = card_path.as_posix()
+    receipt_arg = str(receipt_path) if receipt_path.is_absolute() else receipt_path.as_posix()
     proc = subprocess.run(
         [
             sys.executable,
@@ -413,13 +451,14 @@ def run_kit(card_path: Path, receipt_path: Path) -> dict[str, Any]:
             "--kit",
             KIT_ID,
             "--input",
-            str(card_path),
+            card_arg,
             "--receipt",
-            str(receipt_path),
+            receipt_arg,
         ],
         cwd=ROOT,
         capture_output=True,
         text=True,
+        env=_lf_catalog_env(),
     )
     if proc.returncode not in (0, 1):
         raise SystemExit(f"conformance-kit 运行失败（退出码 {proc.returncode}）：{(proc.stderr or proc.stdout)[:400]}")

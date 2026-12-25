@@ -1,12 +1,12 @@
 {
   "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
-  "command": "python -m conformance.run --kit gxp-data-integrity --input 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\caco2_wang.json' --receipt 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\receipts\\caco2_wang.receipt.json'",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input compliance/cards/caco2_wang.json --receipt 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\receipts\\caco2_wang.receipt.json'",
   "core": {
     "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "e079e21c79bca97e94df2b63df1cd9cec99490d40e890b46faed3cd2d3c6dfd7"
+      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
     },
     "checks": [
       {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "ff36bd8e59bd9dc68d25494c6b5938ab0fcdf024ab7145aef6e886558ea7b235",
+  "core_sha256": "3e1fcc29f09c229c7465ff91640c512cea9c8738c88a7b0f08116e2c8f873a86",
   "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
-  "generated_at": "2026-12-25T00:53:43Z",
-  "input_path": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\caco2_wang.json",
+  "generated_at": "2026-12-25T12:42:07Z",
+  "input_path": "compliance/cards/caco2_wang.json",
   "schema": "conformance-kit/receipt/1"
 }

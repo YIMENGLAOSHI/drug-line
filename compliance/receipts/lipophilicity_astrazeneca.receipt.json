@@ -1,12 +1,12 @@
 {
   "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
-  "command": "python -m conformance.run --kit gxp-data-integrity --input 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\lipophilicity_astrazeneca.json' --receipt 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\receipts\\lipophilicity_astrazeneca.receipt.json'",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input compliance/cards/lipophilicity_astrazeneca.json --receipt 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\receipts\\lipophilicity_astrazeneca.receipt.json'",
   "core": {
     "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "e079e21c79bca97e94df2b63df1cd9cec99490d40e890b46faed3cd2d3c6dfd7"
+      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
     },
     "checks": [
       {
@@ -1292,9 +1292,9 @@
       "total": 46
     }
   },
-  "core_sha256": "aaa85d90e1aa3d8596b77c3bf9de18e51e852e4d2f56760585a0db87ad491f3c",
+  "core_sha256": "32839a1cdfcba4b6086dc5fdc12fbfecaea75cea2f2fe1f2657454c6a1539899",
   "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
-  "generated_at": "2026-12-25T00:53:44Z",
-  "input_path": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\lipophilicity_astrazeneca.json",
+  "generated_at": "2026-12-25T12:42:08Z",
+  "input_path": "compliance/cards/lipophilicity_astrazeneca.json",
   "schema": "conformance-kit/receipt/1"
 }
