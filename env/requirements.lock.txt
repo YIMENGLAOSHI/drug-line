@@ -30,7 +30,7 @@ executing==2.2.1
 filelock==3.29.4
 fonttools==4.69.1
 frozenlist==1.8.0
-fsspec==2026.6.0
+fsspec==2026.9.0
 fuzzywuzzy==0.18.0
 gget==0.29.3
 google-crc32c==1.7.1
