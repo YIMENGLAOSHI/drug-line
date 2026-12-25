@@ -61,7 +61,7 @@ jobs:
       - name: conformance-kit clone
         if: env.DRUG_LINE_AUDIT_KEY != '' || true
         run: |
-          git clone --quiet https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+          git clone --quiet https://github.com/${{ github.repository_owner }}/conformance-kit.git /tmp/conformance-kit
           git -C /tmp/conformance-kit checkout --quiet 1ffd9e2d47af9972b0d03a86e76e662294c16c97
 
       - name: 哈希链与 GxP 卡片校验（离线，无签名密钥）
