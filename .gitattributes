@@ -1,0 +1,13 @@
+# 本仓的证据链是**字节级**的：manifest.json 记 CSV 的 sha256，卡片与回执记彼此的字节哈希。
+# 检出时若被平台转换（Windows 的 core.autocrlf 把 LF 转 CRLF），这些哈希立刻对不上，
+# 表现为「同一个提交，Windows 上 verify 失败、Linux 上通过」。
+#
+# 处置：默认文本按 LF 检出；数据与合规证据一律禁止任何行尾转换（-text = 照 blob 原字节落盘）。
+* text=auto eol=lf
+
+# 快照 CSV 的 sha256 写在 data/snapshots/manifest.json 里，并接受 restore-check 复核。
+data/snapshots/** -text
+
+# 卡片、回执、策略声明互为字节证据；现存的这 7 个 JSON 是早期在 Windows 上生成的（CRLF），
+# 因此这里固定不转换——改了字节就等于改证据，须连同 manifest 与回执一起重算（见 docs/REPRODUCE.md 末节）。
+compliance/** -text

@@ -47,8 +47,11 @@ git checkout 442598d6c4574cd45b3c7701ae2dd9114ff68670
 PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
 ```
 
-`--check` = 逐卡重跑检查 + 重算 `core_sha256` + 与 `compliance/receipts/` 中已提交的回执逐字节比对。
-退出码 0 表示"重跑结果与提交的证据完全一致"；否则会打印差异所在字段。
+`--check` = 逐卡重跑检查 + 重算 `core_sha256` + 与 `compliance/receipts/` 中已提交回执比对 **`core`**
+（`core_sha256` 相等，且逐字段做差异定位）。退出码 0 表示"重跑出来的 core 与提交的证据完全一致"。
+
+它**不**比对整份回执的字节，只比 `core`——这是有意的：`core` 之外的 `generated_at`、`command`、
+`cwd` 是本机运行环境的偶然属性，把它们纳入比对，只会让"证据"依赖谁在哪台机器上跑的。
 
 ## 怎么读这三份回执（别读成"合格证"）
 
@@ -66,10 +69,24 @@ PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
 它不能证明的是：这些数据本身可信、这套检查覆盖了 GxP 的全部要求、或本仓通过了任何审计。
 `boundary` 字段在每份回执里都写死了这一条。
 
-## 一个已经踩过的坑（供接入者抄作业）
+## 两个已经踩过的坑（供接入者抄作业）
 
-回执里的哈希都是**字节**哈希。Windows 上 `core.autocrlf=true` 会把 kit 的
-`standards/catalog.yaml` 转成 CRLF，`catalog.sha256` 随之改变，
-于是"本地永远通过、CI 永远不一致"。本仓的 `_lf_catalog_env()` 会给子进程一份 LF 归一副本；
-kit 侧在 v0.1.0 用 `.gitattributes` 从根上钉住了检出。判据一句话：
-**"本地过、CI 不过"的哈希差异，先查换行符。**
+**一、catalog 的换行符。** 回执里的哈希都是**字节**哈希。Windows 上 `core.autocrlf=true` 会把 kit 的
+`standards/catalog.yaml` 转成 CRLF，`catalog.sha256` 随之改变，于是"本地永远通过、CI 永远不一致"。
+本仓的 `_lf_catalog_env()` 会给子进程一份 LF 归一副本；kit 侧在 v0.1.0 用 `.gitattributes` 从根上钉住了检出。
+
+**二、本仓自己的数据与证据。** 同类问题在本仓也发生过：`data/snapshots/*.csv` 的 blob 是 LF，
+Windows 检出转成 CRLF 后，`data/snapshots/manifest.json` 里记的 sha256 就对不上，
+`python src/tdc_snapshot.py verify` 与卡片校验在本机失败、在 CI 通过。
+现已用 [`.gitattributes`](../.gitattributes) 固定：默认文本按 LF 检出，
+`data/snapshots/**` 与 `compliance/**` 标记 `-text`（照 blob 原字节落盘，不做任何转换）。
+
+**已知遗留（有意留着，不悄悄改）：** `compliance/cards/*.json`、`compliance/receipts/*.json`
+这 7 个文件是早期在 Windows 上生成的，**blob 本身是 CRLF 编码**。它们互为字节证据
+（卡片字节 → 回执 `core.input.sha256`；卡片字节 → `manifest.json` 的 `sha256`），
+所以统一到 LF 不是改个换行就行，必须按序重算：卡片 → manifest → 回执 → 本文档的期望值表，
+并往 `compliance/chain.jsonl` 追加一条记载改字节的记录。
+这件事留给单独一次提交做，不在改文档的提交里夹带。在此之前：**`core_sha256` 的复算不受影响**，
+但不要拿"整份回执文件字节"做跨平台比对。
+
+判据一句话：**"本地过、CI 不过"的哈希差异，先查换行符。**
