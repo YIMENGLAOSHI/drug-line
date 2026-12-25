@@ -15,7 +15,7 @@ attrs==26.1.0
 beautifulsoup4==4.15.0
 biopython==1.87
 biothings-client==0.4.1
-botocore==1.43.117
+botocore==1.44.23
 cellxgene-census==1.17.0
 certifi==2026.11.20
 charset-normalizer==3.4.7
