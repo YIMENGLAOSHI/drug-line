@@ -426,6 +426,44 @@ def run_kit(card_path: Path, receipt_path: Path) -> dict[str, Any]:
     return _load_json(receipt_path)
 
 
+def _core_diff(fresh, committed, path="core", out=None, limit=8):
+    """递归比对两份 core，返回可读差异（只用于定位，不参与判定）。"""
+    out = [] if out is None else out
+    if len(out) >= limit:
+        return out
+    if type(fresh) is not type(committed):
+        out.append(f"{path}: 类型 {type(fresh).__name__} vs {type(committed).__name__}")
+        return out
+    if isinstance(fresh, dict):
+        for k in sorted(set(fresh) | set(committed)):
+            if len(out) >= limit:
+                break
+            if k not in fresh:
+                out.append(f"{path}.{k}: 重跑缺失")
+            elif k not in committed:
+                out.append(f"{path}.{k}: 已提交缺失")
+            else:
+                _core_diff(fresh[k], committed[k], f"{path}.{k}", out, limit)
+        return out
+    if isinstance(fresh, list):
+        if len(fresh) != len(committed):
+            out.append(f"{path}: 条目数 {len(fresh)} vs {len(committed)}")
+            return out
+        for i, (a, b) in enumerate(zip(fresh, committed)):
+            if len(out) >= limit:
+                break
+            _core_diff(a, b, f"{path}[{i}]", out, limit)
+        return out
+    if fresh != committed:
+        fa, fb = str(fresh), str(committed)
+        if len(fa) > 90:
+            fa = fa[:90] + "…"
+        if len(fb) > 90:
+            fb = fb[:90] + "…"
+        out.append(f"{path}: 重跑={fa!r} 已提交={fb!r}")
+    return out
+
+
 def receipt(check: bool = False, cards_dir: Path = DEFAULT_CARDS, receipts_dir: Path = DEFAULT_RECEIPTS) -> list[str]:
     """对每张卡片跑 gxp kit；--check 时与已提交回执比对 core_sha256 与汇总。"""
     problems: list[str] = []
@@ -445,6 +483,8 @@ def receipt(check: bool = False, cards_dir: Path = DEFAULT_CARDS, receipts_dir: 
                 problems.append(
                     f"{path.name}: 回执 core_sha256 不一致（重跑 {fresh['core_sha256'][:12]}，已提交 {str(committed.get('core_sha256'))[:12]}）"
                 )
+                # 一致性问题必须可定位：逐字段指出 core 到底哪一处不同
+                problems.extend(f"{path.name}: core 差异 {item}" for item in _core_diff(fresh["core"], committed.get("core", {})))
             if fresh["core"]["summary"] != committed.get("core", {}).get("summary"):
                 problems.append(f"{path.name}: 回执汇总不一致")
         else:
