@@ -1,12 +1,12 @@
 {
   "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
-  "command": "python -m conformance.run --kit gxp-data-integrity --input /home/runner/work/drug-line/drug-line/compliance/cards/solubility_aqsoldb.json --receipt /home/runner/work/drug-line/drug-line/compliance/receipts/solubility_aqsoldb.receipt.json",
+  "command": "python -m conformance.run --kit gxp-data-integrity --input 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\solubility_aqsoldb.json' --receipt 'C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\receipts\\solubility_aqsoldb.receipt.json'",
   "core": {
     "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "e079e21c79bca97e94df2b63df1cd9cec99490d40e890b46faed3cd2d3c6dfd7"
     },
     "checks": [
       {
@@ -429,14 +429,14 @@
         "check_id": "gxp.p11_audit_trail",
         "clause_id": "P11-11.10e-AUDIT-TRAIL",
         "evidence": {
-          "bad_count": 0,
+          "bad_count": 1,
           "computer_generated": true,
           "entry_count": 1,
-          "secure": true
+          "secure": false
         },
         "kind": "machine",
-        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL（21 CFR 11.10(e)）：未发现与条款不符的内容。",
-        "status": "PASS"
+        "message": "[gxp.p11_audit_trail] P11-11.10e-AUDIT-TRAIL：1 项审计轨迹声明与条款不符（共核 1 条条目）。示例：audit_trail.secure 不为 true。修复：审计轨迹须计算机生成、安全、带时间戳，修改/删除须保留旧值。",
+        "status": "FAIL"
       },
       {
         "check_id": "gxp.p11_authority",
@@ -1198,10 +1198,10 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 7636,
+      "bytes": 8271,
       "meta": {},
       "name": "solubility_aqsoldb.json",
-      "sha256": "ff5e9e6c69141f368827b9f690f78a2b2e432388a5f2543e4204275a507c9edf",
+      "sha256": "cb035922701e777f039105018f165543a2addbeebd1c76d490472efccba36c6b",
       "synthetic": false
     },
     "kit": {
@@ -1284,17 +1284,17 @@
       }
     ],
     "summary": {
-      "fail": 0,
+      "fail": 1,
       "machine_checks": 30,
       "manual_checks": 16,
       "not_verified": 25,
-      "pass": 21,
+      "pass": 20,
       "total": 46
     }
   },
-  "core_sha256": "7fe2dce37b0d9ac5a2f6e7eae88675778b16778c64092c8ed62395bddef754a9",
-  "cwd": "/home/runner/work/drug-line/drug-line",
-  "generated_at": "2026-12-25T03:03:55Z",
-  "input_path": "/home/runner/work/drug-line/drug-line/compliance/cards/solubility_aqsoldb.json",
+  "core_sha256": "5dd358c80c0f5b65fa2c8b55a770695143ea2598d7ac886e8877360ed2ee42db",
+  "cwd": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line",
+  "generated_at": "2026-12-25T00:53:44Z",
+  "input_path": "C:\\Users\\qiaoh\\AppData\\Local\\DoubaoWork\\User Data\\Default\\.doubaowork\\agent_mode\\workspace\\.sessions\\38461981074687746\\agents\\m_0cwrsJtRaQF\\repo\\drug-line\\compliance\\cards\\solubility_aqsoldb.json",
   "schema": "conformance-kit/receipt/1"
 }
