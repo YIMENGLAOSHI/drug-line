@@ -66,6 +66,7 @@ tests/                          pytest
 | `compliance/cards/*.json`、`manifest.json` | `python src/gxp_card.py build` |
 | `compliance/restore_check.json` | `python src/gxp_card.py restore-check` |
 | `compliance/receipts/*.receipt.json` | `python src/gxp_card.py receipt`（conformance-kit） |
+| `conformance.lock.json` | `python tools/init_lock.py --entry gxp-data-integrity=compliance/cards/<slug>.json --receipt-pattern "{stem}.receipt.json"`（在 conformance-kit 检出下跑，哈希不由人手抄） |
 | `reports/ria_receipts.json`、`reports/ria_audit.json` | `python tools/ria_check.py` |
 | `reports/verification_status.json` | 每次 `pytest` 会话结束自动写出 |
 | `env/requirements.lock.txt` | `uv pip freeze` |

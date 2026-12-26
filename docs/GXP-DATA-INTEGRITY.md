@@ -107,6 +107,20 @@ PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check    # 重�
 钉 sha 而不钉 tag：tag 是可以移动的，sha 不能。回执的 `core` 不含时间戳与路径，
 同一输入重跑得到同一个 `core_sha256`。
 
+同一个钉版还写在仓根的 `conformance.lock.json` 里（机器可读，不用从本文档抄）：
+
+```json
+{"pin": {"repo": "YIMENGLAOSHI/conformance-kit", "commit": "c64241e…", "version": "0.1.0"},
+ "entries": [{"kit": "gxp-data-integrity", "input": "compliance/cards/<slug>.json",
+              "receipt": "compliance/receipts/<slug>.receipt.json", "core_sha256": "…"}]}
+```
+
+三个要点：**它由 `conformance-kit` 的 `tools/init_lock.py` 生成**（哈希不是手抄的）；
+**本仓 CI 没有改**，仍是上面那条 `receipt --check`（本仓 CI 只 checkout 自己，拿不到核验器）；
+**核这份锁的是 `conformance-kit` 仓的 `cross-repo.yml`**——它每周一把本仓拉下来，按锁里钉的提交
+检出 kit，用那份代码重跑三个输入，并核对"跑的确实就是钉的提交"（`--rerun --strict --check-pin`）。
+所以锁不是"我说我钉了"，而是"每周有人替我验一遍我确实钉了"。
+
 当前三张卡的字节哈希与回执哈希（两个东西，别混）：
 
 | 卡片 | 卡片文件字节 sha256 | 回执 `core_sha256` |

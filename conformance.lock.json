@@ -1,0 +1,28 @@
+{
+  "schema": "conformance-kit/lock/1",
+  "pin": {
+    "repo": "YIMENGLAOSHI/conformance-kit",
+    "commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+    "version": "0.1.0"
+  },
+  "entries": [
+    {
+      "kit": "gxp-data-integrity",
+      "input": "compliance/cards/caco2_wang.json",
+      "receipt": "compliance/receipts/caco2_wang.receipt.json",
+      "core_sha256": "d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546"
+    },
+    {
+      "kit": "gxp-data-integrity",
+      "input": "compliance/cards/lipophilicity_astrazeneca.json",
+      "receipt": "compliance/receipts/lipophilicity_astrazeneca.receipt.json",
+      "core_sha256": "b746e6487ac869b4218055272136381751c2fa223a5575bd320f53d830801014"
+    },
+    {
+      "kit": "gxp-data-integrity",
+      "input": "compliance/cards/solubility_aqsoldb.json",
+      "receipt": "compliance/receipts/solubility_aqsoldb.receipt.json",
+      "core_sha256": "d59e1c60702b1f856b1b60f485baf3eda42d4cd76c03ff5bdea728041a66dd29"
+    }
+  ]
+}
