@@ -99,19 +99,31 @@
 不在本文档手写。复算方式：
 
 ```bash
-git clone --depth 1 https://github.com/yimeng2026/conformance-kit.git /tmp/conformance-kit
+git clone https://github.com/YIMENGLAOSHI/conformance-kit.git /tmp/conformance-kit
+git -C /tmp/conformance-kit checkout c64241e808f46b69632b0ffff2cd571fb69cdda5   # v0.1.0
 PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check    # 重跑并与已提交回执比对
 ```
 
-回执的 `core` 不含时间戳与路径，同一输入重跑得到同一个 `core_sha256`。
+钉 sha 而不钉 tag：tag 是可以移动的，sha 不能。回执的 `core` 不含时间戳与路径，
+同一输入重跑得到同一个 `core_sha256`。
 
-当前三张卡 `core_sha256`：
+当前三张卡的字节哈希与回执哈希（两个东西，别混）：
 
-| 卡片 | core_sha256 |
-| --- | --- |
-| caco2_wang | `92f075169e53d3b0f760cafa863f9102bb7ccf9acfcba64e097340ead2cb76dd` |
-| lipophilicity_astrazeneca | `9c6e29f03353a6ed15de5d42c8eb1d67bf9f6b86a67d7e32f0566f0d9f2b6da90` |
-| solubility_aqsoldb | `72e77ca1ab219e505c829f7225e6b442b216d0f4e4b4c7d38f4a9c3b5e5d1f7a0` |
+| 卡片 | 卡片文件字节 sha256 | 回执 `core_sha256` |
+| --- | --- | --- |
+| caco2_wang | `cff67002ad183d89d8e725df87c19d86c53370cd70790ad2a398dbd0e5c311de` | `d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546` |
+| lipophilicity_astrazeneca | `c98b7023e8d6e7758cede544a1ca113dc3620a40bb1b49eedf1a9c84d6cf5c13` | `b746e6487ac869b4218055272136381751c2fa223a5575bd320f53d830801014` |
+| solubility_aqsoldb | `6485dd470b34f802d9aacd8c3a712a37c46b58eb49343db37e60a018aa63da57` | `d59e1c60702b1f856b1b60f485baf3eda42d4cd76c03ff5bdea728041a66dd29` |
+
+两列的定义要分清：左列是**卡片文件的字节**（`compliance/cards/<slug>.json`），
+右列是**回执里 `core` 的规范化哈希**（`compliance/receipts/<slug>.receipt.json`）。
+卡片改一个字节，左列变；卡片变了，右列跟着变（回执里记着卡片字节哈希）。
+`compliance/chain.jsonl` 的 `seq=11..13` 记录了 2026-12-26 那次行尾归一的前后值。
+
+2026-12-26 更正：本节此前列的三个值（`92f07516…` / `9c6e29f0…` / `72e77ca1…`）
+与任何一次提交里的卡片文件字节都对不上，也不是任何回执的 `core_sha256`——
+是早期手抄进来的孤儿值。已就地换成上面可复算的两列，并由
+`conformance-kit/citations.json` 登记，写错会红。
 
 ## 6. 仍然 NOT_VERIFIED 的项与原因
 
