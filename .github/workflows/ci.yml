@@ -74,6 +74,25 @@ jobs:
           python src/gxp_card.py verify
           PYTHONPATH=/tmp/conformance-kit python src/gxp_card.py receipt --check
 
+      # 自己的锁自己核：不等 conformance-kit 那边的周更作业。
+      # 代码取钉住的 c64241e（重算必须用它——core.engine.version 参与哈希）；
+      # 工具取当前 main，因为 v0.1.0 里还没有 tools/verify_lock.py。
+      # --check-pin 额外证明"重算用的就是钉的那个提交"，而不只是"结果碰巧一致"。
+      - name: conformance 锁自核（钉版代码 + 最新工具）
+        run: |
+          git clone --quiet --depth 1 https://github.com/${{ github.repository_owner }}/conformance-kit.git /tmp/kit-tool
+          PYTHONIOENCODING=utf-8 python /tmp/kit-tool/tools/verify_lock.py \
+            --lock conformance.lock.json --kit-root /tmp/conformance-kit \
+            --rerun --strict --check-pin
+
+      # 升级钉版（或锁里任何一条 core 被换掉）之后，文档里还抄着旧值这种事，
+      # 回执和锁都看不出来。它沿 conformance.lock.json 自己的提交历史找上一版。
+      # 现在是第一次装，锁从没换过版，所以这条只会报"没有换过版"。
+      - name: 升级后文档里还抄着旧 core？（沿锁的历史）
+        run: |
+          PYTHONIOENCODING=utf-8 python /tmp/kit-tool/tools/verify_stale.py \
+            --lock conformance.lock.json --strict
+
       - name: 重算基线并与已提交指标表比对（仅提示，不阻断）
         id: recompute
         continue-on-error: true
