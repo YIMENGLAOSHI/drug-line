@@ -20,7 +20,7 @@ numpy==1.26.4
 pandas==2.2.3
 
 # scipy 1.17.1：本仓直接用 scipy.stats.spearmanr；该版本在验证环境中与 numpy 1.26.4 正常协作。
-scipy==1.17.1
+scipy==1.18.1
 
 # scikit-learn 1.5.2：PyTDC 0.4.17 声明 scikit-learn>=1.2.2,<2.0.0；
 # 1.5.2 同时支持 numpy 1.26 与 Python 3.11，RandomForestRegressor 行为稳定。
