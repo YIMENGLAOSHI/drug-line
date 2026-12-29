@@ -98,7 +98,7 @@ scanpy==1.11.5
 scikit-learn==1.5.2
 scipy==1.17.1
 seaborn==0.13.2
-session-info2==0.4
+session-info2==0.4.2
 setuptools==80.9.0
 shapely==2.1.2
 six==1.17.0
